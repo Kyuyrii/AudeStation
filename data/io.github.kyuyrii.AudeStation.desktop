@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=AudeStation
+GenericName=PlayStation 1 Emulator
+Comment=Fast PlayStation 1 emulator
+Icon=io.github.kyuyrii.AudeStation
+TryExec=audestation-qt
+StartupWMClass=audestation-qt
+Exec=audestation-qt %f
+Categories=Game;Emulator;Qt;

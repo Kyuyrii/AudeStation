@@ -1,0 +1,83 @@
+add_library(common
+  align.h
+  assert.cpp
+  assert.h
+  binary_reader_writer.cpp
+  binary_reader_writer.h
+  bitfield.h
+  bitutils.h
+  build_timestamp.h
+  crash_handler.cpp
+  crash_handler.h
+  dimensional_array.h
+  dynamic_library.cpp
+  dynamic_library.h
+  error.cpp
+  error.h
+  fastjmp.cpp
+  fastjmp.h
+  fifo_queue.h
+  file_system.cpp
+  file_system.h
+  gsvector.cpp
+  gsvector.h
+  gsvector_formatter.h
+  gsvector_neon.h
+  gsvector_nosimd.h
+  gsvector_sse.h
+  intrin.h
+  hash_combine.h
+  heap_array.h
+  heterogeneous_containers.h
+  layered_settings_interface.cpp
+  layered_settings_interface.h
+  log.cpp
+  log.h
+  memmap.cpp
+  memmap.h
+  md5_digest.cpp
+  md5_digest.h
+  memory_settings_interface.cpp
+  memory_settings_interface.h
+  minizip_helpers.h
+  path.h
+  perf_scope.cpp
+  perf_scope.h
+  progress_callback.cpp
+  progress_callback.h
+  scoped_guard.h
+  settings_interface.h
+  sha1_digest.cpp
+  sha1_digest.h
+  small_string.cpp
+  small_string.h
+  string_util.cpp
+  string_util.h
+  thirdparty/SmallVector.cpp
+  thirdparty/SmallVector.h
+  threading.cpp
+  threading.h
+  timer.cpp
+  timer.h
+  types.h
+)
+
+target_include_directories(common PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_include_directories(common PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_link_libraries(common PUBLIC fmt Threads::Threads fast_float)
+target_link_libraries(common PRIVATE "${CMAKE_DL_LIBS}")
+
+target_link_libraries(common PRIVATE libbacktrace::libbacktrace)
+
+if(LINUX)
+  # We need -lrt for shm_unlink
+  target_link_libraries(common PRIVATE rt)
+endif()
+
+# If the host size was detected, we need to set it as a macro.
+if(HOST_PAGE_SIZE)
+  target_compile_definitions(common PUBLIC "-DOVERRIDE_HOST_PAGE_SIZE=${HOST_PAGE_SIZE}")
+endif()
+if(HOST_CACHE_LINE_SIZE)
+	target_compile_definitions(common PUBLIC "-DOVERRIDE_HOST_CACHE_LINE_SIZE=${HOST_CACHE_LINE_SIZE}")
+endif()
