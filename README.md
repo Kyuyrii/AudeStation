@@ -1,3 +1,18 @@
+
+<h1 align="center">
+<img src="io.github.kyuyrii.AudeStation.svg" width="140" height="140">
+  <br>
+  AudeStation
+</h1>
+
+<p align="center">
+  PlayStation 1 emulator
+</p>
+
+<p align="center">
+  <img width="842" height="483" src="metainfo/audestation_lubuntu.png" />
+</p>
+
 AudeStation is a fork of the last version of DuckStation that used the GPL3 license.
 
 It is not a successor; it is much simpler and focused solely on Linux.
