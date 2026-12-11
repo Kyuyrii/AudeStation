@@ -153,8 +153,6 @@ private Q_SLOTS:
   void onViewGameGridActionTriggered();
   void onViewSystemDisplayTriggered();
   void onViewGamePropertiesActionTriggered();
-  void onGitHubRepositoryActionTriggered();
-  void onIssueTrackerActionTriggered();
   void onAboutActionTriggered();
   void onToolsMemoryCardEditorTriggered();
   void onToolsMemoryScannerTriggered();

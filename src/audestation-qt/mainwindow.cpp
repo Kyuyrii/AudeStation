@@ -74,7 +74,6 @@ static bool s_system_paused = false;
 static QString s_current_game_title;
 static QString s_current_game_serial;
 static QString s_current_game_path;
-static QIcon s_current_game_icon;
 
 bool QtHost::IsSystemPaused()
 {
@@ -522,7 +521,6 @@ void MainWindow::onRunningGameChanged(const QString& filename, const QString& ga
   s_current_game_path = filename;
   s_current_game_title = game_title;
   s_current_game_serial = game_serial;
-  s_current_game_icon = m_game_list_widget->getModel()->getIconForGame(filename);
 
   updateWindowTitle();
 }
@@ -1269,16 +1267,6 @@ void MainWindow::onViewGamePropertiesActionTriggered()
   });
 }
 
-void MainWindow::onGitHubRepositoryActionTriggered()
-{
-  QtUtils::OpenURL(this, "https://github.com/Kyuyrii/AudeStation");
-}
-
-void MainWindow::onIssueTrackerActionTriggered()
-{
-  QtUtils::OpenURL(this, "https://github.com/Kyuyrii/AudeStation/issues");
-}
-
 void MainWindow::onAboutActionTriggered()
 {
   AboutDialog::show(this);
@@ -1714,7 +1702,7 @@ void MainWindow::updateWindowTitle()
 
   if (windowTitle() != main_title)
     setWindowTitle(main_title);
-  setWindowIcon(s_current_game_icon.isNull() ? QtHost::GetAppIcon() : s_current_game_icon);
+  setWindowIcon(QtHost::GetAppIcon());
 
   if (m_display_widget && !isRenderingToMain())
   {
@@ -1722,7 +1710,7 @@ void MainWindow::updateWindowTitle()
       m_display_container ? static_cast<QWidget*>(m_display_container) : static_cast<QWidget*>(m_display_widget);
     if (container->windowTitle() != display_title)
       container->setWindowTitle(display_title);
-    container->setWindowIcon(s_current_game_icon.isNull() ? QtHost::GetAppIcon() : s_current_game_icon);
+    container->setWindowIcon(QtHost::GetAppIcon());
   }
 
   if (g_log_window)
@@ -1910,8 +1898,6 @@ void MainWindow::connectSignals()
   connect(m_ui.actionViewGameGrid, &QAction::triggered, this, &MainWindow::onViewGameGridActionTriggered);
   connect(m_ui.actionViewSystemDisplay, &QAction::triggered, this, &MainWindow::onViewSystemDisplayTriggered);
   connect(m_ui.actionViewGameProperties, &QAction::triggered, this, &MainWindow::onViewGamePropertiesActionTriggered);
-  connect(m_ui.actionGitHubRepository, &QAction::triggered, this, &MainWindow::onGitHubRepositoryActionTriggered);
-  connect(m_ui.actionIssueTracker, &QAction::triggered, this, &MainWindow::onIssueTrackerActionTriggered);
   connect(m_ui.actionViewThirdPartyNotices, &QAction::triggered, this,
           [this]() { AboutDialog::showThirdPartyNotices(this); });
   connect(m_ui.actionAboutQt, &QAction::triggered, qApp, &QApplication::aboutQt);

@@ -1,5 +1,6 @@
-// SPDX-FileCopyrightText: 2019-2024 Connor McLaughlin <stenzek@gmail.com>
-// SPDX-License-Identifier: (GPL-3.0 OR CC-BY-NC-ND-4.0)
+// SPDX-FileCopyrightText: 2019-2024 Connor McLaughlin <stenzek@gmail.com>.
+// SPDX-FileCopyrightText: 2026 Kyuyrii Byakko
+// SPDX-License-Identifier: GPL-3.0-only
 
 #include "gamelistmodel.h"
 #include "qthost.h"
@@ -74,8 +75,7 @@ static void resizeAndPadPixmap(QPixmap* pm, int expected_width, int expected_hei
   *pm = padded_image;
 }
 
-static QPixmap createPlaceholderImage(const QPixmap& placeholder_pixmap, int width, int height, float scale,
-                                      const std::string& title)
+static QPixmap createPlaceholderImage(const QPixmap& placeholder_pixmap, int width, int height)
 {
   const float dpr = qApp->devicePixelRatio();
   QPixmap pm(placeholder_pixmap.copy());
@@ -84,20 +84,6 @@ static QPixmap createPlaceholderImage(const QPixmap& placeholder_pixmap, int wid
     return QPixmap();
 
   resizeAndPadPixmap(&pm, width, height, dpr);
-  QPainter painter;
-  if (painter.begin(&pm))
-  {
-    QFont font;
-    font.setPointSize(std::max(static_cast<int>(32.0f * scale), 1));
-    painter.setFont(font);
-    painter.setPen(Qt::white);
-
-    const QRect text_rc(0, 0, static_cast<int>(static_cast<float>(width)),
-                        static_cast<int>(static_cast<float>(height)));
-    painter.drawText(text_rc, Qt::AlignCenter | Qt::TextWordWrap, QString::fromStdString(title));
-    painter.end();
-  }
-
   return pm;
 }
 
@@ -174,6 +160,7 @@ void GameListModel::updateCacheSize(int width, int height)
 
 void GameListModel::reloadThemeSpecificImages()
 {
+  m_cover_pixmap_cache.Clear();
   loadThemeSpecificImages();
   refresh();
 }
@@ -196,8 +183,7 @@ void GameListModel::loadOrGenerateCover(const GameList::Entry* ge)
       }
 
       if (image.isNull())
-        image =
-          createPlaceholderImage(m_placeholder_pixmap, getCoverArtWidth(), getCoverArtHeight(), m_cover_scale, title);
+        image = createPlaceholderImage(m_placeholder_pixmap, getCoverArtWidth(), getCoverArtHeight());
 
       return image;
     });
@@ -772,6 +758,9 @@ void GameListModel::loadThemeSpecificImages()
 
   for (u32 i = 0; i < static_cast<u32>(DiscRegion::Count); i++)
     m_region_pixmaps[i] = QtUtils::GetIconForRegion(static_cast<DiscRegion>(i)).pixmap(42, 30);
+
+  m_placeholder_pixmap =
+    QIcon::fromTheme(QStringLiteral("disc-line")).pixmap(QSize(COVER_ART_WIDTH, COVER_ART_HEIGHT));
 }
 
 void GameListModel::loadCommonImages()
@@ -783,8 +772,6 @@ void GameListModel::loadCommonImages()
     m_compatibility_pixmaps[i] =
       QtUtils::GetIconForCompatibility(static_cast<GameDatabase::CompatibilityRating>(i)).pixmap(96, 24);
   }
-
-  m_placeholder_pixmap.load(QStringLiteral("%1/images/cover-placeholder.png").arg(QtHost::GetResourcesBasePath()));
 }
 
 void GameListModel::setColumnDisplayNames()

@@ -1,5 +1,6 @@
-// SPDX-FileCopyrightText: 2019-2024 Connor McLaughlin <stenzek@gmail.com>
-// SPDX-License-Identifier: (GPL-3.0 OR CC-BY-NC-ND-4.0)
+// SPDX-FileCopyrightText: 2019-2024 Connor McLaughlin <stenzek@gmail.com>.
+// SPDX-FileCopyrightText: 2026 Kyuyrii Byakko
+// SPDX-License-Identifier: GPL-3.0-only
 
 #include "vulkan_texture.h"
 #include "vulkan_builders.h"
@@ -173,6 +174,15 @@ std::unique_ptr<VulkanTexture> VulkanTexture::Create(u32 width, u32 height, u32 
 
 void VulkanTexture::Destroy(bool defer)
 {
+  if (!g_gpu_device)
+  {
+    m_descriptor_sets.clear();
+    m_view = VK_NULL_HANDLE;
+    m_image = VK_NULL_HANDLE;
+    m_allocation = VK_NULL_HANDLE;
+    return;
+  }
+
   VulkanDevice& dev = VulkanDevice::GetInstance();
   dev.UnbindTexture(this);
   if (defer)

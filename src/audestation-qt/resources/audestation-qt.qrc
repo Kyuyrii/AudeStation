@@ -110,7 +110,6 @@
 		<file>icons/camera-video.png</file>
 		<file>icons/conical-flask-red@2x.png</file>
 		<file>icons/conical-flask-red.png</file>
-		<file>icons/cover-placeholder.png</file>
 		<file>icons/debug-execute-from-cursor.png</file>
 		<file>icons/debug-execute-to-cursor.png</file>
 		<file>icons/debug-pc@2x.png</file>
@@ -157,14 +156,12 @@
 		<file>icons/flag-us.svg</file>
 		<file>icons/folder-open@2x.png</file>
 		<file>icons/folder-open.png</file>
-		<file>icons/github.png</file>
 		<file>icons/go-down-16@2x.png</file>
 		<file>icons/go-down-16.png</file>
 		<file>icons/go-up-16@2x.png</file>
 		<file>icons/go-up-16.png</file>
 		<file>icons/input-gaming@2x.png</file>
 		<file>icons/input-gaming.png</file>
-		<file>icons/IssueTracker.png</file>
 		<file>icons/list-add@2x.png</file>
 		<file>icons/list-add.png</file>
 		<file>icons/list-remove@2x.png</file>

@@ -365,7 +365,6 @@ void Host::ReleaseGPUDevice()
   if (!g_gpu_device)
     return;
 
-  ImGuiManager::DestroyOverlayTextures();
   ImGuiManager::Shutdown();
 
   INFO_LOG("Destroying {} GPU device...", GPUDevice::RenderAPIToString(g_gpu_device->GetRenderAPI()));

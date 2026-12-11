@@ -207,6 +207,7 @@ bool ImGuiManager::Initialize(float global_scale, bool show_osd_messages, Error*
 
 void ImGuiManager::Shutdown()
 {
+  ImGuiFullscreen::Shutdown();
   DestroySoftwareCursorTextures();
 
   if (ImGui::GetCurrentContext())

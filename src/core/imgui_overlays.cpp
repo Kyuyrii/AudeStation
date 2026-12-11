@@ -692,180 +692,23 @@ void ImGuiManager::DrawInputsOverlay()
 }
 
 namespace SaveStateSelectorUI {
-namespace {
-struct ListEntry
-{
-  std::string summary;
-  std::string game_details; // only in global slots
-  std::string filename;
-  std::unique_ptr<GPUTexture> preview_texture;
-  s32 slot;
-  bool global;
-};
-} // namespace
-
-static void InitializePlaceholderListEntry(ListEntry* li, const std::string& path, s32 slot, bool global);
-static void InitializeListEntry(ListEntry* li, ExtendedSaveStateInfo* ssi, const std::string& path, s32 slot,
-                                bool global);
-
-static void DestroyTextures();
-static void RefreshHotkeyLegend();
-static void Draw();
 static void ShowSlotOSDMessage();
 static std::string GetCurrentSlotPath();
 
 static constexpr const char* DATE_TIME_FORMAT =
   TRANSLATE_NOOP("SaveStateSelectorUI", "Saved at {0:%H:%M} on {0:%a} {0:%Y/%m/%d}.");
 
-static std::shared_ptr<GPUTexture> s_placeholder_texture;
-
-static std::string s_load_legend;
-static std::string s_save_legend;
-static std::string s_prev_legend;
-static std::string s_next_legend;
-
-static llvm::SmallVector<ListEntry, System::PER_GAME_SAVE_STATE_SLOTS + System::GLOBAL_SAVE_STATE_SLOTS> s_slots;
 static s32 s_current_slot = 0;
 static bool s_current_slot_global = false;
-
-static float s_open_time = 0.0f;
-static float s_close_time = 0.0f;
-
-static ImAnimatedFloat s_scroll_animated;
-static ImAnimatedFloat s_background_animated;
-
-static bool s_open = false;
 } // namespace SaveStateSelectorUI
-
-bool SaveStateSelectorUI::IsOpen()
-{
-  return s_open;
-}
-
-void SaveStateSelectorUI::Open(float open_time /* = DEFAULT_OPEN_TIME */)
-{
-  const std::string& serial = System::GetGameSerial();
-
-  s_open_time = 0.0f;
-  s_close_time = open_time;
-
-  if (s_open)
-    return;
-
-  if (!s_placeholder_texture)
-    s_placeholder_texture = ImGuiFullscreen::LoadTexture("no-save.png");
-
-  s_open = true;
-  RefreshList(serial);
-  RefreshHotkeyLegend();
-}
-
-void SaveStateSelectorUI::Close()
-{
-  s_open = false;
-  s_load_legend = {};
-  s_save_legend = {};
-  s_prev_legend = {};
-  s_next_legend = {};
-}
-
-void SaveStateSelectorUI::RefreshList(const std::string& serial)
-{
-  for (ListEntry& entry : s_slots)
-  {
-    if (entry.preview_texture)
-      g_gpu_device->RecycleTexture(std::move(entry.preview_texture));
-  }
-  s_slots.clear();
-
-  if (System::IsShutdown())
-    return;
-
-  if (!serial.empty())
-  {
-    for (s32 i = 1; i <= System::PER_GAME_SAVE_STATE_SLOTS; i++)
-    {
-      std::string path(System::GetGameSaveStateFileName(serial, i));
-      std::optional<ExtendedSaveStateInfo> ssi = System::GetExtendedSaveStateInfo(path.c_str());
-
-      ListEntry li;
-      if (ssi)
-        InitializeListEntry(&li, &ssi.value(), std::move(path), i, false);
-      else
-        InitializePlaceholderListEntry(&li, std::move(path), i, false);
-
-      s_slots.push_back(std::move(li));
-    }
-  }
-
-  for (s32 i = 1; i <= System::GLOBAL_SAVE_STATE_SLOTS; i++)
-  {
-    std::string path(System::GetGlobalSaveStateFileName(i));
-    std::optional<ExtendedSaveStateInfo> ssi = System::GetExtendedSaveStateInfo(path.c_str());
-
-    ListEntry li;
-    if (ssi)
-      InitializeListEntry(&li, &ssi.value(), std::move(path), i, true);
-    else
-      InitializePlaceholderListEntry(&li, std::move(path), i, true);
-
-    s_slots.push_back(std::move(li));
-  }
-}
 
 void SaveStateSelectorUI::Clear()
 {
-  // called on CPU thread at shutdown, textures should already be deleted, unless running
-  // big picture UI, in which case we have to delete them here...
-  ClearList();
-
   s_current_slot = 0;
   s_current_slot_global = false;
-  s_scroll_animated.Reset(0.0f);
-  s_background_animated.Reset(0.0f);
 }
 
-void SaveStateSelectorUI::ClearList()
-{
-  for (ListEntry& li : s_slots)
-  {
-    if (li.preview_texture)
-      g_gpu_device->RecycleTexture(std::move(li.preview_texture));
-  }
-  s_slots.clear();
-}
-
-void SaveStateSelectorUI::DestroyTextures()
-{
-  Close();
-
-  for (ListEntry& entry : s_slots)
-  {
-    if (entry.preview_texture)
-      g_gpu_device->RecycleTexture(std::move(entry.preview_texture));
-  }
-
-  s_placeholder_texture.reset();
-}
-
-void SaveStateSelectorUI::RefreshHotkeyLegend()
-{
-  auto format_legend_entry = [](SmallString binding, std::string_view caption) {
-    InputManager::PrettifyInputBinding(binding);
-    return fmt::format("{} - {}", binding, caption);
-  };
-
-  s_load_legend = format_legend_entry(Host::GetSmallStringSettingValue("Hotkeys", "LoadSelectedSaveState"),
-                                      TRANSLATE_SV("SaveStateSelectorUI", "Load"));
-  s_save_legend = format_legend_entry(Host::GetSmallStringSettingValue("Hotkeys", "SaveSelectedSaveState"),
-                                      TRANSLATE_SV("SaveStateSelectorUI", "Save"));
-  s_prev_legend = format_legend_entry(Host::GetSmallStringSettingValue("Hotkeys", "SelectPreviousSaveStateSlot"),
-                                      TRANSLATE_SV("SaveStateSelectorUI", "Select Previous"));
-  s_next_legend = format_legend_entry(Host::GetSmallStringSettingValue("Hotkeys", "SelectNextSaveStateSlot"),
-                                      TRANSLATE_SV("SaveStateSelectorUI", "Select Next"));
-}
-
-void SaveStateSelectorUI::SelectNextSlot(bool open_selector)
+void SaveStateSelectorUI::SelectNextSlot()
 {
   const s32 total_slots = s_current_slot_global ? System::GLOBAL_SAVE_STATE_SLOTS : System::PER_GAME_SAVE_STATE_SLOTS;
   s_current_slot++;
@@ -880,20 +723,10 @@ void SaveStateSelectorUI::SelectNextSlot(bool open_selector)
     }
   }
 
-  if (open_selector)
-  {
-    if (!s_open)
-      Open();
-
-    s_open_time = 0.0f;
-  }
-  else
-  {
-    ShowSlotOSDMessage();
-  }
+  ShowSlotOSDMessage();
 }
 
-void SaveStateSelectorUI::SelectPreviousSlot(bool open_selector)
+void SaveStateSelectorUI::SelectPreviousSlot()
 {
   s_current_slot--;
   if (s_current_slot < 0)
@@ -907,193 +740,7 @@ void SaveStateSelectorUI::SelectPreviousSlot(bool open_selector)
     }
   }
 
-  if (open_selector)
-  {
-    if (!s_open)
-      Open();
-
-    s_open_time = 0.0f;
-  }
-  else
-  {
-    ShowSlotOSDMessage();
-  }
-}
-
-void SaveStateSelectorUI::InitializeListEntry(ListEntry* li, ExtendedSaveStateInfo* ssi, const std::string& path,
-                                              s32 slot, bool global)
-{
-  if (global)
-    li->game_details = fmt::format(TRANSLATE_FS("SaveStateSelectorUI", "{} ({})"), ssi->title, ssi->serial);
-
-  li->summary = fmt::format(TRANSLATE_FS("SaveStateSelectorUI", DATE_TIME_FORMAT), *std::localtime(&ssi->timestamp));
-  li->filename = Path::GetFileName(path);
-  li->slot = slot;
-  li->global = global;
-
-  // Might not have a display yet, we're called at startup..
-  if (g_gpu_device)
-  {
-    g_gpu_device->RecycleTexture(std::move(li->preview_texture));
-
-    if (ssi->screenshot.IsValid())
-    {
-      li->preview_texture = g_gpu_device->FetchTexture(ssi->screenshot.GetWidth(), ssi->screenshot.GetHeight(), 1, 1, 1,
-                                                       GPUTexture::Type::Texture, GPUTexture::Format::RGBA8,
-                                                       ssi->screenshot.GetPixels(), ssi->screenshot.GetPitch());
-      if (!li->preview_texture) [[unlikely]]
-        ERROR_LOG("Failed to upload save state image to GPU");
-    }
-  }
-}
-
-void SaveStateSelectorUI::InitializePlaceholderListEntry(ListEntry* li, const std::string& path, s32 slot, bool global)
-{
-  li->summary = TRANSLATE_STR("SaveStateSelectorUI", "No save present in this slot.");
-  li->slot = slot;
-  li->global = global;
-}
-
-void SaveStateSelectorUI::Draw()
-{
-  static constexpr float SCROLL_ANIMATION_TIME = 0.25f;
-  static constexpr float BG_ANIMATION_TIME = 0.15f;
-
-  const auto& io = ImGui::GetIO();
-  const float scale = ImGuiManager::GetGlobalScale();
-  const float width = (600.0f * scale);
-  const float height = (420.0f * scale);
-
-  const float padding_and_rounding = 15.0f * scale;
-  ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, padding_and_rounding);
-  ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(padding_and_rounding, padding_and_rounding));
-  ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4(0.11f, 0.15f, 0.17f, 0.8f));
-  ImGui::SetNextWindowSize(ImVec2(width, height), ImGuiCond_Always);
-  ImGui::SetNextWindowPos(ImVec2(io.DisplaySize.x * 0.5f, io.DisplaySize.y * 0.5f), ImGuiCond_Always,
-                          ImVec2(0.5f, 0.5f));
-
-  if (ImGui::Begin("##save_state_selector", nullptr,
-                   ImGuiWindowFlags_NoFocusOnAppearing | ImGuiWindowFlags_NoInputs | ImGuiWindowFlags_NoTitleBar |
-                     ImGuiWindowFlags_NoScrollbar))
-  {
-    // Leave 2 lines for the legend
-    const float legend_margin = ImGui::GetFontSize() * 2.0f + ImGui::GetStyle().ItemSpacing.y * 3.0f;
-    const float padding = 10.0f * scale;
-
-    ImGui::BeginChild("##item_list", ImVec2(0, -legend_margin), false,
-                      ImGuiWindowFlags_NoFocusOnAppearing | ImGuiWindowFlags_NoInputs | ImGuiWindowFlags_NoTitleBar |
-                        ImGuiWindowFlags_NoBackground);
-    {
-      const s32 current_slot = GetCurrentSlot();
-      const bool current_slot_global = IsCurrentSlotGlobal();
-      const ImVec2 image_size = ImVec2(128.0f * scale, (128.0f / (4.0f / 3.0f)) * scale);
-      const float item_width = std::floor(width - (padding_and_rounding * 2.0f) - ImGui::GetStyle().ScrollbarSize);
-      const float item_height = std::floor(image_size.y + padding * 2.0f);
-      const float text_indent = image_size.x + padding + padding;
-
-      for (size_t i = 0; i < s_slots.size(); i++)
-      {
-        const ListEntry& entry = s_slots[i];
-        const float y_start = item_height * static_cast<float>(i);
-
-        if (entry.slot == current_slot && entry.global == current_slot_global)
-        {
-          ImGui::SetCursorPosY(y_start);
-
-          const ImVec2 p_start(ImGui::GetCursorScreenPos());
-          const ImVec2 p_end(p_start.x + item_width, p_start.y + item_height);
-          const ImRect item_rect(p_start, p_end);
-          const ImRect& window_rect = ImGui::GetCurrentWindow()->ClipRect;
-          if (!window_rect.Contains(item_rect))
-          {
-            float scroll_target = ImGui::GetScrollY();
-            if (item_rect.Min.y < window_rect.Min.y)
-              scroll_target = (ImGui::GetScrollY() - (window_rect.Min.y - item_rect.Min.y));
-            else if (item_rect.Max.y > window_rect.Max.y)
-              scroll_target = (ImGui::GetScrollY() + (item_rect.Max.y - window_rect.Max.y));
-
-            if (scroll_target != s_scroll_animated.GetEndValue())
-              s_scroll_animated.Start(ImGui::GetScrollY(), scroll_target, SCROLL_ANIMATION_TIME);
-          }
-
-          if (s_scroll_animated.IsActive())
-            ImGui::SetScrollY(s_scroll_animated.UpdateAndGetValue());
-
-          if (s_background_animated.GetEndValue() != p_start.y)
-            s_background_animated.Start(s_background_animated.UpdateAndGetValue(), p_start.y, BG_ANIMATION_TIME);
-
-          ImVec2 highlight_pos;
-          if (s_background_animated.IsActive())
-            highlight_pos = ImVec2(p_start.x, s_background_animated.UpdateAndGetValue());
-          else
-            highlight_pos = p_start;
-
-          ImGui::GetWindowDrawList()->AddRectFilled(highlight_pos,
-                                                    ImVec2(highlight_pos.x + item_width, highlight_pos.y + item_height),
-                                                    ImColor(0.22f, 0.30f, 0.34f, 0.9f), padding_and_rounding);
-        }
-
-        if (GPUTexture* preview_texture =
-              entry.preview_texture ? entry.preview_texture.get() : s_placeholder_texture.get())
-        {
-          ImGui::SetCursorPosY(y_start + padding);
-          ImGui::SetCursorPosX(padding);
-          ImGui::Image(preview_texture, image_size);
-        }
-
-        ImGui::SetCursorPosY(y_start + padding);
-
-        ImGui::Indent(text_indent);
-
-        ImGui::TextUnformatted(TinyString::from_format(entry.global ?
-                                                         TRANSLATE_FS("SaveStateSelectorUI", "Global Slot {}") :
-                                                         TRANSLATE_FS("SaveStateSelectorUI", "Game Slot {}"),
-                                                       entry.slot)
-                                 .c_str());
-        if (entry.global)
-          ImGui::TextUnformatted(entry.game_details.c_str(), entry.game_details.c_str() + entry.game_details.length());
-        ImGui::TextUnformatted(entry.summary.c_str(), entry.summary.c_str() + entry.summary.length());
-        ImGui::PushFont(ImGuiManager::GetFixedFont());
-        ImGui::TextUnformatted(entry.filename.data(), entry.filename.data() + entry.filename.length());
-        ImGui::PopFont();
-
-        ImGui::Unindent(text_indent);
-        ImGui::SetCursorPosY(y_start);
-        ImGui::ItemSize(ImVec2(item_width, item_height));
-      }
-    }
-    ImGui::EndChild();
-
-    ImGui::BeginChild("##legend", ImVec2(0, 0), false,
-                      ImGuiWindowFlags_NoFocusOnAppearing | ImGuiWindowFlags_NoInputs | ImGuiWindowFlags_NoTitleBar |
-                        ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoBackground);
-    {
-      ImGui::SetCursorPosX(padding);
-      if (ImGui::BeginTable("table", 2))
-      {
-        ImGui::TableNextColumn();
-        ImGui::TextUnformatted(s_load_legend.c_str());
-        ImGui::TableNextColumn();
-        ImGui::TextUnformatted(s_prev_legend.c_str());
-        ImGui::TableNextColumn();
-        ImGui::TextUnformatted(s_save_legend.c_str());
-        ImGui::TableNextColumn();
-        ImGui::TextUnformatted(s_next_legend.c_str());
-
-        ImGui::EndTable();
-      }
-    }
-    ImGui::EndChild();
-  }
-  ImGui::End();
-
-  ImGui::PopStyleVar(2);
-  ImGui::PopStyleColor();
-
-  // auto-close
-  s_open_time += io.DeltaTime;
-  if (s_open_time >= s_close_time)
-    Close();
+  ShowSlotOSDMessage();
 }
 
 s32 SaveStateSelectorUI::GetCurrentSlot()
@@ -1147,8 +794,6 @@ void SaveStateSelectorUI::LoadCurrentSlot()
         Host::OSD_INFO_DURATION);
     }
   }
-
-  Close();
 }
 
 void SaveStateSelectorUI::SaveCurrentSlot()
@@ -1164,8 +809,6 @@ void SaveStateSelectorUI::SaveCurrentSlot()
                               Host::OSD_ERROR_DURATION);
     }
   }
-
-  Close();
 }
 
 void SaveStateSelectorUI::ShowSlotOSDMessage()
@@ -1184,19 +827,4 @@ void SaveStateSelectorUI::ShowSlotOSDMessage()
       fmt::format(TRANSLATE_FS("SaveStateSelectorUI", "Global Save Slot {0} selected ({1})."), GetCurrentSlot(), date) :
       fmt::format(TRANSLATE_FS("SaveStateSelectorUI", "Save Slot {0} selected ({1})."), GetCurrentSlot(), date),
     Host::OSD_QUICK_DURATION);
-}
-
-void ImGuiManager::RenderOverlayWindows()
-{
-  const System::State state = System::GetState();
-  if (state != System::State::Shutdown)
-  {
-    if (SaveStateSelectorUI::s_open)
-      SaveStateSelectorUI::Draw();
-  }
-}
-
-void ImGuiManager::DestroyOverlayTextures()
-{
-  SaveStateSelectorUI::DestroyTextures();
 }

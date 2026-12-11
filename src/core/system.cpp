@@ -3816,11 +3816,6 @@ void System::UpdateRunningGame(const std::string_view path, CDImage* image, bool
   if (s_running_game_serial != prev_serial)
     UpdateSessionTime(prev_serial);
 
-  if (SaveStateSelectorUI::IsOpen())
-    SaveStateSelectorUI::RefreshList(s_running_game_serial);
-  else
-    SaveStateSelectorUI::ClearList();
-
   Host::OnGameChanged(s_running_game_path, s_running_game_serial, s_running_game_title);
 }
 
@@ -5436,7 +5431,6 @@ bool System::PresentDisplay(bool skip_present, bool explicit_present)
   }
 
   // Debug windows are always rendered, otherwise mouse input breaks on skip.
-  ImGuiManager::RenderOverlayWindows();
   ImGuiManager::RenderDebugWindows();
 
   bool do_present;

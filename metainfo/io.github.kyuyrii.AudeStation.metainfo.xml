@@ -30,6 +30,19 @@
     </p>
   </description>
   <releases>
+    <release version="0.3" date="2026-12-11">
+      <description>
+        <ul>
+          <li>Removed the use of cover-placeholder.png.</li>
+          <li>Removed the window that appeared when switching save slots using F3 or F4.</li>
+          <li>Trying again to fix the bug that causes AudeStation to remain open in the background.</li>
+          <li>In SettingsWindow, QListWidget has been replaced by QTabBar.</li>
+          <li>Removed the options to open the Github repository and the issues page from the Help menubar.</li>
+          <li>Slightly increased the vertical size of the Cover Downloader.</li>
+          <li>Removed the use of the game icon in the AudeStation window.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.2" date="2026-12-11">
       <description>
         <ul>

@@ -30,16 +30,56 @@
 
 #include <QtGui/QWheelEvent>
 #include <QtWidgets/QMessageBox>
+#include <QtWidgets/QProxyStyle>
 #include <QtWidgets/QScrollBar>
+#include <QtWidgets/QStyleOptionTab>
+#include <QtWidgets/QTabBar>
 #include <QtWidgets/QTextEdit>
 
 Log_SetChannel(SettingsWindow);
+
+namespace {
+class VerticalIconTabBarStyle final : public QProxyStyle
+{
+public:
+  using QProxyStyle::QProxyStyle;
+
+  QSize sizeFromContents(ContentsType type, const QStyleOption* option, const QSize& size,
+                         const QWidget* widget) const override
+  {
+    QSize s = QProxyStyle::sizeFromContents(type, option, size, widget);
+    if (type == CT_TabBarTab)
+    {
+      s.transpose();
+      s = s.expandedTo(QSize(44, 44));
+    }
+    return s;
+  }
+
+  void drawControl(ControlElement element, const QStyleOption* option, QPainter* painter,
+                   const QWidget* widget = nullptr) const override
+  {
+    if (element == CE_TabBarTabLabel)
+    {
+      if (const auto* tab = qstyleoption_cast<const QStyleOptionTab*>(option))
+      {
+        QStyleOptionTab opt(*tab);
+        opt.shape = QTabBar::RoundedNorth;
+        QProxyStyle::drawControl(element, &opt, painter, widget);
+        return;
+      }
+    }
+    QProxyStyle::drawControl(element, option, painter, widget);
+  }
+};
+} // namespace
 
 static QList<SettingsWindow*> s_open_game_properties_dialogs;
 
 SettingsWindow::SettingsWindow() : QWidget()
 {
   m_ui.setupUi(this);
+  m_ui.settingsCategory->setStyle(new VerticalIconTabBarStyle());
   setWindowFlags(windowFlags() & ~Qt::WindowContextHelpButtonHint);
   addPages();
   connectUi();
@@ -50,6 +90,7 @@ SettingsWindow::SettingsWindow(const std::string& path, const std::string& seria
   : QWidget(), m_sif(std::move(sif)), m_database_entry(entry)
 {
   m_ui.setupUi(this);
+  m_ui.settingsCategory->setStyle(new VerticalIconTabBarStyle());
   setWindowFlags(windowFlags() & ~Qt::WindowContextHelpButtonHint);
 
   addWidget(new GameSummaryWidget(path, serial, region, entry, this, m_ui.settingsContainer), tr("Summary"),
@@ -152,7 +193,7 @@ void SettingsWindow::reloadPages()
   {
     const int row = m_ui.settingsContainer->count() - 1;
 
-    delete m_ui.settingsCategory->takeItem(row);
+    m_ui.settingsCategory->removeTab(row);
 
     QWidget* widget = m_ui.settingsContainer->widget(row);
     m_ui.settingsContainer->removeWidget(widget);
@@ -180,11 +221,10 @@ void SettingsWindow::connectUi()
     m_ui.clearGameSettings = nullptr;
   }
 
-  m_ui.settingsCategory->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Minimum);
-  m_ui.settingsCategory->setCurrentRow(0);
+  m_ui.settingsCategory->setCurrentIndex(0);
   m_ui.settingsContainer->setCurrentIndex(0);
   m_ui.helpText->setText(m_category_help_text[0]);
-  connect(m_ui.settingsCategory, &QListWidget::currentRowChanged, this, &SettingsWindow::onCategoryCurrentRowChanged);
+  connect(m_ui.settingsCategory, &QTabBar::currentChanged, this, &SettingsWindow::onCategoryCurrentRowChanged);
   connect(m_ui.close, &QPushButton::clicked, this, &SettingsWindow::close);
   if (m_ui.restoreDefaults)
     connect(m_ui.restoreDefaults, &QPushButton::clicked, this, &SettingsWindow::onRestoreDefaultsClicked);
@@ -196,12 +236,9 @@ void SettingsWindow::connectUi()
 
 void SettingsWindow::addWidget(QWidget* widget, QString title, QString icon, QString help_text)
 {
-  const int index = m_ui.settingsCategory->count();
-
-  QListWidgetItem* item = new QListWidgetItem(m_ui.settingsCategory);
-  item->setText(title);
-  if (!icon.isEmpty())
-    item->setIcon(QIcon::fromTheme(icon));
+  const int index = m_ui.settingsCategory->addTab(QIcon::fromTheme(icon), QString());
+  m_ui.settingsCategory->setTabToolTip(index, title);
+  m_ui.settingsCategory->setTabData(index, title);
 
   m_ui.settingsContainer->addWidget(widget);
 
@@ -215,10 +252,10 @@ void SettingsWindow::setCategory(const char* category)
 
   for (int i = 0; i < m_ui.settingsCategory->count(); i++)
   {
-    if (translated_category == m_ui.settingsCategory->item(i)->text())
+    if (translated_category == m_ui.settingsCategory->tabData(i).toString())
     {
       // will also update the visible widget
-      m_ui.settingsCategory->setCurrentRow(i);
+      m_ui.settingsCategory->setCurrentIndex(i);
       break;
     }
   }
@@ -324,7 +361,7 @@ bool SettingsWindow::eventFilter(QObject* object, QEvent* event)
     if (m_current_help_widget)
     {
       m_current_help_widget = nullptr;
-      m_ui.helpText->setText(m_category_help_text[m_ui.settingsCategory->currentRow()]);
+      m_ui.helpText->setText(m_category_help_text[m_ui.settingsCategory->currentIndex()]);
     }
   }
   else if (event->type() == QEvent::Wheel)

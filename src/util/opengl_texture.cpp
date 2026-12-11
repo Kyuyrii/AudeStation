@@ -1,5 +1,6 @@
-// SPDX-FileCopyrightText: 2019-2024 Connor McLaughlin <stenzek@gmail.com>
-// SPDX-License-Identifier: (GPL-3.0 OR CC-BY-NC-ND-4.0)
+// SPDX-FileCopyrightText: 2019-2024 Connor McLaughlin <stenzek@gmail.com>.
+// SPDX-FileCopyrightText: 2026 Kyuyrii Byakko
+// SPDX-License-Identifier: GPL-3.0-only
 
 #include "opengl_texture.h"
 #include "opengl_device.h"
@@ -101,8 +102,11 @@ OpenGLTexture::~OpenGLTexture()
 {
   if (m_id != 0)
   {
-    OpenGLDevice::GetInstance().UnbindTexture(this);
-    glDeleteTextures(1, &m_id);
+    if (g_gpu_device)
+    {
+      OpenGLDevice::GetInstance().UnbindTexture(this);
+      glDeleteTextures(1, &m_id);
+    }
     m_id = 0;
   }
 }
