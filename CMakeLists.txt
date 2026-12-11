@@ -86,12 +86,16 @@ install(DIRECTORY "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/translations"
   DESTINATION "${CMAKE_INSTALL_DATADIR}/audestation"
   OPTIONAL
 )
-install(FILES "${CMAKE_SOURCE_DIR}/data/io.github.kyuyrii.AudeStation.desktop"
+install(FILES "${CMAKE_SOURCE_DIR}/metainfo/io.github.kyuyrii.AudeStation.desktop"
   DESTINATION "${CMAKE_INSTALL_DATADIR}/applications"
   OPTIONAL
 )
-install(FILES "${CMAKE_SOURCE_DIR}/data/io.github.kyuyrii.AudeStation.png"
-  DESTINATION "${CMAKE_INSTALL_DATADIR}/icons/hicolor/512x512/apps"
+install(FILES "${CMAKE_SOURCE_DIR}/metainfo/io.github.kyuyrii.AudeStation.svg"
+  DESTINATION "${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps"
+  OPTIONAL
+)
+install(FILES "${CMAKE_SOURCE_DIR}/metainfo/io.github.kyuyrii.AudeStation.metainfo.xml"
+  DESTINATION "${CMAKE_INSTALL_DATADIR}/metainfo"
   OPTIONAL
 )
 

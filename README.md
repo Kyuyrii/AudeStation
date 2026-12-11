@@ -1,6 +1,6 @@
 
 <h1 align="center">
-<img src="io.github.kyuyrii.AudeStation.svg" width="140" height="140">
+<img src="metainfo/io.github.kyuyrii.AudeStation.svg" width="140" height="140">
   <br>
   AudeStation
 </h1>
@@ -8,6 +8,13 @@
 <p align="center">
   PlayStation 1 emulator
 </p>
+
+<h1 align="center">
+<a href="https://snapcraft.io/audestation">
+    <img width='180' alt="Get it from the Snap Store" src=https://snapcraft.io/en/dark/install.svg />
+  </a>
+
+</h1>
 
 <p align="center">
   <img width="842" height="483" src="metainfo/audestation_lubuntu.png" />
@@ -18,11 +25,6 @@ AudeStation is a fork of the last version of DuckStation that used the GPL3 lice
 It is not a successor; it is much simpler and focused solely on Linux.
 
 A "BIOS" ROM image is required to to start the emulator and to play games. You can use an image from any hardware version or region, although mismatching game regions and BIOS regions may have compatibility issues. A ROM image is not provided with the emulator for legal reasons, you should dump this from your own console using Caetla or other means.
-
-## Downloading and running
-<a href="https://snapcraft.io/audestation">
-   <img width='180' alt="Get it from the Snap Store" src=https://snapcraft.io/en/dark/install.svg />
-</a>
 
 ### LibCrypt protection and SBI files
 

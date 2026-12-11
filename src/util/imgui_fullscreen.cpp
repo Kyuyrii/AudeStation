@@ -249,6 +249,7 @@ void ImGuiFullscreen::Shutdown()
   g_large_font = nullptr;
 
   s_texture_cache.Clear();
+  s_texture_cache.ManualEvict();
 
   s_notifications.clear();
   s_background_progress_dialogs.clear();

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.kyuyrii.AudeStation</id>
+  <url type="homepage">https://github.com/Kyuyrii/AudeStation</url>
+  <url type="bugtracker">https://github.com/Kyuyrii/AudeStation/issues</url>
+  <url type="vcs-browser">https://github.com/Kyuyrii/AudeStation</url>
+  <url type="contact">https://github.com/Kyuyrii/AudeStation/issues</url>
+  <developer id="io.github.kyuyrii">
+    <name>Kyuyrii</name>
+  </developer>
+  <name>AudeStation</name>
+  <summary>PlayStation 1 Emulator</summary>
+
+  <recommends>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">768</display_length>
+  </recommends>
+
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <content_rating type="oars-1.1"/>
+  <categories>
+    <category>Game</category>
+    <category>Emulator</category>
+  </categories>
+  <description>
+    <p>
+      A simplified fork of DuckStation.
+    </p>
+  </description>
+  <releases>
+    <release version="0.2" date="2026-12-11">
+      <description>
+        <ul>
+          <li>The toolbar now comes pre-activated.</li>
+          <li>The app version is now defined by the metainfo file.</li>
+          <li>Trying to fix a bug that caused AudeStation to remain open in the background.</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <launchable type="desktop-id">io.github.kyuyrii.AudeStation.desktop</launchable>
+  <branding>
+    <color type="primary" scheme_preference="light">#232634</color>
+    <color type="primary" scheme_preference="dark">#232634</color>
+  </branding>
+  <screenshots>
+    <screenshot type="default">
+      <image width="1568" height="900">https://raw.githubusercontent.com/Kyuyrii/AudeStation/2e3a1f04c99d2a43282a50c8d6f21c3ba9df0908/metainfo/audestation_lubuntu.png</image>
+      <caption>AudeStation on Lubuntu</caption>
+    </screenshot>
+  </screenshots>
+
+</component>

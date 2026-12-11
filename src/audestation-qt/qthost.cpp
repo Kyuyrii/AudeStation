@@ -2070,7 +2070,7 @@ void QtHost::PrintCommandLineVersion()
 {
   InitializeEarlyConsole();
 
-  std::fprintf(stderr, "AudeStation Version %s (%s)\n", g_scm_tag_str, g_scm_branch_str);
+  std::fprintf(stderr, "AudeStation Version %s\n", g_scm_tag_str);
   std::fprintf(stderr, "https://github.com/Kyuyrii/AudeStation\n");
   std::fprintf(stderr, "\n");
 }

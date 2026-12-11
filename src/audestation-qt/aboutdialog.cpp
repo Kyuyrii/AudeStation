@@ -22,17 +22,16 @@ void AboutDialog::show(QWidget* parent)
 {
   const QString title = QObject::tr("About AudeStation");
   const QString text = QStringLiteral(R"(
-<h3>AudeStation %1 (%2)</h3>
-<p>%3</p>
-<p><b>%4:</b><br>
-Connor McLaughlin &lt;stenzek@gmail.com&gt;<br>
-Kyuyrii Byakko<br>
-<p>%5 <a href="https://www.svgrepo.com">SVG Repo</a></p>
-<p><a href="https://github.com/Kyuyrii/AudeStation/blob/main/LICENSE">%6</a> | 
+<h3>AudeStation %1</h3>
+<p>%2</p>
+<p><b>%3:</b><br>
+DuckStation: Connor McLaughlin &lt;stenzek@gmail.com&gt;<br>
+AudeStation: Kyuyrii Byakko</p>
+<p>%4 <a href="https://www.svgrepo.com">SVG Repo</a></p>
+<p><a href="https://github.com/Kyuyrii/AudeStation/blob/main/LICENSE">%5</a> |
 <a href="https://github.com/Kyuyrii/AudeStation">GitHub</a></p>
 )")
                          .arg(QLatin1StringView(g_scm_tag_str))
-                         .arg(QLatin1StringView(g_scm_branch_str))
                          .arg(QObject::tr("AudeStation is a free and open-source simulator/emulator of the Sony "
                                           "PlayStation<span style=\"vertical-align:super;\">TM</span> console, focusing on "
                                           "playability, speed, and long-term maintainability."))
