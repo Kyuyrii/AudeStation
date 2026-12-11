@@ -555,11 +555,6 @@
     <string>Resume State</string>
    </property>
   </action>
-  <action name="actionGlobal_State">
-   <property name="text">
-    <string>Global State</string>
-   </property>
-  </action>
   <action name="actionDebugShowVRAM">
    <property name="checkable">
     <bool>true</bool>

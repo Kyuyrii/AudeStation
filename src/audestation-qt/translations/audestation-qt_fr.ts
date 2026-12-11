@@ -3218,8 +3218,8 @@ Ce fichier peut faire plusieurs gigaoctets, alors attention à l&apos;usure SSD.
         <location filename="../qthost.cpp" line="770"/>
         <location filename="../qthost.cpp" line="797"/>
         <location filename="../qthost.cpp" line="1199"/>
-        <location filename="../qthost.cpp" line="1333"/>
-        <location filename="../qthost.cpp" line="1354"/>
+        <location filename="../qthost.cpp" line="1331"/>
+        <location filename="../qthost.cpp" line="1350"/>
         <source>Error</source>
         <translation>Erreur</translation>
     </message>
@@ -3271,23 +3271,23 @@ Do you want to %1 anyway?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="1333"/>
-        <location filename="../qthost.cpp" line="1354"/>
+        <location filename="../qthost.cpp" line="1331"/>
+        <location filename="../qthost.cpp" line="1350"/>
         <source>Failed to save state: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="1853"/>
+        <location filename="../qthost.cpp" line="1849"/>
         <source>%1x%2</source>
         <translation>%1x%2</translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="1862"/>
+        <location filename="../qthost.cpp" line="1858"/>
         <source>Game: %1 FPS</source>
         <translation>Jeu : %1 IPS</translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="1872"/>
+        <location filename="../qthost.cpp" line="1868"/>
         <source>Video: %1 FPS (%2%)</source>
         <translation>Vidéo : %1 IPS (%2%)</translation>
     </message>
@@ -5951,8 +5951,8 @@ L&apos;analyse récursive prend plus de temps, mais elle permet d&apos;identifie
     </message>
     <message>
         <location filename="../mainwindow.ui" line="42"/>
-        <location filename="../mainwindow.cpp" line="1184"/>
-        <location filename="../mainwindow.cpp" line="1394"/>
+        <location filename="../mainwindow.cpp" line="1174"/>
+        <location filename="../mainwindow.cpp" line="1384"/>
         <source>Change Disc</source>
         <translation>Changer le Disque</translation>
     </message>
@@ -5965,7 +5965,7 @@ L&apos;analyse récursive prend plus de temps, mais elle permet d&apos;identifie
     <message>
         <location filename="../mainwindow.ui" line="64"/>
         <location filename="../mainwindow.cpp" line="708"/>
-        <location filename="../mainwindow.cpp" line="1055"/>
+        <location filename="../mainwindow.cpp" line="1045"/>
         <source>Load State</source>
         <translation>Charger un Etat</translation>
     </message>
@@ -6105,17 +6105,17 @@ L&apos;analyse récursive prend plus de temps, mais elle permet d&apos;identifie
         <translation>Raccourcis</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="828"/>
+        <location filename="../mainwindow.ui" line="823"/>
         <source>Memory &amp;Scanner</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="839"/>
+        <location filename="../mainwindow.ui" line="834"/>
         <source>Show Game Icons (List View)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="847"/>
+        <location filename="../mainwindow.ui" line="842"/>
         <source>Media Ca&amp;pture</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6156,22 +6156,22 @@ L&apos;analyse récursive prend plus de temps, mais elle permet d&apos;identifie
         <translation>Paramètres</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="623"/>
+        <location filename="../mainwindow.ui" line="618"/>
         <source>Show CD-ROM State</source>
         <translation>Afficher état CD-ROM</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="671"/>
+        <location filename="../mainwindow.ui" line="666"/>
         <source>&amp;Memory Cards</source>
         <translation>Cartes &amp;mémoire</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="818"/>
+        <location filename="../mainwindow.ui" line="813"/>
         <source>Power Off &amp;Without Saving</source>
         <translation>Éteindre sans sauvegarder</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="823"/>
+        <location filename="../mainwindow.ui" line="818"/>
         <source>Cover Downloader</source>
         <translation>Téléchargeur de jaquette</translation>
     </message>
@@ -6246,173 +6246,168 @@ L&apos;analyse récursive prend plus de temps, mais elle permet d&apos;identifie
         <translation>Reprendre l&apos;état</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="560"/>
-        <source>Global State</source>
-        <translation>État complet</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="568"/>
+        <location filename="../mainwindow.ui" line="563"/>
         <source>Show VRAM</source>
         <translation>Afficher la VRAM</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="576"/>
+        <location filename="../mainwindow.ui" line="571"/>
         <source>Dump CPU to VRAM Copies</source>
         <translation>Copier le CPU vers la VRAM</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="584"/>
+        <location filename="../mainwindow.ui" line="579"/>
         <source>Dump VRAM to CPU Copies</source>
         <translation>Copier la VRAM vers le CPU</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="592"/>
+        <location filename="../mainwindow.ui" line="587"/>
         <source>Disable All Enhancements</source>
         <translation>Désactiver toutes les améliorations</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="597"/>
+        <location filename="../mainwindow.ui" line="592"/>
         <source>Dump RAM...</source>
         <translation>Copier la RAM...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="602"/>
+        <location filename="../mainwindow.ui" line="597"/>
         <source>Dump VRAM...</source>
         <translation>Copier la VRAM...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="607"/>
+        <location filename="../mainwindow.ui" line="602"/>
         <source>Dump SPU RAM...</source>
         <translation>Copier la RAM SPU...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="615"/>
+        <location filename="../mainwindow.ui" line="610"/>
         <source>Show GPU State</source>
         <translation>Afficher l&apos;Etat du GPU</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="631"/>
+        <location filename="../mainwindow.ui" line="626"/>
         <source>Show SPU State</source>
         <translation>Afficher l&apos;Etat du SPU</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="639"/>
+        <location filename="../mainwindow.ui" line="634"/>
         <source>Show Timers State</source>
         <translation>Afficher l&apos;Etat du Compteur</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="647"/>
+        <location filename="../mainwindow.ui" line="642"/>
         <source>Show MDEC State</source>
         <translation>Afficher l&apos;Etat du MDEC</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="655"/>
+        <location filename="../mainwindow.ui" line="650"/>
         <source>Show DMA State</source>
         <translation>Afficher l&apos;état DMA</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="663"/>
+        <location filename="../mainwindow.ui" line="658"/>
         <source>&amp;Screenshot</source>
         <translation>&amp;Capture d&apos;Ecran</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="679"/>
+        <location filename="../mainwindow.ui" line="674"/>
         <location filename="../mainwindow.cpp" line="705"/>
         <source>Resume</source>
         <translation>Reprendre</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="682"/>
+        <location filename="../mainwindow.ui" line="677"/>
         <source>Resumes the last save state created.</source>
         <translation>Reprendre la dernière sauvegarde d&apos;état créée.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="693"/>
+        <location filename="../mainwindow.ui" line="688"/>
         <source>&amp;Toolbar</source>
         <translation>&amp;Barre d&apos;Outils</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="704"/>
+        <location filename="../mainwindow.ui" line="699"/>
         <source>&amp;Status Bar</source>
         <translation>Barre  de &amp;Statut</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="712"/>
+        <location filename="../mainwindow.ui" line="707"/>
         <source>Game &amp;List</source>
         <translation>&amp;Liste de Jeu</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="720"/>
+        <location filename="../mainwindow.ui" line="715"/>
         <source>System &amp;Display</source>
         <translation>&amp;Afficher le Système</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="731"/>
+        <location filename="../mainwindow.ui" line="726"/>
         <source>Game &amp;Properties</source>
         <translation>&amp;Propriétés de jeu</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="736"/>
+        <location filename="../mainwindow.ui" line="731"/>
         <source>Memory &amp;Card Editor</source>
         <translation>Editeur de &amp;Carte Mémoire</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="741"/>
+        <location filename="../mainwindow.ui" line="736"/>
         <source>CPU D&amp;ebugger</source>
         <translation>Débogu&amp;eur CPU</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="749"/>
+        <location filename="../mainwindow.ui" line="744"/>
         <source>Enable GDB Server</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="757"/>
+        <location filename="../mainwindow.ui" line="752"/>
         <source>Game &amp;Grid</source>
         <translation>&amp;Grille de Jeu</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="768"/>
+        <location filename="../mainwindow.ui" line="763"/>
         <source>Merge Multi-Disc Games</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="779"/>
+        <location filename="../mainwindow.ui" line="774"/>
         <source>Show Titles (Grid View)</source>
         <translation>Afficher les Titres (Vue Grille)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="784"/>
+        <location filename="../mainwindow.ui" line="779"/>
         <source>Zoom &amp;In (Grid View)</source>
         <translation>&amp;Zoomer (Vue Grille)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="787"/>
+        <location filename="../mainwindow.ui" line="782"/>
         <source>Ctrl++</source>
         <translation>Ctrl++</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="792"/>
+        <location filename="../mainwindow.ui" line="787"/>
         <source>Zoom &amp;Out (Grid View)</source>
         <translation>&amp;Dézoomer (Vue Grille)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="795"/>
+        <location filename="../mainwindow.ui" line="790"/>
         <source>Ctrl+-</source>
         <translation>Ctrl+-</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="800"/>
+        <location filename="../mainwindow.ui" line="795"/>
         <source>Refresh &amp;Covers (Grid View)</source>
         <translation>Rafraîchir les &amp;Couvertures (Vue Grille)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="805"/>
+        <location filename="../mainwindow.ui" line="800"/>
         <source>Open Memory Card Directory...</source>
         <translation>Ouvrir le Répertoire de la Carte Mémoire...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="810"/>
+        <location filename="../mainwindow.ui" line="805"/>
         <source>Open Data Directory...</source>
         <translation>Ouvrir le Répertoire de Données...</translation>
     </message>
@@ -6423,9 +6418,9 @@ L&apos;analyse récursive prend plus de temps, mais elle permet d&apos;identifie
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="217"/>
-        <location filename="../mainwindow.cpp" line="944"/>
-        <location filename="../mainwindow.cpp" line="1075"/>
-        <location filename="../mainwindow.cpp" line="1309"/>
+        <location filename="../mainwindow.cpp" line="934"/>
+        <location filename="../mainwindow.cpp" line="1065"/>
+        <location filename="../mainwindow.cpp" line="1299"/>
         <source>Error</source>
         <translation>Erreur</translation>
     </message>
@@ -6441,7 +6436,7 @@ L&apos;analyse récursive prend plus de temps, mais elle permet d&apos;identifie
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="573"/>
-        <location filename="../mainwindow.cpp" line="1169"/>
+        <location filename="../mainwindow.cpp" line="1159"/>
         <source>Select Disc Image</source>
         <translation>Choisir une Image Disque</translation>
     </message>
@@ -6468,7 +6463,7 @@ L&apos;analyse récursive prend plus de temps, mais elle permet d&apos;identifie
     <message>
         <location filename="../mainwindow.cpp" line="734"/>
         <location filename="../mainwindow.cpp" line="816"/>
-        <location filename="../mainwindow.cpp" line="855"/>
+        <location filename="../mainwindow.cpp" line="850"/>
         <source>Game Save %1 (%2)</source>
         <translation>Sauvegarde du jeu %1 (%2)</translation>
     </message>
@@ -6503,13 +6498,13 @@ Les sauvegardes ne seront pas récupérables.</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="802"/>
-        <location filename="../mainwindow.cpp" line="844"/>
+        <location filename="../mainwindow.cpp" line="839"/>
         <source>Select Save State File</source>
         <translation>Sélectionnez un fichier de sauvegarde d&apos;état</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="802"/>
-        <location filename="../mainwindow.cpp" line="844"/>
+        <location filename="../mainwindow.cpp" line="839"/>
         <source>Save States (*.sav)</source>
         <translation>Sauvegardes d&apos;état (*.sav)</translation>
     </message>
@@ -6520,64 +6515,52 @@ Les sauvegardes ne seront pas récupérables.</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="816"/>
-        <location filename="../mainwindow.cpp" line="855"/>
+        <location filename="../mainwindow.cpp" line="850"/>
         <source>Game Save %1 (Empty)</source>
         <translation>Sauvegarde du jeu %1 (vide)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="822"/>
-        <location filename="../mainwindow.cpp" line="861"/>
-        <source>Global Save %1 (%2)</source>
-        <translation>Sauvegarde globale %1 (%2)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="822"/>
-        <location filename="../mainwindow.cpp" line="861"/>
-        <source>Global Save %1 (Empty)</source>
-        <translation>Sauvegarde globale %1 (vide)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="839"/>
+        <location filename="../mainwindow.cpp" line="834"/>
         <source>Save To File...</source>
         <translation>Sauvegarder vers fichier...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="916"/>
+        <location filename="../mainwindow.cpp" line="906"/>
         <source>Enable Cheats</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="924"/>
+        <location filename="../mainwindow.cpp" line="914"/>
         <source>Enable For All Games</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="925"/>
+        <location filename="../mainwindow.cpp" line="915"/>
         <source>Enable For This Game</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="944"/>
+        <location filename="../mainwindow.cpp" line="934"/>
         <source>Failed to enable cheats for %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="969"/>
+        <location filename="../mainwindow.cpp" line="959"/>
         <source>&amp;Enabled Cheats</source>
         <translation>Activation des cod&amp;es de triche</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="971"/>
+        <location filename="../mainwindow.cpp" line="961"/>
         <source>&amp;Apply Cheats</source>
         <translation>&amp;Appliquer les codes de triche</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1049"/>
+        <location filename="../mainwindow.cpp" line="1039"/>
         <source>Load Resume State</source>
         <translation>Charger l&apos;état de reprise</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1051"/>
+        <location filename="../mainwindow.cpp" line="1041"/>
         <source>A resume save state was found for this game, saved at:
 
 %1.
@@ -6590,188 +6573,188 @@ Do you want to load this state, or start from a fresh boot?</source>
 Voulez-vous charger cette save, ou démarrer normalement ?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1056"/>
+        <location filename="../mainwindow.cpp" line="1046"/>
         <source>Fresh Boot</source>
         <translation>Démarrage normal</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1057"/>
+        <location filename="../mainwindow.cpp" line="1047"/>
         <source>Delete And Boot</source>
         <translation>Supprimer et démarrer</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1076"/>
+        <location filename="../mainwindow.cpp" line="1066"/>
         <source>Failed to delete save state file &apos;%1&apos;.</source>
         <translation>Échec de la suppression du fichier de save state &apos;%1&apos;.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1132"/>
+        <location filename="../mainwindow.cpp" line="1122"/>
         <source>Confirm Disc Change</source>
         <translation>Confirmation de changement de disque</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1133"/>
+        <location filename="../mainwindow.cpp" line="1123"/>
         <source>Do you want to swap discs or boot the new image (via system reset)?</source>
         <translation>Voulez-vous changer de disque; ou démarrer la nouvelle image (via une réinitialisation système) ?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1135"/>
+        <location filename="../mainwindow.cpp" line="1125"/>
         <source>Swap Disc</source>
         <translation>Changer de disque</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1136"/>
+        <location filename="../mainwindow.cpp" line="1126"/>
         <source>Reset</source>
         <translation>Réinitialiser</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2437"/>
+        <location filename="../mainwindow.cpp" line="2427"/>
         <source>Failed to create memory card &apos;%1&apos;: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2501"/>
+        <location filename="../mainwindow.cpp" line="2491"/>
         <source>%1 Files (*.%2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2505"/>
+        <location filename="../mainwindow.cpp" line="2495"/>
         <source>Media Capture</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="927"/>
-        <location filename="../mainwindow.cpp" line="1137"/>
+        <location filename="../mainwindow.cpp" line="917"/>
+        <location filename="../mainwindow.cpp" line="1127"/>
         <source>Cancel</source>
         <translation>Annuler</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1154"/>
+        <location filename="../mainwindow.cpp" line="1144"/>
         <source>Start Disc</source>
         <translation>Démarrer le disque</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="960"/>
+        <location filename="../mainwindow.cpp" line="950"/>
         <source>Cheat Manager</source>
         <translation>Gestionnaire de codes de triche</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1309"/>
+        <location filename="../mainwindow.cpp" line="1299"/>
         <source>You must select a disc to change discs.</source>
         <translation>Vous devez sélectionner un disque pour changer de disque.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1347"/>
-        <location filename="../mainwindow.cpp" line="1411"/>
+        <location filename="../mainwindow.cpp" line="1337"/>
+        <location filename="../mainwindow.cpp" line="1401"/>
         <source>Properties...</source>
         <translation>Propriétés...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1351"/>
+        <location filename="../mainwindow.cpp" line="1341"/>
         <source>Open Containing Directory...</source>
         <translation>Ouvrir le Répertoire Contenant...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1356"/>
-        <location filename="../mainwindow.cpp" line="1422"/>
+        <location filename="../mainwindow.cpp" line="1346"/>
+        <location filename="../mainwindow.cpp" line="1412"/>
         <source>Set Cover Image...</source>
         <translation>Sélectionner l&apos;Image de Couverture...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1366"/>
+        <location filename="../mainwindow.cpp" line="1356"/>
         <source>Default Boot</source>
         <translation>Démarrage par Défaut</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1369"/>
+        <location filename="../mainwindow.cpp" line="1359"/>
         <source>Fast Boot</source>
         <translation>Démarrage Rapide</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1375"/>
+        <location filename="../mainwindow.cpp" line="1365"/>
         <source>Full Boot</source>
         <translation>Démarrage Complet</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1383"/>
+        <location filename="../mainwindow.cpp" line="1373"/>
         <source>Boot and Debug</source>
         <translation>Démarrer et déboguer</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1403"/>
+        <location filename="../mainwindow.cpp" line="1393"/>
         <source>Exclude From List</source>
         <translation>Exclure de la liste</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1406"/>
+        <location filename="../mainwindow.cpp" line="1396"/>
         <source>Reset Play Time</source>
         <translation>Réinitialiser le temps de jeu</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1431"/>
+        <location filename="../mainwindow.cpp" line="1421"/>
         <source>Select Disc</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1437"/>
+        <location filename="../mainwindow.cpp" line="1427"/>
         <source>Add Search Directory...</source>
         <translation>Ajout d&apos;un Répertoire de Recherche...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1446"/>
+        <location filename="../mainwindow.cpp" line="1436"/>
         <source>Select Cover Image</source>
         <translation>Choisir l&apos;Image de Couverture</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1464"/>
+        <location filename="../mainwindow.cpp" line="1454"/>
         <source>Cover Already Exists</source>
         <translation>La Couverture existe déjà</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1465"/>
+        <location filename="../mainwindow.cpp" line="1455"/>
         <source>A cover image for this game already exists, do you wish to replace it?</source>
         <translation>Une image de Couverture pour ce jeu existe déjà, souhaitez-vous la remplacer?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1460"/>
+        <location filename="../mainwindow.cpp" line="1450"/>
+        <location filename="../mainwindow.cpp" line="1464"/>
+        <location filename="../mainwindow.cpp" line="1469"/>
         <location filename="../mainwindow.cpp" line="1474"/>
-        <location filename="../mainwindow.cpp" line="1479"/>
-        <location filename="../mainwindow.cpp" line="1484"/>
         <source>Copy Error</source>
         <translation>Copier l&apos;Erreur</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1446"/>
+        <location filename="../mainwindow.cpp" line="1436"/>
         <source>All Cover Image Types (*.jpg *.jpeg *.png *.webp)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1460"/>
+        <location filename="../mainwindow.cpp" line="1450"/>
         <source>You must select a different file to the current cover image.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1474"/>
+        <location filename="../mainwindow.cpp" line="1464"/>
         <source>Failed to remove existing cover &apos;%1&apos;</source>
         <translation>N&apos;a pas réussi à supprimer la couverture existante &apos;%1&apos;</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1479"/>
+        <location filename="../mainwindow.cpp" line="1469"/>
         <source>Failed to copy &apos;%1&apos; to &apos;%2&apos;</source>
         <translation>N&apos;a pas réussi à copier &apos;%1&apos; to &apos;%2&apos;</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1484"/>
+        <location filename="../mainwindow.cpp" line="1474"/>
         <source>Failed to remove &apos;%1&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1493"/>
+        <location filename="../mainwindow.cpp" line="1483"/>
         <source>Confirm Reset</source>
         <translation>Confirmation de réinitialisation</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1494"/>
+        <location filename="../mainwindow.cpp" line="1484"/>
         <source>Are you sure you want to reset the play time for &apos;%1&apos;?
 
 This action cannot be undone.</source>
@@ -6780,64 +6763,64 @@ This action cannot be undone.</source>
 Cette action ne peut pas être annulée.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1614"/>
+        <location filename="../mainwindow.cpp" line="1604"/>
         <source>%1x Scale</source>
         <translation>Échelle %1x</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1967"/>
-        <location filename="../mainwindow.cpp" line="1975"/>
-        <location filename="../mainwindow.cpp" line="1983"/>
+        <location filename="../mainwindow.cpp" line="1957"/>
+        <location filename="../mainwindow.cpp" line="1965"/>
+        <location filename="../mainwindow.cpp" line="1973"/>
         <source>Destination File</source>
         <translation>Fichier de Destination</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1967"/>
-        <location filename="../mainwindow.cpp" line="1983"/>
+        <location filename="../mainwindow.cpp" line="1957"/>
+        <location filename="../mainwindow.cpp" line="1973"/>
         <source>Binary Files (*.bin)</source>
         <translation>Fichiers binaires (*.bin)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1975"/>
+        <location filename="../mainwindow.cpp" line="1965"/>
         <source>Binary Files (*.bin);;PNG Images (*.png)</source>
         <translation>Fichiers binaires (*.bin);;Images PNG (*.png)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2358"/>
+        <location filename="../mainwindow.cpp" line="2348"/>
         <source>Confirm Shutdown</source>
         <translation>Confirmation d&apos;arrêt</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2360"/>
+        <location filename="../mainwindow.cpp" line="2350"/>
         <source>Are you sure you want to shut down the virtual machine?</source>
         <translation>Êtes-vous sûr de vouloir arrêter la machine vituelle ?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2362"/>
+        <location filename="../mainwindow.cpp" line="2352"/>
         <source>Save State For Resume</source>
         <translation>Save state pour reprendre</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2429"/>
-        <location filename="../mainwindow.cpp" line="2436"/>
-        <location filename="../mainwindow.cpp" line="2455"/>
-        <location filename="../mainwindow.cpp" line="2464"/>
+        <location filename="../mainwindow.cpp" line="2419"/>
+        <location filename="../mainwindow.cpp" line="2426"/>
+        <location filename="../mainwindow.cpp" line="2445"/>
+        <location filename="../mainwindow.cpp" line="2454"/>
         <source>Memory Card Not Found</source>
         <translation>Carte mémoire introuvable</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2430"/>
+        <location filename="../mainwindow.cpp" line="2420"/>
         <source>Memory card &apos;%1&apos; does not exist. Do you want to create an empty memory card?</source>
         <translation>La carte mémoire &apos;%1&apos; n&apos;existe pas. Voulez-vous créer une carte mémoire vide ?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2456"/>
-        <location filename="../mainwindow.cpp" line="2465"/>
+        <location filename="../mainwindow.cpp" line="2446"/>
+        <location filename="../mainwindow.cpp" line="2455"/>
         <source>Memory card &apos;%1&apos; could not be found. Try starting the game and saving to create it.</source>
         <translation>La carte mémoire &apos;%1&apos; n&apos;a pas pu être trouvée. Essayez de démarrer le jeu et de sauvegarder pour la créer.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="918"/>
+        <location filename="../mainwindow.cpp" line="908"/>
         <source>Using cheats can have unpredictable effects on games, causing crashes, graphical glitches, and corrupted saves. By using the cheat manager, you agree that it is an unsupported configuration, and we will not provide you with any assistance when games break.
 
 Cheats persist through save states even after being disabled, please remember to reset/reboot the game after turning off any codes.

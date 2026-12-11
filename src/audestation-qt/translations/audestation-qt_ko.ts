@@ -3207,8 +3207,8 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
         <location filename="../qthost.cpp" line="770"/>
         <location filename="../qthost.cpp" line="797"/>
         <location filename="../qthost.cpp" line="1199"/>
-        <location filename="../qthost.cpp" line="1333"/>
-        <location filename="../qthost.cpp" line="1354"/>
+        <location filename="../qthost.cpp" line="1331"/>
+        <location filename="../qthost.cpp" line="1350"/>
         <source>Error</source>
         <translation>오류</translation>
     </message>
@@ -3260,23 +3260,23 @@ Do you want to %1 anyway?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="1333"/>
-        <location filename="../qthost.cpp" line="1354"/>
+        <location filename="../qthost.cpp" line="1331"/>
+        <location filename="../qthost.cpp" line="1350"/>
         <source>Failed to save state: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="1853"/>
+        <location filename="../qthost.cpp" line="1849"/>
         <source>%1x%2</source>
         <translation>%1x%2</translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="1862"/>
+        <location filename="../qthost.cpp" line="1858"/>
         <source>Game: %1 FPS</source>
         <translation>게임 : %1 FPS</translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="1872"/>
+        <location filename="../qthost.cpp" line="1868"/>
         <source>Video: %1 FPS (%2%)</source>
         <translation>영상 : %1 FPS(%2%)</translation>
     </message>
@@ -5932,8 +5932,8 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <location filename="../mainwindow.ui" line="42"/>
-        <location filename="../mainwindow.cpp" line="1184"/>
-        <location filename="../mainwindow.cpp" line="1394"/>
+        <location filename="../mainwindow.cpp" line="1174"/>
+        <location filename="../mainwindow.cpp" line="1384"/>
         <source>Change Disc</source>
         <translation>디스크 교체</translation>
     </message>
@@ -5946,7 +5946,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <location filename="../mainwindow.ui" line="64"/>
         <location filename="../mainwindow.cpp" line="708"/>
-        <location filename="../mainwindow.cpp" line="1055"/>
+        <location filename="../mainwindow.cpp" line="1045"/>
         <source>Load State</source>
         <translation>상태 불러오기</translation>
     </message>
@@ -6021,17 +6021,17 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>단축키(&amp;H)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="828"/>
+        <location filename="../mainwindow.ui" line="823"/>
         <source>Memory &amp;Scanner</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="839"/>
+        <location filename="../mainwindow.ui" line="834"/>
         <source>Show Game Icons (List View)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="847"/>
+        <location filename="../mainwindow.ui" line="842"/>
         <source>Media Ca&amp;pture</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6067,37 +6067,37 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>설정(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="623"/>
+        <location filename="../mainwindow.ui" line="618"/>
         <source>Show CD-ROM State</source>
         <translation>CD-ROM 상태 표시</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="671"/>
+        <location filename="../mainwindow.ui" line="666"/>
         <source>&amp;Memory Cards</source>
         <translation>메모리 카드(&amp;M)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="736"/>
+        <location filename="../mainwindow.ui" line="731"/>
         <source>Memory &amp;Card Editor</source>
         <translation>메모리 카드 편집기(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="768"/>
+        <location filename="../mainwindow.ui" line="763"/>
         <source>Merge Multi-Disc Games</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="795"/>
+        <location filename="../mainwindow.ui" line="790"/>
         <source>Ctrl+-</source>
         <translation>Ctrl+-</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="805"/>
+        <location filename="../mainwindow.ui" line="800"/>
         <source>Open Memory Card Directory...</source>
         <translation>메모리 카드 디렉터리 열기...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="810"/>
+        <location filename="../mainwindow.ui" line="805"/>
         <source>Open Data Directory...</source>
         <translation>데이터 디렉터리 열기...</translation>
     </message>
@@ -6247,169 +6247,164 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>상태 재개</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="560"/>
-        <source>Global State</source>
-        <translation>전역 상태</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="568"/>
+        <location filename="../mainwindow.ui" line="563"/>
         <source>Show VRAM</source>
         <translation>VRAM 표시</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="576"/>
+        <location filename="../mainwindow.ui" line="571"/>
         <source>Dump CPU to VRAM Copies</source>
         <translation>CPU에서 VRAM으로 복사본을 덤프</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="584"/>
+        <location filename="../mainwindow.ui" line="579"/>
         <source>Dump VRAM to CPU Copies</source>
         <translation>VRAM에서 CPU로 복사본 덤프</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="592"/>
+        <location filename="../mainwindow.ui" line="587"/>
         <source>Disable All Enhancements</source>
         <translation>모든 추가 기능 비활성화</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="597"/>
+        <location filename="../mainwindow.ui" line="592"/>
         <source>Dump RAM...</source>
         <translation>램 덤프...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="602"/>
+        <location filename="../mainwindow.ui" line="597"/>
         <source>Dump VRAM...</source>
         <translation>V램 덤프...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="607"/>
+        <location filename="../mainwindow.ui" line="602"/>
         <source>Dump SPU RAM...</source>
         <translation>SPU 램 덤프...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="615"/>
+        <location filename="../mainwindow.ui" line="610"/>
         <source>Show GPU State</source>
         <translation>GPU 상태 표시</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="631"/>
+        <location filename="../mainwindow.ui" line="626"/>
         <source>Show SPU State</source>
         <translation>SPU 상태 표시</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="639"/>
+        <location filename="../mainwindow.ui" line="634"/>
         <source>Show Timers State</source>
         <translation>타이머 상태 표시</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="647"/>
+        <location filename="../mainwindow.ui" line="642"/>
         <source>Show MDEC State</source>
         <translation>MDEC 상태 표시</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="655"/>
+        <location filename="../mainwindow.ui" line="650"/>
         <source>Show DMA State</source>
         <translation>DMA 상태 표시</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="663"/>
+        <location filename="../mainwindow.ui" line="658"/>
         <source>&amp;Screenshot</source>
         <translation>스크린샷(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="679"/>
+        <location filename="../mainwindow.ui" line="674"/>
         <location filename="../mainwindow.cpp" line="705"/>
         <source>Resume</source>
         <translation>재개</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="682"/>
+        <location filename="../mainwindow.ui" line="677"/>
         <source>Resumes the last save state created.</source>
         <translation>마지막으로 생성된 저장 상태로 재개합니다.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="693"/>
+        <location filename="../mainwindow.ui" line="688"/>
         <source>&amp;Toolbar</source>
         <translation>도구 모음(&amp;T)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="704"/>
+        <location filename="../mainwindow.ui" line="699"/>
         <source>&amp;Status Bar</source>
         <translation>상태 표시줄(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="712"/>
+        <location filename="../mainwindow.ui" line="707"/>
         <source>Game &amp;List</source>
         <translation>게임 목록(&amp;L)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="731"/>
+        <location filename="../mainwindow.ui" line="726"/>
         <source>Game &amp;Properties</source>
         <translation>게임 속성(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="741"/>
+        <location filename="../mainwindow.ui" line="736"/>
         <source>CPU D&amp;ebugger</source>
         <translation>CPU 디버거(&amp;E)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="749"/>
+        <location filename="../mainwindow.ui" line="744"/>
         <source>Enable GDB Server</source>
         <translation>GDB 서버 활성화</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="757"/>
+        <location filename="../mainwindow.ui" line="752"/>
         <source>Game &amp;Grid</source>
         <translation>게임 그리드(&amp;G)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="779"/>
+        <location filename="../mainwindow.ui" line="774"/>
         <source>Show Titles (Grid View)</source>
         <translation>그리드뷰 | 게임명 표시</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="787"/>
+        <location filename="../mainwindow.ui" line="782"/>
         <source>Ctrl++</source>
         <translation>Ctrl++</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="792"/>
+        <location filename="../mainwindow.ui" line="787"/>
         <source>Zoom &amp;Out (Grid View)</source>
         <translation>그리드뷰 | 축소(&amp;O)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="818"/>
+        <location filename="../mainwindow.ui" line="813"/>
         <source>Power Off &amp;Without Saving</source>
         <translation>저장하지 않고 종료(&amp;W)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="823"/>
+        <location filename="../mainwindow.ui" line="818"/>
         <source>Cover Downloader</source>
         <translation>표지 내려받기</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="784"/>
+        <location filename="../mainwindow.ui" line="779"/>
         <source>Zoom &amp;In (Grid View)</source>
         <translation>그리드뷰 | 확대(&amp;I)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="800"/>
+        <location filename="../mainwindow.ui" line="795"/>
         <source>Refresh &amp;Covers (Grid View)</source>
         <translation>그리드뷰 | 표지 새로 고침(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="720"/>
+        <location filename="../mainwindow.ui" line="715"/>
         <source>System &amp;Display</source>
         <translation>시스템 표시(&amp;D)</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="573"/>
-        <location filename="../mainwindow.cpp" line="1169"/>
+        <location filename="../mainwindow.cpp" line="1159"/>
         <source>Select Disc Image</source>
         <translation>디스크 이미지 선택</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1154"/>
+        <location filename="../mainwindow.cpp" line="1144"/>
         <source>Start Disc</source>
         <translation>디스크 가동</translation>
     </message>
@@ -6425,9 +6420,9 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="217"/>
-        <location filename="../mainwindow.cpp" line="944"/>
-        <location filename="../mainwindow.cpp" line="1075"/>
-        <location filename="../mainwindow.cpp" line="1309"/>
+        <location filename="../mainwindow.cpp" line="934"/>
+        <location filename="../mainwindow.cpp" line="1065"/>
+        <location filename="../mainwindow.cpp" line="1299"/>
         <source>Error</source>
         <translation>오류</translation>
     </message>
@@ -6459,7 +6454,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <location filename="../mainwindow.cpp" line="734"/>
         <location filename="../mainwindow.cpp" line="816"/>
-        <location filename="../mainwindow.cpp" line="855"/>
+        <location filename="../mainwindow.cpp" line="850"/>
         <source>Game Save %1 (%2)</source>
         <translation>게임 저장 %1(%2)</translation>
     </message>
@@ -6494,13 +6489,13 @@ The saves will not be recoverable.</source>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="802"/>
-        <location filename="../mainwindow.cpp" line="844"/>
+        <location filename="../mainwindow.cpp" line="839"/>
         <source>Select Save State File</source>
         <translation>상태 파일 저장을 선택</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="802"/>
-        <location filename="../mainwindow.cpp" line="844"/>
+        <location filename="../mainwindow.cpp" line="839"/>
         <source>Save States (*.sav)</source>
         <translation>상태 저장(*.sav)</translation>
     </message>
@@ -6511,64 +6506,52 @@ The saves will not be recoverable.</source>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="816"/>
-        <location filename="../mainwindow.cpp" line="855"/>
+        <location filename="../mainwindow.cpp" line="850"/>
         <source>Game Save %1 (Empty)</source>
         <translation>게임 저장 %1(비어 있음)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="822"/>
-        <location filename="../mainwindow.cpp" line="861"/>
-        <source>Global Save %1 (%2)</source>
-        <translation>전역 저장 %1(%2)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="822"/>
-        <location filename="../mainwindow.cpp" line="861"/>
-        <source>Global Save %1 (Empty)</source>
-        <translation>전역 저장 %1 (비어 있음)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="839"/>
+        <location filename="../mainwindow.cpp" line="834"/>
         <source>Save To File...</source>
         <translation>파일에 저장...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="916"/>
+        <location filename="../mainwindow.cpp" line="906"/>
         <source>Enable Cheats</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="924"/>
+        <location filename="../mainwindow.cpp" line="914"/>
         <source>Enable For All Games</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="925"/>
+        <location filename="../mainwindow.cpp" line="915"/>
         <source>Enable For This Game</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="944"/>
+        <location filename="../mainwindow.cpp" line="934"/>
         <source>Failed to enable cheats for %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="969"/>
+        <location filename="../mainwindow.cpp" line="959"/>
         <source>&amp;Enabled Cheats</source>
         <translation>치트 활성화(&amp;E)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="971"/>
+        <location filename="../mainwindow.cpp" line="961"/>
         <source>&amp;Apply Cheats</source>
         <translation>치트 적용(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1049"/>
+        <location filename="../mainwindow.cpp" line="1039"/>
         <source>Load Resume State</source>
         <translation>상태 재개 불러오기</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1051"/>
+        <location filename="../mainwindow.cpp" line="1041"/>
         <source>A resume save state was found for this game, saved at:
 
 %1.
@@ -6581,183 +6564,183 @@ Do you want to load this state, or start from a fresh boot?</source>
 이 상태를 불러오시겠습니까, 아니면 새로 부팅하여 시작하시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1056"/>
+        <location filename="../mainwindow.cpp" line="1046"/>
         <source>Fresh Boot</source>
         <translation>새로 부팅</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1057"/>
+        <location filename="../mainwindow.cpp" line="1047"/>
         <source>Delete And Boot</source>
         <translation>삭제 후 부팅</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1076"/>
+        <location filename="../mainwindow.cpp" line="1066"/>
         <source>Failed to delete save state file &apos;%1&apos;.</source>
         <translation>저장 상태 파일 &apos;%1&apos;을(를) 삭제하지 못했습니다.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1132"/>
+        <location filename="../mainwindow.cpp" line="1122"/>
         <source>Confirm Disc Change</source>
         <translation>디스크 교체 확인</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1133"/>
+        <location filename="../mainwindow.cpp" line="1123"/>
         <source>Do you want to swap discs or boot the new image (via system reset)?</source>
         <translation>디스크를 교체하거나 시스템 재설정을 통해 새 이미지로 부팅하시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1135"/>
+        <location filename="../mainwindow.cpp" line="1125"/>
         <source>Swap Disc</source>
         <translation>디스크 교환</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1136"/>
+        <location filename="../mainwindow.cpp" line="1126"/>
         <source>Reset</source>
         <translation>초기화</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2437"/>
+        <location filename="../mainwindow.cpp" line="2427"/>
         <source>Failed to create memory card &apos;%1&apos;: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2501"/>
+        <location filename="../mainwindow.cpp" line="2491"/>
         <source>%1 Files (*.%2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2505"/>
+        <location filename="../mainwindow.cpp" line="2495"/>
         <source>Media Capture</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="927"/>
-        <location filename="../mainwindow.cpp" line="1137"/>
+        <location filename="../mainwindow.cpp" line="917"/>
+        <location filename="../mainwindow.cpp" line="1127"/>
         <source>Cancel</source>
         <translation>취소</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="960"/>
+        <location filename="../mainwindow.cpp" line="950"/>
         <source>Cheat Manager</source>
         <translation>치트 관리자</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1309"/>
+        <location filename="../mainwindow.cpp" line="1299"/>
         <source>You must select a disc to change discs.</source>
         <translation>교체할 디스크를 선택하세요.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1347"/>
-        <location filename="../mainwindow.cpp" line="1411"/>
+        <location filename="../mainwindow.cpp" line="1337"/>
+        <location filename="../mainwindow.cpp" line="1401"/>
         <source>Properties...</source>
         <translation>속성...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1351"/>
+        <location filename="../mainwindow.cpp" line="1341"/>
         <source>Open Containing Directory...</source>
         <translation>포함된 디렉터리 열기...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1356"/>
-        <location filename="../mainwindow.cpp" line="1422"/>
+        <location filename="../mainwindow.cpp" line="1346"/>
+        <location filename="../mainwindow.cpp" line="1412"/>
         <source>Set Cover Image...</source>
         <translation>표지 이미지 설정...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1366"/>
+        <location filename="../mainwindow.cpp" line="1356"/>
         <source>Default Boot</source>
         <translation>기본 부팅</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1369"/>
+        <location filename="../mainwindow.cpp" line="1359"/>
         <source>Fast Boot</source>
         <translation>고속 부팅</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1375"/>
+        <location filename="../mainwindow.cpp" line="1365"/>
         <source>Full Boot</source>
         <translation>전체 부팅</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1383"/>
+        <location filename="../mainwindow.cpp" line="1373"/>
         <source>Boot and Debug</source>
         <translation>부팅 및 디버그</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1403"/>
+        <location filename="../mainwindow.cpp" line="1393"/>
         <source>Exclude From List</source>
         <translation>목록에서 제외</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1406"/>
+        <location filename="../mainwindow.cpp" line="1396"/>
         <source>Reset Play Time</source>
         <translation>플레이 시간 초기화</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1431"/>
+        <location filename="../mainwindow.cpp" line="1421"/>
         <source>Select Disc</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1437"/>
+        <location filename="../mainwindow.cpp" line="1427"/>
         <source>Add Search Directory...</source>
         <translation>검색 디렉터리 추가...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1446"/>
+        <location filename="../mainwindow.cpp" line="1436"/>
         <source>Select Cover Image</source>
         <translation>표지 이미지 선택</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1464"/>
+        <location filename="../mainwindow.cpp" line="1454"/>
         <source>Cover Already Exists</source>
         <translation>이미 존재하는 표지</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1465"/>
+        <location filename="../mainwindow.cpp" line="1455"/>
         <source>A cover image for this game already exists, do you wish to replace it?</source>
         <translation>이 게임의 표지 이미지가 이미 존재합니다, 교체하시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1460"/>
+        <location filename="../mainwindow.cpp" line="1450"/>
+        <location filename="../mainwindow.cpp" line="1464"/>
+        <location filename="../mainwindow.cpp" line="1469"/>
         <location filename="../mainwindow.cpp" line="1474"/>
-        <location filename="../mainwindow.cpp" line="1479"/>
-        <location filename="../mainwindow.cpp" line="1484"/>
         <source>Copy Error</source>
         <translation>복사 오류</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1446"/>
+        <location filename="../mainwindow.cpp" line="1436"/>
         <source>All Cover Image Types (*.jpg *.jpeg *.png *.webp)</source>
         <translation>모든 표지 이미지 유형(*.jpg *.jpeg *.png *.webp)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1460"/>
+        <location filename="../mainwindow.cpp" line="1450"/>
         <source>You must select a different file to the current cover image.</source>
         <translation>현재 표지 이미지와 다른 파일을 선택해야 합니다.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1474"/>
+        <location filename="../mainwindow.cpp" line="1464"/>
         <source>Failed to remove existing cover &apos;%1&apos;</source>
         <translation>기존 표지 &apos;%1&apos; 제거 실패</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1479"/>
+        <location filename="../mainwindow.cpp" line="1469"/>
         <source>Failed to copy &apos;%1&apos; to &apos;%2&apos;</source>
         <translation>&apos;%1&apos;을(를) &apos;%2&apos;에 복사 실패</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1484"/>
+        <location filename="../mainwindow.cpp" line="1474"/>
         <source>Failed to remove &apos;%1&apos;</source>
         <translation>&apos;%1&apos; 제거 실패</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1493"/>
+        <location filename="../mainwindow.cpp" line="1483"/>
         <source>Confirm Reset</source>
         <translation>초기화 확인</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1494"/>
+        <location filename="../mainwindow.cpp" line="1484"/>
         <source>Are you sure you want to reset the play time for &apos;%1&apos;?
 
 This action cannot be undone.</source>
@@ -6766,64 +6749,64 @@ This action cannot be undone.</source>
 이 작업은 되돌릴 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1614"/>
+        <location filename="../mainwindow.cpp" line="1604"/>
         <source>%1x Scale</source>
         <translation>%1배 배율</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1967"/>
-        <location filename="../mainwindow.cpp" line="1975"/>
-        <location filename="../mainwindow.cpp" line="1983"/>
+        <location filename="../mainwindow.cpp" line="1957"/>
+        <location filename="../mainwindow.cpp" line="1965"/>
+        <location filename="../mainwindow.cpp" line="1973"/>
         <source>Destination File</source>
         <translation>대상 파일</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1967"/>
-        <location filename="../mainwindow.cpp" line="1983"/>
+        <location filename="../mainwindow.cpp" line="1957"/>
+        <location filename="../mainwindow.cpp" line="1973"/>
         <source>Binary Files (*.bin)</source>
         <translation>바이너리 파일(*.bin)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1975"/>
+        <location filename="../mainwindow.cpp" line="1965"/>
         <source>Binary Files (*.bin);;PNG Images (*.png)</source>
         <translation>바이너리 파일(*.bin);;PNG 이미지(*.png)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2358"/>
+        <location filename="../mainwindow.cpp" line="2348"/>
         <source>Confirm Shutdown</source>
         <translation>시스템 종료 확인</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2360"/>
+        <location filename="../mainwindow.cpp" line="2350"/>
         <source>Are you sure you want to shut down the virtual machine?</source>
         <translation>가상 머신을 종료하시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2362"/>
+        <location filename="../mainwindow.cpp" line="2352"/>
         <source>Save State For Resume</source>
         <translation>재개할 상태 저장</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2429"/>
-        <location filename="../mainwindow.cpp" line="2436"/>
-        <location filename="../mainwindow.cpp" line="2455"/>
-        <location filename="../mainwindow.cpp" line="2464"/>
+        <location filename="../mainwindow.cpp" line="2419"/>
+        <location filename="../mainwindow.cpp" line="2426"/>
+        <location filename="../mainwindow.cpp" line="2445"/>
+        <location filename="../mainwindow.cpp" line="2454"/>
         <source>Memory Card Not Found</source>
         <translation>메모리 카드 없음</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2430"/>
+        <location filename="../mainwindow.cpp" line="2420"/>
         <source>Memory card &apos;%1&apos; does not exist. Do you want to create an empty memory card?</source>
         <translation>메모리 카드 &apos;%1&apos;이(가) 없습니다. 빈 메모리 카드를 생성하시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2456"/>
-        <location filename="../mainwindow.cpp" line="2465"/>
+        <location filename="../mainwindow.cpp" line="2446"/>
+        <location filename="../mainwindow.cpp" line="2455"/>
         <source>Memory card &apos;%1&apos; could not be found. Try starting the game and saving to create it.</source>
         <translation>메모리 카드 &apos;%1&apos;을(를) 찾을 수 없습니다. 게임을 시작하고 저장하여 만들어 보세요.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="918"/>
+        <location filename="../mainwindow.cpp" line="908"/>
         <source>Using cheats can have unpredictable effects on games, causing crashes, graphical glitches, and corrupted saves. By using the cheat manager, you agree that it is an unsupported configuration, and we will not provide you with any assistance when games break.
 
 Cheats persist through save states even after being disabled, please remember to reset/reboot the game after turning off any codes.

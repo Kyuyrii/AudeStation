@@ -4953,50 +4953,40 @@ std::string System::GetGameSaveStateFileName(std::string_view serial, s32 slot)
     return Path::Combine(EmuFolders::SaveStates, fmt::format("{}_{}.sav", serial, slot));
 }
 
-std::string System::GetGlobalSaveStateFileName(s32 slot)
-{
-  if (slot < 0)
-    return Path::Combine(EmuFolders::SaveStates, "resume.sav");
-  else
-    return Path::Combine(EmuFolders::SaveStates, fmt::format("savestate_{}.sav", slot));
-}
-
 std::vector<SaveStateInfo> System::GetAvailableSaveStates(const char* serial)
 {
   std::vector<SaveStateInfo> si;
-  std::string path;
 
-  auto add_path = [&si](std::string path, s32 slot, bool global) {
+  auto add_path = [&si](std::string path, s32 slot) {
     FILESYSTEM_STAT_DATA sd;
     if (!FileSystem::StatFile(path.c_str(), &sd))
       return;
 
-    si.push_back(SaveStateInfo{std::move(path), sd.ModificationTime, static_cast<s32>(slot), global});
+    si.push_back(SaveStateInfo{std::move(path), sd.ModificationTime, static_cast<s32>(slot), false});
   };
 
   if (serial && std::strlen(serial) > 0)
   {
-    add_path(GetGameSaveStateFileName(serial, -1), -1, false);
+    add_path(GetGameSaveStateFileName(serial, -1), -1);
     for (s32 i = 1; i <= PER_GAME_SAVE_STATE_SLOTS; i++)
-      add_path(GetGameSaveStateFileName(serial, i), i, false);
+      add_path(GetGameSaveStateFileName(serial, i), i);
   }
-
-  for (s32 i = 1; i <= GLOBAL_SAVE_STATE_SLOTS; i++)
-    add_path(GetGlobalSaveStateFileName(i), i, true);
 
   return si;
 }
 
 std::optional<SaveStateInfo> System::GetSaveStateInfo(const char* serial, s32 slot)
 {
-  const bool global = (!serial || serial[0] == 0);
-  std::string path = global ? GetGlobalSaveStateFileName(slot) : GetGameSaveStateFileName(serial, slot);
+  if (!serial || serial[0] == 0)
+    return std::nullopt;
+
+  std::string path = GetGameSaveStateFileName(serial, slot);
 
   FILESYSTEM_STAT_DATA sd;
   if (!FileSystem::StatFile(path.c_str(), &sd))
     return std::nullopt;
 
-  return SaveStateInfo{std::move(path), sd.ModificationTime, slot, global};
+  return SaveStateInfo{std::move(path), sd.ModificationTime, slot, false};
 }
 
 std::optional<ExtendedSaveStateInfo> System::GetExtendedSaveStateInfo(const char* path)

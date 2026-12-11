@@ -1847,8 +1847,8 @@ static void GetKeyboardGenericBindingMapping(std::vector<std::pair<GenericInputB
   mapping->emplace_back(GenericInputBinding::RightStickRight, "Keyboard/H");
   mapping->emplace_back(GenericInputBinding::RightStickDown, "Keyboard/G");
   mapping->emplace_back(GenericInputBinding::RightStickLeft, "Keyboard/F");
-  mapping->emplace_back(GenericInputBinding::Start, "Keyboard/Return");
-  mapping->emplace_back(GenericInputBinding::Select, "Keyboard/Backspace");
+  mapping->emplace_back(GenericInputBinding::Start, "Keyboard/Equal");
+  mapping->emplace_back(GenericInputBinding::Select, "Keyboard/Minus");
   mapping->emplace_back(GenericInputBinding::Triangle, "Keyboard/I");
   mapping->emplace_back(GenericInputBinding::Circle, "Keyboard/L");
   mapping->emplace_back(GenericInputBinding::Cross, "Keyboard/K");

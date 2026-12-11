@@ -30,6 +30,16 @@
     </p>
   </description>
   <releases>
+    <release version="0.4" date="2026-12-11">
+      <description>
+        <ul>
+          <li>Save state global has been removed.</li>
+          <li>Changed fullscreen shortcut to Alt + Enter.</li>
+          <li>The Select button on the keyboard is now the minus button.</li>
+          <li>The Start button on the keyboard is now the equals button.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.3" date="2026-12-11">
       <description>
         <ul>

@@ -699,47 +699,22 @@ static constexpr const char* DATE_TIME_FORMAT =
   TRANSLATE_NOOP("SaveStateSelectorUI", "Saved at {0:%H:%M} on {0:%a} {0:%Y/%m/%d}.");
 
 static s32 s_current_slot = 0;
-static bool s_current_slot_global = false;
 } // namespace SaveStateSelectorUI
 
 void SaveStateSelectorUI::Clear()
 {
   s_current_slot = 0;
-  s_current_slot_global = false;
 }
 
 void SaveStateSelectorUI::SelectNextSlot()
 {
-  const s32 total_slots = s_current_slot_global ? System::GLOBAL_SAVE_STATE_SLOTS : System::PER_GAME_SAVE_STATE_SLOTS;
-  s_current_slot++;
-  if (s_current_slot >= total_slots)
-  {
-    s_current_slot -= total_slots;
-    s_current_slot_global = !s_current_slot_global;
-    if (System::GetGameSerial().empty() && !s_current_slot_global)
-    {
-      s_current_slot_global = false;
-      s_current_slot = 0;
-    }
-  }
-
+  s_current_slot = (s_current_slot + 1) % System::PER_GAME_SAVE_STATE_SLOTS;
   ShowSlotOSDMessage();
 }
 
 void SaveStateSelectorUI::SelectPreviousSlot()
 {
-  s_current_slot--;
-  if (s_current_slot < 0)
-  {
-    s_current_slot_global = !s_current_slot_global;
-    s_current_slot += s_current_slot_global ? System::GLOBAL_SAVE_STATE_SLOTS : System::PER_GAME_SAVE_STATE_SLOTS;
-    if (System::GetGameSerial().empty() && !s_current_slot_global)
-    {
-      s_current_slot_global = false;
-      s_current_slot = 0;
-    }
-  }
-
+  s_current_slot = (s_current_slot > 0) ? (s_current_slot - 1) : (System::PER_GAME_SAVE_STATE_SLOTS - 1);
   ShowSlotOSDMessage();
 }
 
@@ -750,23 +725,15 @@ s32 SaveStateSelectorUI::GetCurrentSlot()
 
 bool SaveStateSelectorUI::IsCurrentSlotGlobal()
 {
-  return s_current_slot_global;
+  return false;
 }
 
 std::string SaveStateSelectorUI::GetCurrentSlotPath()
 {
-  std::string filename;
-  if (!s_current_slot_global)
-  {
-    if (const std::string& serial = System::GetGameSerial(); !serial.empty())
-      filename = System::GetGameSaveStateFileName(serial, s_current_slot + 1);
-  }
-  else
-  {
-    filename = System::GetGlobalSaveStateFileName(s_current_slot + 1);
-  }
+  if (const std::string& serial = System::GetGameSerial(); !serial.empty())
+    return System::GetGameSaveStateFileName(serial, s_current_slot + 1);
 
-  return filename;
+  return {};
 }
 
 void SaveStateSelectorUI::LoadCurrentSlot()
@@ -788,9 +755,7 @@ void SaveStateSelectorUI::LoadCurrentSlot()
     {
       Host::AddIconOSDMessage(
         "LoadState", ICON_FA_SD_CARD,
-        IsCurrentSlotGlobal() ?
-          fmt::format(TRANSLATE_FS("SaveStateSelectorUI", "No save state found in Global Slot {}."), GetCurrentSlot()) :
-          fmt::format(TRANSLATE_FS("SaveStateSelectorUI", "No save state found in Slot {}."), GetCurrentSlot()),
+        fmt::format(TRANSLATE_FS("SaveStateSelectorUI", "No save state found in Slot {}."), GetCurrentSlot()),
         Host::OSD_INFO_DURATION);
     }
   }
@@ -823,8 +788,6 @@ void SaveStateSelectorUI::ShowSlotOSDMessage()
 
   Host::AddIconOSDMessage(
     "ShowSlotOSDMessage", ICON_FA_SEARCH,
-    IsCurrentSlotGlobal() ?
-      fmt::format(TRANSLATE_FS("SaveStateSelectorUI", "Global Save Slot {0} selected ({1})."), GetCurrentSlot(), date) :
-      fmt::format(TRANSLATE_FS("SaveStateSelectorUI", "Save Slot {0} selected ({1})."), GetCurrentSlot(), date),
+    fmt::format(TRANSLATE_FS("SaveStateSelectorUI", "Save Slot {0} selected ({1})."), GetCurrentSlot(), date),
     Host::OSD_QUICK_DURATION);
 }

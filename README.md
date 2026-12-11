@@ -62,21 +62,25 @@ If you are experiencing issues binding your controller with the SDL controller b
 
 ## Default bindings
 Controller 1:
- - **Left Stick:** W/A/S/D
- - **Right Stick:** T/F/G/H
- - **D-Pad:** Up/Left/Down/Right
- - **Triangle/Square/Circle/Cross:** I/J/L/K
- - **L1/R1:** Q/E
- - **L2/R2:** 1/3
- - **L3/R3:** 2/4
- - **Start:** Enter
- - **Select:** Backspace
+ - **Left Stick:** `W/A/S/D`
+ - **Right Stick:** `T/F/G/H`
+ - **D-Pad:** `Up/Left/Down/Right`
+ - **Triangle/Square/Circle/Cross:** `I/J/L/K`
+ - **L1/R1:** `Q/E`
+ - **L2/R2:** `1/3`
+ - **L3/R3:** `2/4`
+ - **Select:** `-`
+ - **Start:** `=`
 
 Hotkeys:
- - **Escape:** Open Pause Menu
- - **F11:** Toggle Fullscreen
- - **Tab:** Temporarily Disable Speed Limiter
- - **Space:** Pause/Resume Emulation
+ - **F1:** Load state
+ - **F2:** Save state
+ - **F3:** Previous save slot
+ - **F4:** Next save slot
+ - **F10:** Save screenshot
+ - **Alt + Enter:** Toggle fullscreen
+ - **Tab:** Temporarily disable speed limiter
+ - **Space:** Pause/Resume emulation
 
 ## Disclaimers
 

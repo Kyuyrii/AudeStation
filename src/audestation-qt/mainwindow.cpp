@@ -780,8 +780,8 @@ static QString FormatTimestampForSaveStateMenu(u64 timestamp)
 
 void MainWindow::populateLoadStateMenu(const char* game_serial, QMenu* menu)
 {
-  auto add_slot = [this, game_serial, menu](const QString& title, const QString& empty_title, bool global, s32 slot) {
-    std::optional<SaveStateInfo> ssi = System::GetSaveStateInfo(global ? nullptr : game_serial, slot);
+  auto add_slot = [this, game_serial, menu](const QString& title, const QString& empty_title, s32 slot) {
+    std::optional<SaveStateInfo> ssi = System::GetSaveStateInfo(game_serial, slot);
 
     const QString menu_title =
       ssi.has_value() ? title.arg(slot).arg(FormatTimestampForSaveStateMenu(ssi->timestamp)) : empty_title.arg(slot);
@@ -808,30 +808,25 @@ void MainWindow::populateLoadStateMenu(const char* game_serial, QMenu* menu)
   QAction* load_from_state = menu->addAction(tr("Undo Load State"));
   load_from_state->setEnabled(System::CanUndoLoadState());
   connect(load_from_state, &QAction::triggered, g_emu_thread, &EmuThread::undoLoadState);
-  menu->addSeparator();
 
   if (game_serial && std::strlen(game_serial) > 0)
   {
-    for (u32 slot = 1; slot <= System::PER_GAME_SAVE_STATE_SLOTS; slot++)
-      add_slot(tr("Game Save %1 (%2)"), tr("Game Save %1 (Empty)"), false, static_cast<s32>(slot));
-
     menu->addSeparator();
+    for (u32 slot = 1; slot <= System::PER_GAME_SAVE_STATE_SLOTS; slot++)
+      add_slot(tr("Game Save %1 (%2)"), tr("Game Save %1 (Empty)"), static_cast<s32>(slot));
   }
-
-  for (u32 slot = 1; slot <= System::GLOBAL_SAVE_STATE_SLOTS; slot++)
-    add_slot(tr("Global Save %1 (%2)"), tr("Global Save %1 (Empty)"), true, static_cast<s32>(slot));
 }
 
 void MainWindow::populateSaveStateMenu(const char* game_serial, QMenu* menu)
 {
-  auto add_slot = [game_serial, menu](const QString& title, const QString& empty_title, bool global, s32 slot) {
-    std::optional<SaveStateInfo> ssi = System::GetSaveStateInfo(global ? nullptr : game_serial, slot);
+  auto add_slot = [game_serial, menu](const QString& title, const QString& empty_title, s32 slot) {
+    std::optional<SaveStateInfo> ssi = System::GetSaveStateInfo(game_serial, slot);
 
     const QString menu_title =
       ssi.has_value() ? title.arg(slot).arg(FormatTimestampForSaveStateMenu(ssi->timestamp)) : empty_title.arg(slot);
 
     QAction* save_action = menu->addAction(menu_title);
-    connect(save_action, &QAction::triggered, [global, slot]() { g_emu_thread->saveState(global, slot); });
+    connect(save_action, &QAction::triggered, [slot]() { g_emu_thread->saveState(false, slot); });
   };
 
   menu->clear();
@@ -847,18 +842,13 @@ void MainWindow::populateSaveStateMenu(const char* game_serial, QMenu* menu)
 
     g_emu_thread->saveState(QDir::toNativeSeparators(path));
   });
-  menu->addSeparator();
 
   if (game_serial && std::strlen(game_serial) > 0)
   {
-    for (u32 slot = 1; slot <= System::PER_GAME_SAVE_STATE_SLOTS; slot++)
-      add_slot(tr("Game Save %1 (%2)"), tr("Game Save %1 (Empty)"), false, static_cast<s32>(slot));
-
     menu->addSeparator();
+    for (u32 slot = 1; slot <= System::PER_GAME_SAVE_STATE_SLOTS; slot++)
+      add_slot(tr("Game Save %1 (%2)"), tr("Game Save %1 (Empty)"), static_cast<s32>(slot));
   }
-
-  for (u32 slot = 1; slot <= System::GLOBAL_SAVE_STATE_SLOTS; slot++)
-    add_slot(tr("Global Save %1 (%2)"), tr("Global Save %1 (Empty)"), true, static_cast<s32>(slot));
 }
 
 void MainWindow::populateChangeDiscSubImageMenu(QMenu* menu, QActionGroup* action_group)

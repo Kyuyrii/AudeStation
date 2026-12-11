@@ -32,7 +32,7 @@ void Settings::SetDefaultHotkeyConfig(SettingsInterface& si)
   si.SetStringValue("Hotkeys", "FastForward", "Keyboard/Tab");
   si.SetStringValue("Hotkeys", "TogglePause", "Keyboard/Space");
   si.SetStringValue("Hotkeys", "Screenshot", "Keyboard/F10");
-  si.SetStringValue("Hotkeys", "ToggleFullscreen", "Keyboard/F11");
+  si.SetStringValue("Hotkeys", "ToggleFullscreen", "Keyboard/Alt & Keyboard/Return");
 
   si.SetStringValue("Hotkeys", "LoadSelectedSaveState", "Keyboard/F1");
   si.SetStringValue("Hotkeys", "SaveSelectedSaveState", "Keyboard/F2");
@@ -58,20 +58,19 @@ static void HotkeyModifyResolutionScale(s32 increment)
   }
 }
 
-static void HotkeyLoadStateSlot(bool global, s32 slot)
+static void HotkeyLoadStateSlot(s32 slot)
 {
   if (!System::IsValid())
     return;
 
-  if (!global && System::GetGameSerial().empty())
+  if (System::GetGameSerial().empty())
   {
     Host::AddKeyedOSDMessage("LoadState", TRANSLATE_STR("OSDMessage", "Cannot load state for game without serial."),
                              Host::OSD_ERROR_DURATION);
     return;
   }
 
-  std::string path(global ? System::GetGlobalSaveStateFileName(slot) :
-                            System::GetGameSaveStateFileName(System::GetGameSerial(), slot));
+  std::string path(System::GetGameSaveStateFileName(System::GetGameSerial(), slot));
   if (!FileSystem::FileExists(path.c_str()))
   {
     Host::AddKeyedOSDMessage("LoadState",
@@ -90,20 +89,19 @@ static void HotkeyLoadStateSlot(bool global, s32 slot)
   }
 }
 
-static void HotkeySaveStateSlot(bool global, s32 slot)
+static void HotkeySaveStateSlot(s32 slot)
 {
   if (!System::IsValid())
     return;
 
-  if (!global && System::GetGameSerial().empty())
+  if (System::GetGameSerial().empty())
   {
     Host::AddKeyedOSDMessage("SaveState", TRANSLATE_STR("OSDMessage", "Cannot save state for game without serial."),
                              Host::OSD_ERROR_DURATION);
     return;
   }
 
-  std::string path(global ? System::GetGlobalSaveStateFileName(slot) :
-                            System::GetGameSaveStateFileName(System::GetGameSerial(), slot));
+  std::string path(System::GetGameSaveStateFileName(System::GetGameSerial(), slot));
   Error error;
   if (!System::SaveState(path.c_str(), &error, g_settings.create_save_state_backups))
   {
@@ -557,61 +555,38 @@ DEFINE_HOTKEY("UndoLoadState", TRANSLATE_NOOP("Hotkeys", "Save States"), TRANSLA
                   Host::RunOnCPUThread(System::UndoLoadState);
               })
 
-#define MAKE_LOAD_STATE_HOTKEY(global, slot, name)                                                                     \
-  DEFINE_HOTKEY(global ? "LoadGameState" #slot : "LoadGlobalState" #slot, TRANSLATE_NOOP("Hotkeys", "Save States"),    \
-                name, [](s32 pressed) {                                                                                \
-                  if (!pressed)                                                                                        \
-                    Host::RunOnCPUThread([]() { HotkeyLoadStateSlot(global, slot); });                                 \
-                })
-#define MAKE_SAVE_STATE_HOTKEY(global, slot, name)                                                                     \
-  DEFINE_HOTKEY(global ? "SaveGameState" #slot : "SaveGlobalState" #slot, TRANSLATE_NOOP("Hotkeys", "Save States"),    \
-                name, [](s32 pressed) {                                                                                \
-                  if (!pressed)                                                                                        \
-                    Host::RunOnCPUThread([]() { HotkeySaveStateSlot(global, slot); });                                 \
-                })
+#define MAKE_LOAD_STATE_HOTKEY(slot, name)                                                                             \
+  DEFINE_HOTKEY("LoadGameState" #slot, TRANSLATE_NOOP("Hotkeys", "Save States"), name, [](s32 pressed) {               \
+    if (!pressed)                                                                                                      \
+      Host::RunOnCPUThread([]() { HotkeyLoadStateSlot(slot); });                                                       \
+  })
+#define MAKE_SAVE_STATE_HOTKEY(slot, name)                                                                             \
+  DEFINE_HOTKEY("SaveGameState" #slot, TRANSLATE_NOOP("Hotkeys", "Save States"), name, [](s32 pressed) {               \
+    if (!pressed)                                                                                                      \
+      Host::RunOnCPUThread([]() { HotkeySaveStateSlot(slot); });                                                       \
+  })
 
 // clang-format off
-MAKE_LOAD_STATE_HOTKEY(false, 1, TRANSLATE_NOOP("Hotkeys", "Load Game State 1"))
-MAKE_SAVE_STATE_HOTKEY(false, 1, TRANSLATE_NOOP("Hotkeys", "Save Game State 1"))
-MAKE_LOAD_STATE_HOTKEY(false, 2, TRANSLATE_NOOP("Hotkeys", "Load Game State 2"))
-MAKE_SAVE_STATE_HOTKEY(false, 2, TRANSLATE_NOOP("Hotkeys", "Save Game State 2"))
-MAKE_LOAD_STATE_HOTKEY(false, 3, TRANSLATE_NOOP("Hotkeys", "Load Game State 3"))
-MAKE_SAVE_STATE_HOTKEY(false, 3, TRANSLATE_NOOP("Hotkeys", "Save Game State 3"))
-MAKE_LOAD_STATE_HOTKEY(false, 4, TRANSLATE_NOOP("Hotkeys", "Load Game State 4"))
-MAKE_SAVE_STATE_HOTKEY(false, 4, TRANSLATE_NOOP("Hotkeys", "Save Game State 4"))
-MAKE_LOAD_STATE_HOTKEY(false, 5, TRANSLATE_NOOP("Hotkeys", "Load Game State 5"))
-MAKE_SAVE_STATE_HOTKEY(false, 5, TRANSLATE_NOOP("Hotkeys", "Save Game State 5"))
-MAKE_LOAD_STATE_HOTKEY(false, 6, TRANSLATE_NOOP("Hotkeys", "Load Game State 6"))
-MAKE_SAVE_STATE_HOTKEY(false, 6, TRANSLATE_NOOP("Hotkeys", "Save Game State 6"))
-MAKE_LOAD_STATE_HOTKEY(false, 7, TRANSLATE_NOOP("Hotkeys", "Load Game State 7"))
-MAKE_SAVE_STATE_HOTKEY(false, 7, TRANSLATE_NOOP("Hotkeys", "Save Game State 7"))
-MAKE_LOAD_STATE_HOTKEY(false, 8, TRANSLATE_NOOP("Hotkeys", "Load Game State 8"))
-MAKE_SAVE_STATE_HOTKEY(false, 8, TRANSLATE_NOOP("Hotkeys", "Save Game State 8"))
-MAKE_LOAD_STATE_HOTKEY(false, 9, TRANSLATE_NOOP("Hotkeys", "Load Game State 9"))
-MAKE_SAVE_STATE_HOTKEY(false, 9, TRANSLATE_NOOP("Hotkeys", "Save Game State 9"))
-MAKE_LOAD_STATE_HOTKEY(false, 10, TRANSLATE_NOOP("Hotkeys", "Load Game State 10"))
-MAKE_SAVE_STATE_HOTKEY(false, 10, TRANSLATE_NOOP("Hotkeys", "Save Game State 10"))
-
-MAKE_LOAD_STATE_HOTKEY(true, 1, TRANSLATE_NOOP("Hotkeys", "Load Global State 1"))
-MAKE_SAVE_STATE_HOTKEY(true, 1, TRANSLATE_NOOP("Hotkeys", "Save Global State 1"))
-MAKE_LOAD_STATE_HOTKEY(true, 2, TRANSLATE_NOOP("Hotkeys", "Load Global State 2"))
-MAKE_SAVE_STATE_HOTKEY(true, 2, TRANSLATE_NOOP("Hotkeys", "Save Global State 2"))
-MAKE_LOAD_STATE_HOTKEY(true, 3, TRANSLATE_NOOP("Hotkeys", "Load Global State 3"))
-MAKE_SAVE_STATE_HOTKEY(true, 3, TRANSLATE_NOOP("Hotkeys", "Save Global State 3"))
-MAKE_LOAD_STATE_HOTKEY(true, 4, TRANSLATE_NOOP("Hotkeys", "Load Global State 4"))
-MAKE_SAVE_STATE_HOTKEY(true, 4, TRANSLATE_NOOP("Hotkeys", "Save Global State 4"))
-MAKE_LOAD_STATE_HOTKEY(true, 5, TRANSLATE_NOOP("Hotkeys", "Load Global State 5"))
-MAKE_SAVE_STATE_HOTKEY(true, 5, TRANSLATE_NOOP("Hotkeys", "Save Global State 5"))
-MAKE_LOAD_STATE_HOTKEY(true, 6, TRANSLATE_NOOP("Hotkeys", "Load Global State 6"))
-MAKE_SAVE_STATE_HOTKEY(true, 6, TRANSLATE_NOOP("Hotkeys", "Save Global State 6"))
-MAKE_LOAD_STATE_HOTKEY(true, 7, TRANSLATE_NOOP("Hotkeys", "Load Global State 7"))
-MAKE_SAVE_STATE_HOTKEY(true, 7, TRANSLATE_NOOP("Hotkeys", "Save Global State 7"))
-MAKE_LOAD_STATE_HOTKEY(true, 8, TRANSLATE_NOOP("Hotkeys", "Load Global State 8"))
-MAKE_SAVE_STATE_HOTKEY(true, 8, TRANSLATE_NOOP("Hotkeys", "Save Global State 8"))
-MAKE_LOAD_STATE_HOTKEY(true, 9, TRANSLATE_NOOP("Hotkeys", "Load Global State 9"))
-MAKE_SAVE_STATE_HOTKEY(true, 9, TRANSLATE_NOOP("Hotkeys", "Save Global State 9"))
-MAKE_LOAD_STATE_HOTKEY(true, 10, TRANSLATE_NOOP("Hotkeys", "Load Global State 10"))
-MAKE_SAVE_STATE_HOTKEY(true, 10, TRANSLATE_NOOP("Hotkeys", "Save Global State 10"))
+MAKE_LOAD_STATE_HOTKEY(1, TRANSLATE_NOOP("Hotkeys", "Load Game State 1"))
+MAKE_SAVE_STATE_HOTKEY(1, TRANSLATE_NOOP("Hotkeys", "Save Game State 1"))
+MAKE_LOAD_STATE_HOTKEY(2, TRANSLATE_NOOP("Hotkeys", "Load Game State 2"))
+MAKE_SAVE_STATE_HOTKEY(2, TRANSLATE_NOOP("Hotkeys", "Save Game State 2"))
+MAKE_LOAD_STATE_HOTKEY(3, TRANSLATE_NOOP("Hotkeys", "Load Game State 3"))
+MAKE_SAVE_STATE_HOTKEY(3, TRANSLATE_NOOP("Hotkeys", "Save Game State 3"))
+MAKE_LOAD_STATE_HOTKEY(4, TRANSLATE_NOOP("Hotkeys", "Load Game State 4"))
+MAKE_SAVE_STATE_HOTKEY(4, TRANSLATE_NOOP("Hotkeys", "Save Game State 4"))
+MAKE_LOAD_STATE_HOTKEY(5, TRANSLATE_NOOP("Hotkeys", "Load Game State 5"))
+MAKE_SAVE_STATE_HOTKEY(5, TRANSLATE_NOOP("Hotkeys", "Save Game State 5"))
+MAKE_LOAD_STATE_HOTKEY(6, TRANSLATE_NOOP("Hotkeys", "Load Game State 6"))
+MAKE_SAVE_STATE_HOTKEY(6, TRANSLATE_NOOP("Hotkeys", "Save Game State 6"))
+MAKE_LOAD_STATE_HOTKEY(7, TRANSLATE_NOOP("Hotkeys", "Load Game State 7"))
+MAKE_SAVE_STATE_HOTKEY(7, TRANSLATE_NOOP("Hotkeys", "Save Game State 7"))
+MAKE_LOAD_STATE_HOTKEY(8, TRANSLATE_NOOP("Hotkeys", "Load Game State 8"))
+MAKE_SAVE_STATE_HOTKEY(8, TRANSLATE_NOOP("Hotkeys", "Save Game State 8"))
+MAKE_LOAD_STATE_HOTKEY(9, TRANSLATE_NOOP("Hotkeys", "Load Game State 9"))
+MAKE_SAVE_STATE_HOTKEY(9, TRANSLATE_NOOP("Hotkeys", "Save Game State 9"))
+MAKE_LOAD_STATE_HOTKEY(10, TRANSLATE_NOOP("Hotkeys", "Load Game State 10"))
+MAKE_SAVE_STATE_HOTKEY(10, TRANSLATE_NOOP("Hotkeys", "Save Game State 10"))
 // clang-format on
 
 #undef MAKE_SAVE_STATE_HOTKEY

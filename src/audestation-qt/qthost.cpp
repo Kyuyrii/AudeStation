@@ -1308,12 +1308,10 @@ void EmuThread::loadState(bool global, qint32 slot)
     return;
   }
 
-  // shouldn't even get here if we don't have a running game
-  if (!global && System::GetGameSerial().empty())
+  if (global || System::GetGameSerial().empty())
     return;
 
-  bootOrLoadState(global ? System::GetGlobalSaveStateFileName(slot) :
-                           System::GetGameSaveStateFileName(System::GetGameSerial(), slot));
+  bootOrLoadState(System::GetGameSaveStateFileName(System::GetGameSerial(), slot));
 }
 
 void EmuThread::saveState(const QString& filename, bool block_until_done /* = false */)
@@ -1342,14 +1340,12 @@ void EmuThread::saveState(bool global, qint32 slot, bool block_until_done /* = f
     return;
   }
 
-  if (!global && System::GetGameSerial().empty())
+  if (global || System::GetGameSerial().empty())
     return;
 
   Error error;
-  if (!System::SaveState((global ? System::GetGlobalSaveStateFileName(slot) :
-                                   System::GetGameSaveStateFileName(System::GetGameSerial(), slot))
-                           .c_str(),
-                         &error, g_settings.create_save_state_backups))
+  if (!System::SaveState(System::GetGameSaveStateFileName(System::GetGameSerial(), slot).c_str(), &error,
+                         g_settings.create_save_state_backups))
   {
     emit errorReported(tr("Error"), tr("Failed to save state: %1").arg(QString::fromStdString(error.GetDescription())));
   }
@@ -2274,11 +2270,8 @@ bool QtHost::ParseCommandLineParametersAndInitializeConfig(QApplication& app,
 
     if (autoboot->filename.empty())
     {
-      // loading global state, -1 means resume the last game
       if (state_index.value() < 0)
         autoboot->save_state = System::GetMostRecentResumeSaveStatePath();
-      else
-        autoboot->save_state = System::GetGlobalSaveStateFileName(state_index.value());
     }
     else
     {
