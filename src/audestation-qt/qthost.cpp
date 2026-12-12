@@ -86,6 +86,7 @@ static bool ShouldUsePortableMode();
 static void SetAppRoot();
 static void SetResourcesDirectory();
 static bool SetDataDirectory();
+static void SetCacheDirectory();
 static bool SetCriticalFolders();
 static void SetDefaultSettings(SettingsInterface& si, bool system, bool controller);
 static void MigrateSettings();
@@ -461,6 +462,7 @@ bool QtHost::SetCriticalFolders()
   SetResourcesDirectory();
   if (!SetDataDirectory())
     return false;
+  SetCacheDirectory();
 
   // logging of directories in case something goes wrong super early
   DEV_LOG("AppRoot Directory: {}", EmuFolders::AppRoot);
@@ -596,6 +598,34 @@ bool QtHost::SetDataDirectory()
     EmuFolders::DataRoot = EmuFolders::AppRoot;
 
   return true;
+}
+
+void QtHost::SetCacheDirectory()
+{
+  if (EmuFolders::DataRoot == EmuFolders::AppRoot)
+  {
+    EmuFolders::DefaultCache = Path::Combine(EmuFolders::DataRoot, "cache");
+    return;
+  }
+
+  const char* xdg_cache_home = std::getenv("XDG_CACHE_HOME");
+  if (xdg_cache_home && Path::IsAbsolute(xdg_cache_home))
+  {
+    EmuFolders::DefaultCache = Path::Combine(xdg_cache_home, "audestation");
+  }
+  else
+  {
+    const char* home_dir = std::getenv("HOME");
+    if (home_dir)
+    {
+      const std::string cache_base(Path::Combine(home_dir, ".cache"));
+      FileSystem::EnsureDirectoryExists(cache_base.c_str(), false);
+      EmuFolders::DefaultCache = Path::Combine(cache_base, "audestation");
+    }
+  }
+
+  if (EmuFolders::DefaultCache.empty())
+    EmuFolders::DefaultCache = Path::Combine(EmuFolders::DataRoot, "cache");
 }
 
 void Host::LoadSettings(SettingsInterface& si, std::unique_lock<std::mutex>& lock)

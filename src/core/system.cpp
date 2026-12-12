@@ -5465,17 +5465,7 @@ void System::SetTimerResolutionIncreased(bool enabled)
 
 void System::UpdateSessionTime(const std::string& prev_serial)
 {
-  const u64 ctime = Common::Timer::GetCurrentValue();
-  if (!prev_serial.empty() && GameList::IsGameListLoaded())
-  {
-    // round up to seconds
-    const std::time_t etime =
-      static_cast<std::time_t>(std::round(Common::Timer::ConvertValueToSeconds(ctime - s_session_start_time)));
-    const std::time_t wtime = std::time(nullptr);
-    GameList::AddPlayedTimeForSerial(prev_serial, wtime, etime);
-  }
-
-  s_session_start_time = ctime;
+  s_session_start_time = Common::Timer::GetCurrentValue();
 }
 
 u64 System::GetSessionPlayedTime()

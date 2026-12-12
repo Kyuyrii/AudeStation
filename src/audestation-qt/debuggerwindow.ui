@@ -32,17 +32,13 @@
     </property>
     <addaction name="actionPause"/>
     <addaction name="actionRunToCursor"/>
-    <addaction name="separator"/>
     <addaction name="actionGoToPC"/>
     <addaction name="actionGoToAddress"/>
     <addaction name="actionDumpAddress"/>
-    <addaction name="separator"/>
     <addaction name="actionTrace"/>
-    <addaction name="separator"/>
     <addaction name="actionStepInto"/>
     <addaction name="actionStepOver"/>
     <addaction name="actionStepOut"/>
-    <addaction name="separator"/>
     <addaction name="actionClose"/>
    </widget>
    <widget class="QMenu" name="menuBreakpoints">
@@ -69,19 +65,15 @@
    </attribute>
    <addaction name="actionPause"/>
    <addaction name="actionRunToCursor"/>
-   <addaction name="separator"/>
    <addaction name="actionGoToPC"/>
    <addaction name="actionGoToAddress"/>
    <addaction name="actionDumpAddress"/>
-   <addaction name="separator"/>
    <addaction name="actionAddBreakpoint"/>
    <addaction name="actionToggleBreakpoint"/>
    <addaction name="actionClearBreakpoints"/>
-   <addaction name="separator"/>
    <addaction name="actionStepInto"/>
    <addaction name="actionStepOver"/>
    <addaction name="actionStepOut"/>
-   <addaction name="separator"/>
    <addaction name="actionTrace"/>
   </widget>
   <widget class="QDockWidget" name="dockWidget_2">

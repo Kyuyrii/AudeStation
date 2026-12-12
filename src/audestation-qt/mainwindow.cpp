@@ -5,7 +5,6 @@
 #include "mainwindow.h"
 #include "aboutdialog.h"
 #include "cheatmanagerwindow.h"
-#include "coverdownloaddialog.h"
 #include "debuggerwindow.h"
 #include "displaywidget.h"
 #include "gamelistmodel.h"
@@ -23,6 +22,7 @@
 
 #include "core/game_list.h"
 #include "core/host.h"
+#include "core/imgui_overlays.h"
 #include "core/memory_card.h"
 #include "core/settings.h"
 #include "core/system.h"
@@ -171,7 +171,7 @@ std::optional<WindowInfo> MainWindow::acquireRenderWindow(bool recreate_window, 
   // .. except on Wayland, where everything tends to break if you don't recreate.
   const bool has_container = (m_display_container != nullptr);
   const bool needs_container = DisplayContainer::isNeeded(fullscreen, render_to_main);
-  if (m_display_created && !recreate_window && !is_rendering_to_main && !render_to_main &&
+  if (container && m_display_created && !recreate_window && !is_rendering_to_main && !render_to_main &&
       has_container == needs_container && !needs_container && !changing_surfaceless)
   {
     DEV_LOG("Toggling to {} without recreating surface", (fullscreen ? "fullscreen" : "windowed"));
@@ -336,7 +336,6 @@ void MainWindow::releaseRenderWindow()
 
   updateDisplayRelatedActions(false, false, false);
 
-  m_ui.actionViewSystemDisplay->setEnabled(false);
   m_ui.actionFullscreen->setEnabled(false);
 }
 
@@ -397,10 +396,9 @@ void MainWindow::updateDisplayWidgetCursor()
 
 void MainWindow::updateDisplayRelatedActions(bool has_surface, bool render_to_main, bool fullscreen)
 {
-  // rendering to main, or switched to gamelist/grid
-  m_ui.actionViewSystemDisplay->setEnabled((has_surface && render_to_main) || (!has_surface && g_gpu_device));
-  m_ui.menuWindowSize->setEnabled(has_surface && !fullscreen);
-  m_ui.actionFullscreen->setEnabled(has_surface);
+  const bool windowed_surface = (has_surface && !fullscreen);
+  m_ui.menuWindowSize->setEnabled(windowed_surface);
+  m_ui.actionFullscreen->setEnabled(windowed_surface);
 
   {
     QSignalBlocker blocker(m_ui.actionFullscreen);
@@ -811,7 +809,6 @@ void MainWindow::populateLoadStateMenu(const char* game_serial, QMenu* menu)
 
   if (game_serial && std::strlen(game_serial) > 0)
   {
-    menu->addSeparator();
     for (u32 slot = 1; slot <= System::PER_GAME_SAVE_STATE_SLOTS; slot++)
       add_slot(tr("Game Save %1 (%2)"), tr("Game Save %1 (Empty)"), static_cast<s32>(slot));
   }
@@ -845,7 +842,6 @@ void MainWindow::populateSaveStateMenu(const char* game_serial, QMenu* menu)
 
   if (game_serial && std::strlen(game_serial) > 0)
   {
-    menu->addSeparator();
     for (u32 slot = 1; slot <= System::PER_GAME_SAVE_STATE_SLOTS; slot++)
       add_slot(tr("Game Save %1 (%2)"), tr("Game Save %1 (Empty)"), static_cast<s32>(slot));
   }
@@ -948,7 +944,6 @@ void MainWindow::onCheatsMenuAboutToShow()
 {
   m_ui.menuCheats->clear();
   connect(m_ui.menuCheats->addAction(tr("Cheat Manager")), &QAction::triggered, this, &MainWindow::openCheatManager);
-  m_ui.menuCheats->addSeparator();
   populateCheatsMenu(m_ui.menuCheats);
 }
 
@@ -1222,24 +1217,6 @@ void MainWindow::onViewStatusBarActionToggled(bool checked)
   m_ui.statusBar->setVisible(checked);
 }
 
-void MainWindow::onViewGameListActionTriggered()
-{
-  switchToGameListView();
-  m_game_list_widget->showGameList();
-}
-
-void MainWindow::onViewGameGridActionTriggered()
-{
-  switchToGameListView();
-  m_game_list_widget->showGameGrid();
-}
-
-void MainWindow::onViewSystemDisplayTriggered()
-{
-  if (m_display_created)
-    switchToEmulationView();
-}
-
 void MainWindow::onViewGamePropertiesActionTriggered()
 {
   if (!s_system_valid)
@@ -1343,15 +1320,9 @@ void MainWindow::onGameListEntryContextMenuRequested(const QPoint& point)
         QtUtils::OpenURL(this, QUrl::fromLocalFile(fi.absolutePath()));
       });
 
-      connect(menu.addAction(tr("Set Cover Image...")), &QAction::triggered,
-              [this, entry]() { setGameListEntryCoverImage(entry); });
-
-      menu.addSeparator();
-
       if (!s_system_valid)
       {
         populateGameListContextMenu(entry, this, &menu);
-        menu.addSeparator();
 
         connect(menu.addAction(tr("Default Boot")), &QAction::triggered,
                 [this, entry]() { g_emu_thread->bootSystem(getSystemBootParameters(entry->path)); });
@@ -1388,13 +1359,8 @@ void MainWindow::onGameListEntryContextMenuRequested(const QPoint& point)
         });
       }
 
-      menu.addSeparator();
-
       connect(menu.addAction(tr("Exclude From List")), &QAction::triggered,
               [this, entry]() { getSettingsDialog()->getGameListSettingsWidget()->addExcludedPath(entry->path); });
-
-      connect(menu.addAction(tr("Reset Play Time")), &QAction::triggered,
-              [this, entry]() { clearGameListEntryPlayTime(entry); });
     }
     else
     {
@@ -1409,86 +1375,16 @@ void MainWindow::onGameListEntryContextMenuRequested(const QPoint& point)
         }
       });
 
-      connect(menu.addAction(tr("Set Cover Image...")), &QAction::triggered,
-              [this, entry]() { setGameListEntryCoverImage(entry); });
-
-      menu.addSeparator();
-
       populateGameListContextMenu(entry, this, &menu);
-
-      menu.addSeparator();
 
       connect(menu.addAction(tr("Select Disc")), &QAction::triggered, this, &MainWindow::onGameListEntryActivated);
     }
   }
 
-  menu.addSeparator();
-
   connect(menu.addAction(tr("Add Search Directory...")), &QAction::triggered,
           [this]() { getSettingsDialog()->getGameListSettingsWidget()->addSearchDirectory(this); });
 
   menu.exec(point);
-}
-
-void MainWindow::setGameListEntryCoverImage(const GameList::Entry* entry)
-{
-  const QString filename = QDir::toNativeSeparators(QFileDialog::getOpenFileName(
-    this, tr("Select Cover Image"), QString(), tr("All Cover Image Types (*.jpg *.jpeg *.png *.webp)")));
-  if (filename.isEmpty())
-    return;
-
-  const QString old_filename = QString::fromStdString(GameList::GetCoverImagePathForEntry(entry));
-  const QString new_filename =
-    QString::fromStdString(GameList::GetNewCoverImagePathForEntry(entry, filename.toUtf8().constData(), false));
-  if (new_filename.isEmpty())
-    return;
-
-  if (!old_filename.isEmpty())
-  {
-    if (QFileInfo(old_filename) == QFileInfo(filename))
-    {
-      QMessageBox::critical(this, tr("Copy Error"), tr("You must select a different file to the current cover image."));
-      return;
-    }
-
-    if (QMessageBox::question(this, tr("Cover Already Exists"),
-                              tr("A cover image for this game already exists, do you wish to replace it?"),
-                              QMessageBox::Yes, QMessageBox::No) != QMessageBox::Yes)
-    {
-      return;
-    }
-  }
-
-  if (QFile::exists(new_filename) && !QFile::remove(new_filename))
-  {
-    QMessageBox::critical(this, tr("Copy Error"), tr("Failed to remove existing cover '%1'").arg(new_filename));
-    return;
-  }
-  if (!QFile::copy(filename, new_filename))
-  {
-    QMessageBox::critical(this, tr("Copy Error"), tr("Failed to copy '%1' to '%2'").arg(filename).arg(new_filename));
-    return;
-  }
-  if (!old_filename.isEmpty() && old_filename != new_filename && !QFile::remove(old_filename))
-  {
-    QMessageBox::critical(this, tr("Copy Error"), tr("Failed to remove '%1'").arg(old_filename));
-    return;
-  }
-  m_game_list_widget->refreshGridCovers();
-}
-
-void MainWindow::clearGameListEntryPlayTime(const GameList::Entry* entry)
-{
-  if (QMessageBox::question(
-        this, tr("Confirm Reset"),
-        tr("Are you sure you want to reset the play time for '%1'?\n\nThis action cannot be undone.")
-          .arg(QString::fromStdString(entry->title))) != QMessageBox::Yes)
-  {
-    return;
-  }
-
-  GameList::ClearPlayedTimeForSerial(entry->serial);
-  m_game_list_widget->refresh(false);
 }
 
 void MainWindow::setupAdditionalUi()
@@ -1506,7 +1402,6 @@ void MainWindow::setupAdditionalUi()
 
   m_game_list_widget = new GameListWidget(getContentParent());
   m_game_list_widget->initialize();
-  m_ui.actionGridViewShowTitles->setChecked(m_game_list_widget->isShowingGridCoverTitles());
   m_ui.actionMergeDiscSets->setChecked(m_game_list_widget->isMergingDiscSets());
   m_ui.actionShowGameIcons->setChecked(m_game_list_widget->isShowingGameIcons());
   if (s_use_central_widget)
@@ -1528,27 +1423,26 @@ void MainWindow::setupAdditionalUi()
 
   m_status_renderer_widget = new QLabel(m_ui.statusBar);
   m_status_renderer_widget->setFixedHeight(16);
-  m_status_renderer_widget->setFixedSize(65, 16);
+  m_status_renderer_widget->setContentsMargins(4, 0, 6, 0);
+  m_status_renderer_widget->setStyleSheet(QStringLiteral("border-right: 1px solid palette(mid);"));
   m_status_renderer_widget->hide();
 
   m_status_resolution_widget = new QLabel(m_ui.statusBar);
   m_status_resolution_widget->setFixedHeight(16);
-  m_status_resolution_widget->setFixedSize(70, 16);
+  m_status_resolution_widget->setContentsMargins(6, 0, 6, 0);
+  m_status_resolution_widget->setStyleSheet(QStringLiteral("border-right: 1px solid palette(mid);"));
   m_status_resolution_widget->hide();
 
   m_status_fps_widget = new QLabel(m_ui.statusBar);
-  m_status_fps_widget->setFixedSize(85, 16);
+  m_status_fps_widget->setFixedHeight(16);
+  m_status_fps_widget->setContentsMargins(6, 0, 6, 0);
+  m_status_fps_widget->setStyleSheet(QStringLiteral("border-right: 1px solid palette(mid);"));
   m_status_fps_widget->hide();
 
   m_status_vps_widget = new QLabel(m_ui.statusBar);
-  m_status_vps_widget->setFixedSize(125, 16);
+  m_status_vps_widget->setFixedHeight(16);
+  m_status_vps_widget->setContentsMargins(6, 0, 4, 0);
   m_status_vps_widget->hide();
-
-  m_settings_toolbar_menu = new QMenu(m_ui.toolBar);
-  m_settings_toolbar_menu->addAction(m_ui.actionSettings);
-  m_settings_toolbar_menu->addAction(m_ui.actionViewGameProperties);
-
-  m_ui.actionGridViewShowTitles->setChecked(m_game_list_widget->isShowingGridCoverTitles());
 
   updateDebugMenuVisibility();
   updateCheatActionsVisibility();
@@ -1614,18 +1508,18 @@ void MainWindow::updateEmulationActions(bool starting, bool running)
   m_ui.actionResumeLastState->setDisabled(starting || running);
 
   m_ui.actionPowerOff->setDisabled(starting || !running);
-  m_ui.actionPowerOffWithoutSaving->setDisabled(starting || !running);
   m_ui.actionReset->setDisabled(starting || !running);
   m_ui.actionPause->setDisabled(starting || !running);
-  m_ui.actionChangeDisc->setDisabled(starting || !running);
   m_ui.actionScreenshot->setDisabled(starting || !running);
   m_ui.menuChangeDisc->setDisabled(starting || !running);
   m_ui.actionDumpRAM->setDisabled(starting || !running);
   m_ui.actionDumpVRAM->setDisabled(starting || !running);
   m_ui.actionDumpSPURAM->setDisabled(starting || !running);
 
+  m_ui.actionLoadState->setDisabled(starting || !running);
   m_ui.actionSaveState->setDisabled(starting || !running);
   m_ui.menuSaveState->setDisabled(starting || !running);
+  m_ui.actionFullscreen->setDisabled(starting || !running);
   m_ui.menuWindowSize->setDisabled(starting || !running);
 
   m_ui.actionViewGameProperties->setDisabled(starting || !running);
@@ -1668,7 +1562,7 @@ void MainWindow::updateStatusBarWidgetVisibility()
 
     if (visible)
     {
-      m_ui.statusBar->addPermanentWidget(widget, stretch);
+      m_ui.statusBar->addWidget(widget, stretch);
       widget->show();
     }
   };
@@ -1836,7 +1730,6 @@ void MainWindow::connectSignals()
   connect(m_ui.actionStartDisc, &QAction::triggered, this, &MainWindow::onStartDiscActionTriggered);
   connect(m_ui.actionStartBios, &QAction::triggered, this, &MainWindow::onStartBIOSActionTriggered);
   connect(m_ui.actionResumeLastState, &QAction::triggered, g_emu_thread, &EmuThread::resumeSystemFromMostRecentState);
-  connect(m_ui.actionChangeDisc, &QAction::triggered, [this] { m_ui.menuChangeDisc->exec(QCursor::pos()); });
   connect(m_ui.actionChangeDiscFromFile, &QAction::triggered, this, &MainWindow::onChangeDiscFromFileActionTriggered);
   connect(m_ui.actionChangeDiscFromDevice, &QAction::triggered, this,
           &MainWindow::onChangeDiscFromDeviceActionTriggered);
@@ -1848,45 +1741,22 @@ void MainWindow::connectSignals()
   connect(m_ui.menuSaveState, &QMenu::aboutToShow, this, &MainWindow::onSaveStateMenuAboutToShow);
   connect(m_ui.menuCheats, &QMenu::aboutToShow, this, &MainWindow::onCheatsMenuAboutToShow);
   connect(m_ui.actionCheats, &QAction::triggered, this, &MainWindow::onCheatsActionTriggered);
-  connect(m_ui.actionCheatsToolbar, &QAction::triggered, this, &MainWindow::onCheatsActionTriggered);
   connect(m_ui.actionRemoveDisc, &QAction::triggered, this, &MainWindow::onRemoveDiscActionTriggered);
-  connect(m_ui.actionAddGameDirectory, &QAction::triggered,
-          [this]() { getSettingsDialog()->getGameListSettingsWidget()->addSearchDirectory(this); });
   connect(m_ui.actionPowerOff, &QAction::triggered, this,
           [this]() { requestShutdown(true, true, g_settings.save_state_on_exit); });
-  connect(m_ui.actionPowerOffWithoutSaving, &QAction::triggered, this,
-          [this]() { requestShutdown(false, false, false); });
   connect(m_ui.actionReset, &QAction::triggered, this, []() { g_emu_thread->resetSystem(true); });
   connect(m_ui.actionPause, &QAction::toggled, this, [](bool active) { g_emu_thread->setSystemPaused(active); });
   connect(m_ui.actionScreenshot, &QAction::triggered, g_emu_thread, &EmuThread::saveScreenshot);
-  connect(m_ui.actionScanForNewGames, &QAction::triggered, this, [this]() { refreshGameList(false); });
-  connect(m_ui.actionRescanAllGames, &QAction::triggered, this, [this]() { refreshGameList(true); });
-  connect(m_ui.actionLoadState, &QAction::triggered, this, [this]() { m_ui.menuLoadState->exec(QCursor::pos()); });
-  connect(m_ui.actionSaveState, &QAction::triggered, this, [this]() { m_ui.menuSaveState->exec(QCursor::pos()); });
-  connect(m_ui.actionExit, &QAction::triggered, this, &MainWindow::close);
+  connect(m_ui.actionLoadState, &QAction::triggered, this,
+          []() { Host::RunOnCPUThread(&SaveStateSelectorUI::LoadCurrentSlot); });
+  connect(m_ui.actionSaveState, &QAction::triggered, this,
+          []() { Host::RunOnCPUThread(&SaveStateSelectorUI::SaveCurrentSlot); });
   connect(m_ui.actionFullscreen, &QAction::triggered, g_emu_thread, &EmuThread::toggleFullscreen);
-  connect(m_ui.actionSettings, &QAction::triggered, [this]() { doSettings(); });
-  connect(m_ui.actionSettings2, &QAction::triggered, this, &MainWindow::onSettingsTriggeredFromToolbar);
-  connect(m_ui.actionInterfaceSettings, &QAction::triggered, [this]() { doSettings("Interface"); });
-  connect(m_ui.actionBIOSSettings, &QAction::triggered, [this]() { doSettings("BIOS"); });
-  connect(m_ui.actionConsoleSettings, &QAction::triggered, [this]() { doSettings("Console"); });
-  connect(m_ui.actionEmulationSettings, &QAction::triggered, [this]() { doSettings("Emulation"); });
-  connect(m_ui.actionGameListSettings, &QAction::triggered, [this]() { doSettings("Game List"); });
-  connect(m_ui.actionHotkeySettings, &QAction::triggered,
-          [this]() { doControllerSettings(ControllerSettingsWindow::Category::HotkeySettings); });
+  connect(m_ui.actionSettings, &QAction::triggered, [this]() { doSettings("Interface"); });
   connect(m_ui.actionControllerSettings, &QAction::triggered,
           [this]() { doControllerSettings(ControllerSettingsWindow::Category::GlobalSettings); });
-  connect(m_ui.actionMemoryCardSettings, &QAction::triggered, [this]() { doSettings("Memory Cards"); });
-  connect(m_ui.actionGraphicsSettings, &QAction::triggered, [this]() { doSettings("Graphics"); });
-  connect(m_ui.actionPostProcessingSettings, &QAction::triggered, [this]() { doSettings("Post-Processing"); });
-  connect(m_ui.actionAudioSettings, &QAction::triggered, [this]() { doSettings("Audio"); });
-  connect(m_ui.actionFolderSettings, &QAction::triggered, [this]() { doSettings("Folders"); });
-  connect(m_ui.actionAdvancedSettings, &QAction::triggered, [this]() { doSettings("Advanced"); });
   connect(m_ui.actionViewToolbar, &QAction::toggled, this, &MainWindow::onViewToolbarActionToggled);
   connect(m_ui.actionViewStatusBar, &QAction::toggled, this, &MainWindow::onViewStatusBarActionToggled);
-  connect(m_ui.actionViewGameList, &QAction::triggered, this, &MainWindow::onViewGameListActionTriggered);
-  connect(m_ui.actionViewGameGrid, &QAction::triggered, this, &MainWindow::onViewGameGridActionTriggered);
-  connect(m_ui.actionViewSystemDisplay, &QAction::triggered, this, &MainWindow::onViewSystemDisplayTriggered);
   connect(m_ui.actionViewGameProperties, &QAction::triggered, this, &MainWindow::onViewGamePropertiesActionTriggered);
   connect(m_ui.actionViewThirdPartyNotices, &QAction::triggered, this,
           [this]() { AboutDialog::showThirdPartyNotices(this); });
@@ -1894,24 +1764,12 @@ void MainWindow::connectSignals()
   connect(m_ui.actionAbout, &QAction::triggered, this, &MainWindow::onAboutActionTriggered);
   connect(m_ui.actionMemoryCardEditor, &QAction::triggered, this, &MainWindow::onToolsMemoryCardEditorTriggered);
   connect(m_ui.actionMemoryScanner, &QAction::triggered, this, &MainWindow::onToolsMemoryScannerTriggered);
-  connect(m_ui.actionCoverDownloader, &QAction::triggered, this, &MainWindow::onToolsCoverDownloaderTriggered);
   connect(m_ui.actionMediaCapture, &QAction::toggled, this, &MainWindow::onToolsMediaCaptureToggled);
   connect(m_ui.actionCPUDebugger, &QAction::triggered, this, &MainWindow::openCPUDebugger);
   SettingWidgetBinder::BindWidgetToBoolSetting(nullptr, m_ui.actionEnableGDBServer, "Debug", "EnableGDBServer", false);
   connect(m_ui.actionOpenDataDirectory, &QAction::triggered, this, &MainWindow::onToolsOpenDataDirectoryTriggered);
   connect(m_ui.actionMergeDiscSets, &QAction::triggered, m_game_list_widget, &GameListWidget::setMergeDiscSets);
   connect(m_ui.actionShowGameIcons, &QAction::triggered, m_game_list_widget, &GameListWidget::setShowGameIcons);
-  connect(m_ui.actionGridViewShowTitles, &QAction::triggered, m_game_list_widget, &GameListWidget::setShowCoverTitles);
-  connect(m_ui.actionGridViewZoomIn, &QAction::triggered, m_game_list_widget, [this]() {
-    if (isShowingGameList())
-      m_game_list_widget->gridZoomIn();
-  });
-  connect(m_ui.actionGridViewZoomOut, &QAction::triggered, m_game_list_widget, [this]() {
-    if (isShowingGameList())
-      m_game_list_widget->gridZoomOut();
-  });
-  connect(m_ui.actionGridViewRefreshCovers, &QAction::triggered, m_game_list_widget,
-          &GameListWidget::refreshGridCovers);
 
   connect(g_emu_thread, &EmuThread::settingsResetToDefault, this, &MainWindow::onSettingsResetToDefault,
           Qt::QueuedConnection);
@@ -2080,7 +1938,7 @@ void MainWindow::restoreStateFromConfig()
 void MainWindow::saveDisplayWindowGeometryToConfig()
 {
   QWidget* container = getDisplayContainer();
-  if (container->windowState() & Qt::WindowFullScreen)
+  if (!container || (container->windowState() & Qt::WindowFullScreen))
   {
     // if we somehow ended up here, don't save the fullscreen state to the config
     return;
@@ -2098,9 +1956,12 @@ void MainWindow::saveDisplayWindowGeometryToConfig()
 
 void MainWindow::restoreDisplayWindowGeometryFromConfig()
 {
+  QWidget* container = getDisplayContainer();
+  if (!container)
+    return;
+
   const std::string geometry_b64 = Host::GetBaseStringSettingValue("UI", "DisplayWindowGeometry");
   const QByteArray geometry = QByteArray::fromBase64(QByteArray::fromStdString(geometry_b64));
-  QWidget* container = getDisplayContainer();
   if (!geometry.isEmpty())
   {
     container->restoreGeometry(geometry);
@@ -2462,15 +2323,6 @@ void MainWindow::onToolsMemoryCardEditorTriggered()
   openMemoryCardEditor(QString(), QString());
 }
 
-void MainWindow::onToolsCoverDownloaderTriggered()
-{
-  // This can be invoked via big picture, so exit fullscreen.
-  SystemLock lock(pauseAndLockSystem());
-  CoverDownloadDialog dlg(lock.getDialogParent());
-  connect(&dlg, &CoverDownloadDialog::coverRefreshRequested, m_game_list_widget, &GameListWidget::refreshGridCovers);
-  dlg.exec();
-}
-
 void MainWindow::onToolsMediaCaptureToggled(bool checked)
 {
   if (!QtHost::IsSystemValid())
@@ -2551,14 +2403,6 @@ void MainWindow::openCPUDebugger()
 void MainWindow::onToolsOpenDataDirectoryTriggered()
 {
   QtUtils::OpenURL(this, QUrl::fromLocalFile(QString::fromStdString(EmuFolders::DataRoot)));
-}
-
-void MainWindow::onSettingsTriggeredFromToolbar()
-{
-  if (s_system_valid)
-    m_settings_toolbar_menu->exec(QCursor::pos());
-  else
-    doSettings();
 }
 
 void* MainWindow::getNativeWindowId()

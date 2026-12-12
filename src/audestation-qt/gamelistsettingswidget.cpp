@@ -1,5 +1,6 @@
-// SPDX-FileCopyrightText: 2019-2024 Connor McLaughlin <stenzek@gmail.com>
-// SPDX-License-Identifier: (GPL-3.0 OR CC-BY-NC-ND-4.0)
+// SPDX-FileCopyrightText: 2019-2024 Connor McLaughlin <stenzek@gmail.com>.
+// SPDX-FileCopyrightText: 2026 Kyuyrii Byakko
+// SPDX-License-Identifier: GPL-3.0-only
 
 #include "gamelistsettingswidget.h"
 #include "core/game_list.h"
@@ -182,7 +183,6 @@ void GameListSettingsWidget::onDirectoryListContextMenuRequested(const QPoint& p
 
   QMenu menu;
   menu.addAction(tr("Remove"), [this]() { onRemoveSearchDirectoryButtonClicked(); });
-  menu.addSeparator();
   menu.addAction(tr("Open Directory..."), [this, row]() {
     QtUtils::OpenURL(this, QUrl::fromLocalFile(m_ui.searchDirectoryList->item(row, 0)->text()));
   });

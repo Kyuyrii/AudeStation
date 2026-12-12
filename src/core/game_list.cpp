@@ -11,7 +11,6 @@
 #include "system.h"
 
 #include "util/cd_image.h"
-#include "util/http_downloader.h"
 #include "util/image.h"
 #include "util/ini_settings_interface.h"
 
@@ -41,19 +40,7 @@ namespace {
 enum : u32
 {
   GAME_LIST_CACHE_SIGNATURE = 0x45434C48,
-  GAME_LIST_CACHE_VERSION = 35,
-
-  PLAYED_TIME_SERIAL_LENGTH = 32,
-  PLAYED_TIME_LAST_TIME_LENGTH = 20,  // uint64
-  PLAYED_TIME_TOTAL_TIME_LENGTH = 20, // uint64
-  PLAYED_TIME_LINE_LENGTH =
-    PLAYED_TIME_SERIAL_LENGTH + 1 + PLAYED_TIME_LAST_TIME_LENGTH + 1 + PLAYED_TIME_TOTAL_TIME_LENGTH,
-};
-
-struct PlayedTimeEntry
-{
-  std::time_t last_played_time;
-  std::time_t total_played_time;
+  GAME_LIST_CACHE_VERSION = 36,
 };
 
 #pragma pack(push, 1)
@@ -73,7 +60,6 @@ struct MemcardTimestampCacheEntry
 } // namespace
 
 using CacheMap = PreferUnorderedStringMap<Entry>;
-using PlayedTimeMap = PreferUnorderedStringMap<PlayedTimeEntry>;
 
 static_assert(std::is_same_v<decltype(Entry::hash), System::GameHash>);
 
@@ -88,26 +74,18 @@ static bool GetGameListEntryFromCache(const std::string& path, Entry* entry,
                                       const INISettingsInterface& custom_attributes_ini);
 static Entry* GetMutableEntryForPath(std::string_view path);
 static void ScanDirectory(const char* path, bool recursive, bool only_cache,
-                          const std::vector<std::string>& excluded_paths, const PlayedTimeMap& played_time_map,
+                          const std::vector<std::string>& excluded_paths,
                           const INISettingsInterface& custom_attributes_ini, BinaryFileWriter& cache_writer,
                           ProgressCallback* progress);
-static bool AddFileFromCache(const std::string& path, std::time_t timestamp, const PlayedTimeMap& played_time_map,
+static bool AddFileFromCache(const std::string& path, std::time_t timestamp,
                              const INISettingsInterface& custom_attributes_ini);
 static bool ScanFile(std::string path, std::time_t timestamp, std::unique_lock<std::recursive_mutex>& lock,
-                     const PlayedTimeMap& played_time_map, const INISettingsInterface& custom_attributes_ini,
-                     BinaryFileWriter& cache_writer);
+                     const INISettingsInterface& custom_attributes_ini, BinaryFileWriter& cache_writer);
 
 static bool LoadOrInitializeCache(std::FILE* fp, bool invalidate_cache);
 static bool LoadEntriesFromCache(BinaryFileReader& reader);
 static bool WriteEntryToCache(const Entry* entry, BinaryFileWriter& writer);
-static void CreateDiscSetEntries(const PlayedTimeMap& played_time_map);
-
-static std::string GetPlayedTimeFile();
-static bool ParsePlayedTimeLine(char* line, std::string& serial, PlayedTimeEntry& entry);
-static std::string MakePlayedTimeLine(const std::string& serial, const PlayedTimeEntry& entry);
-static PlayedTimeMap LoadPlayedTimeMap(const std::string& path);
-static PlayedTimeEntry UpdatePlayedTimeFile(const std::string& path, const std::string& serial, std::time_t last_time,
-                                            std::time_t add_time);
+static void CreateDiscSetEntries();
 
 static std::string GetCustomPropertiesFile();
 
@@ -185,7 +163,6 @@ bool GameList::GetExeListEntry(const std::string& path, GameList::Entry* entry)
   entry->file_size = ZeroExtend64(file_size);
   entry->uncompressed_size = entry->file_size;
   entry->type = EntryType::PSExe;
-  entry->compatibility = GameDatabase::CompatibilityRating::Unknown;
 
   return true;
 }
@@ -202,7 +179,6 @@ bool GameList::GetPsfListEntry(const std::string& path, Entry* entry)
   entry->file_size = static_cast<u32>(file.GetProgramData().size());
   entry->uncompressed_size = entry->file_size;
   entry->type = EntryType::PSF;
-  entry->compatibility = GameDatabase::CompatibilityRating::Unknown;
 
   // Game - Title
   std::optional<std::string> game(file.GetTagString("game"));
@@ -240,7 +216,6 @@ bool GameList::GetDiscListEntry(const std::string& path, Entry* entry)
   entry->file_size = cdi->GetSizeOnDisk();
   entry->uncompressed_size = static_cast<u64>(CDImage::RAW_SECTOR_SIZE) * static_cast<u64>(cdi->GetLBACount());
   entry->type = EntryType::Disc;
-  entry->compatibility = GameDatabase::CompatibilityRating::Unknown;
 
   std::string id;
   System::GetGameDetailsFromImage(cdi.get(), &id, &entry->hash);
@@ -261,7 +236,6 @@ bool GameList::GetDiscListEntry(const std::string& path, Entry* entry)
     entry->min_blocks = dentry->min_blocks;
     entry->max_blocks = dentry->max_blocks;
     entry->supported_controllers = dentry->supported_controllers;
-    entry->compatibility = dentry->compatibility;
 
     if (!cdi->HasSubImages())
     {
@@ -283,7 +257,6 @@ bool GameList::GetDiscListEntry(const std::string& path, Entry* entry)
     // no game code, so use the filename title
     entry->serial = std::move(id);
     entry->title = Path::GetFileTitle(display_name);
-    entry->compatibility = GameDatabase::CompatibilityRating::Unknown;
     entry->release_date = 0;
     entry->min_players = 0;
     entry->max_players = 0;
@@ -359,7 +332,6 @@ bool GameList::LoadEntriesFromCache(BinaryFileReader& reader)
 
     u8 type;
     u8 region;
-    u8 compatibility_rating;
 
     if (!reader.ReadU8(&type) || !reader.ReadU8(&region) || !reader.ReadSizePrefixedString(&path) ||
         !reader.ReadSizePrefixedString(&ge.serial) || !reader.ReadSizePrefixedString(&ge.title) ||
@@ -369,9 +341,8 @@ bool GameList::LoadEntriesFromCache(BinaryFileReader& reader)
         !reader.ReadU64(reinterpret_cast<u64*>(&ge.last_modified_time)) || !reader.ReadU64(&ge.release_date) ||
         !reader.ReadU16(&ge.supported_controllers) || !reader.ReadU8(&ge.min_players) ||
         !reader.ReadU8(&ge.max_players) || !reader.ReadU8(&ge.min_blocks) || !reader.ReadU8(&ge.max_blocks) ||
-        !reader.ReadS8(&ge.disc_set_index) || !reader.ReadU8(&compatibility_rating) ||
-        region >= static_cast<u8>(DiscRegion::Count) || type >= static_cast<u8>(EntryType::Count) ||
-        compatibility_rating >= static_cast<u8>(GameDatabase::CompatibilityRating::Count))
+        !reader.ReadS8(&ge.disc_set_index) ||
+        region >= static_cast<u8>(DiscRegion::Count) || type >= static_cast<u8>(EntryType::Count))
     {
       WARNING_LOG("Game list cache entry is corrupted");
       return false;
@@ -380,7 +351,6 @@ bool GameList::LoadEntriesFromCache(BinaryFileReader& reader)
     ge.path = path;
     ge.region = static_cast<DiscRegion>(region);
     ge.type = static_cast<EntryType>(type);
-    ge.compatibility = static_cast<GameDatabase::CompatibilityRating>(compatibility_rating);
 
     auto iter = s_cache_map.find(ge.path);
     if (iter != s_cache_map.end())
@@ -414,7 +384,6 @@ bool GameList::WriteEntryToCache(const Entry* entry, BinaryFileWriter& writer)
   writer.WriteU8(entry->min_blocks);
   writer.WriteU8(entry->max_blocks);
   writer.WriteS8(entry->disc_set_index);
-  writer.WriteU8(static_cast<u8>(entry->compatibility));
   return writer.IsGood();
 }
 
@@ -457,7 +426,7 @@ static bool IsPathExcluded(const std::vector<std::string>& excluded_paths, const
 }
 
 void GameList::ScanDirectory(const char* path, bool recursive, bool only_cache,
-                             const std::vector<std::string>& excluded_paths, const PlayedTimeMap& played_time_map,
+                             const std::vector<std::string>& excluded_paths,
                              const INISettingsInterface& custom_attributes_ini, BinaryFileWriter& cache_writer,
                              ProgressCallback* progress)
 {
@@ -490,14 +459,14 @@ void GameList::ScanDirectory(const char* path, bool recursive, bool only_cache,
 
     std::unique_lock lock(s_mutex);
     if (GetEntryForPath(ffd.FileName) ||
-        AddFileFromCache(ffd.FileName, ffd.ModificationTime, played_time_map, custom_attributes_ini) || only_cache)
+        AddFileFromCache(ffd.FileName, ffd.ModificationTime, custom_attributes_ini) || only_cache)
     {
       continue;
     }
 
     progress->SetStatusText(SmallString::from_format(TRANSLATE_FS("GameList", "Scanning '{}'..."),
                                                      FileSystem::GetDisplayNameFromPath(ffd.FileName)));
-    ScanFile(std::move(ffd.FileName), ffd.ModificationTime, lock, played_time_map, custom_attributes_ini, cache_writer);
+    ScanFile(std::move(ffd.FileName), ffd.ModificationTime, lock, custom_attributes_ini, cache_writer);
     progress->SetProgressValue(files_scanned);
   }
 
@@ -505,27 +474,19 @@ void GameList::ScanDirectory(const char* path, bool recursive, bool only_cache,
   progress->PopState();
 }
 
-bool GameList::AddFileFromCache(const std::string& path, std::time_t timestamp, const PlayedTimeMap& played_time_map,
+bool GameList::AddFileFromCache(const std::string& path, std::time_t timestamp,
                                 const INISettingsInterface& custom_attributes_ini)
 {
   Entry entry;
   if (!GetGameListEntryFromCache(path, &entry, custom_attributes_ini) || entry.last_modified_time != timestamp)
     return false;
 
-  auto iter = played_time_map.find(entry.serial);
-  if (iter != played_time_map.end())
-  {
-    entry.last_played_time = iter->second.last_played_time;
-    entry.total_played_time = iter->second.total_played_time;
-  }
-
   s_entries.push_back(std::move(entry));
   return true;
 }
 
 bool GameList::ScanFile(std::string path, std::time_t timestamp, std::unique_lock<std::recursive_mutex>& lock,
-                        const PlayedTimeMap& played_time_map, const INISettingsInterface& custom_attributes_ini,
-                        BinaryFileWriter& cache_writer)
+                        const INISettingsInterface& custom_attributes_ini, BinaryFileWriter& cache_writer)
 {
   // don't block UI while scanning
   lock.unlock();
@@ -541,13 +502,6 @@ bool GameList::ScanFile(std::string path, std::time_t timestamp, std::unique_loc
 
   if (cache_writer.IsOpen() && !WriteEntryToCache(&entry, cache_writer)) [[unlikely]]
     WARNING_LOG("Failed to write entry '{}' to cache", entry.path);
-
-  const auto iter = played_time_map.find(entry.serial);
-  if (iter != played_time_map.end())
-  {
-    entry.last_played_time = iter->second.last_played_time;
-    entry.total_played_time = iter->second.total_played_time;
-  }
 
   ApplyCustomAttributes(entry.path, &entry, custom_attributes_ini);
 
@@ -583,14 +537,6 @@ bool GameList::RescanCustomAttributesForPath(const std::string& path, const INIS
 
   entry.path = path;
   entry.last_modified_time = sd.ModificationTime;
-
-  const PlayedTimeMap played_time_map(LoadPlayedTimeMap(GetPlayedTimeFile()));
-  const auto iter = played_time_map.find(entry.serial);
-  if (iter != played_time_map.end())
-  {
-    entry.last_played_time = iter->second.last_played_time;
-    entry.total_played_time = iter->second.total_played_time;
-  }
 
   ApplyCustomAttributes(entry.path, &entry, custom_attributes_ini);
 
@@ -693,20 +639,8 @@ std::vector<const GameList::Entry*> GameList::GetDiscSetMembers(std::string_view
     ret.push_back(&entry);
   }
 
-  if (sort_by_most_recent)
-  {
-    std::sort(ret.begin(), ret.end(), [](const Entry* lhs, const Entry* rhs) {
-      if (lhs->last_played_time == rhs->last_played_time)
-        return (lhs->disc_set_index < rhs->disc_set_index);
-      else
-        return (lhs->last_played_time > rhs->last_played_time);
-    });
-  }
-  else
-  {
-    std::sort(ret.begin(), ret.end(),
-              [](const Entry* lhs, const Entry* rhs) { return (lhs->disc_set_index < rhs->disc_set_index); });
-  }
+  std::sort(ret.begin(), ret.end(),
+            [](const Entry* lhs, const Entry* rhs) { return (lhs->disc_set_index < rhs->disc_set_index); });
 
   return ret;
 }
@@ -764,7 +698,6 @@ void GameList::Refresh(bool invalidate_cache, bool only_cache, ProgressCallback*
   const std::vector<std::string> excluded_paths(Host::GetBaseStringListSetting("GameList", "ExcludedPaths"));
   const std::vector<std::string> dirs(Host::GetBaseStringListSetting("GameList", "Paths"));
   std::vector<std::string> recursive_dirs(Host::GetBaseStringListSetting("GameList", "RecursivePaths"));
-  const PlayedTimeMap played_time(LoadPlayedTimeMap(GetPlayedTimeFile()));
   INISettingsInterface custom_attributes_ini(GetCustomPropertiesFile());
   custom_attributes_ini.Load();
 
@@ -780,8 +713,7 @@ void GameList::Refresh(bool invalidate_cache, bool only_cache, ProgressCallback*
       if (progress->IsCancelled())
         break;
 
-      ScanDirectory(dir.c_str(), false, only_cache, excluded_paths, played_time, custom_attributes_ini, cache_writer,
-                    progress);
+      ScanDirectory(dir.c_str(), false, only_cache, excluded_paths, custom_attributes_ini, cache_writer, progress);
       progress->SetProgressValue(++directory_counter);
     }
     for (const std::string& dir : recursive_dirs)
@@ -789,8 +721,7 @@ void GameList::Refresh(bool invalidate_cache, bool only_cache, ProgressCallback*
       if (progress->IsCancelled())
         break;
 
-      ScanDirectory(dir.c_str(), true, only_cache, excluded_paths, played_time, custom_attributes_ini, cache_writer,
-                    progress);
+      ScanDirectory(dir.c_str(), true, only_cache, excluded_paths, custom_attributes_ini, cache_writer, progress);
       progress->SetProgressValue(++directory_counter);
     }
   }
@@ -799,7 +730,7 @@ void GameList::Refresh(bool invalidate_cache, bool only_cache, ProgressCallback*
   s_cache_map.clear();
 
   // merge multi-disc games
-  CreateDiscSetEntries(played_time);
+  CreateDiscSetEntries();
 }
 
 GameList::EntryList GameList::TakeEntryList()
@@ -809,7 +740,7 @@ GameList::EntryList GameList::TakeEntryList()
   return ret;
 }
 
-void GameList::CreateDiscSetEntries(const PlayedTimeMap& played_time_map)
+void GameList::CreateDiscSetEntries()
 {
   std::unique_lock lock(s_mutex);
 
@@ -861,31 +792,12 @@ void GameList::CreateDiscSetEntries(const PlayedTimeMap& played_time_map)
     set_entry.file_size = 0;
     set_entry.uncompressed_size = 0;
     set_entry.last_modified_time = entry.last_modified_time;
-    set_entry.last_played_time = 0;
-    set_entry.total_played_time = 0;
     set_entry.release_date = entry.release_date;
     set_entry.supported_controllers = entry.supported_controllers;
     set_entry.min_players = entry.min_players;
     set_entry.max_players = entry.max_players;
     set_entry.min_blocks = entry.min_blocks;
     set_entry.max_blocks = entry.max_blocks;
-    set_entry.compatibility = entry.compatibility;
-
-    // figure out play time for all discs, and sum it
-    // we do this via lookups, rather than the other entries, because of duplicates
-    for (const std::string& set_serial : dbentry->disc_set_serials)
-    {
-      const auto it = played_time_map.find(set_serial);
-      if (it == played_time_map.end())
-        continue;
-
-      set_entry.last_played_time =
-        (set_entry.last_played_time == 0) ?
-          it->second.last_played_time :
-          ((it->second.last_played_time != 0) ? std::max(set_entry.last_played_time, it->second.last_played_time) :
-                                                set_entry.last_played_time);
-      set_entry.total_played_time += it->second.total_played_time;
-    }
 
     // mark all discs for this set as part of it, so we don't try to add them again, and for filtering
     u32 num_parts = 0;
@@ -912,77 +824,6 @@ void GameList::CreateDiscSetEntries(const PlayedTimeMap& played_time_map)
   }
 }
 
-std::string GameList::GetCoverImagePathForEntry(const Entry* entry)
-{
-  return GetCoverImagePath(entry->path, entry->serial, entry->title);
-}
-
-static std::string GetFullCoverPath(std::string_view filename, std::string_view extension)
-{
-  return fmt::format("{}" FS_OSPATH_SEPARATOR_STR "{}.{}", EmuFolders::Covers, filename, extension);
-}
-
-std::string GameList::GetCoverImagePath(const std::string& path, const std::string& serial, const std::string& title)
-{
-  static constexpr const std::array extensions = {"jpg", "jpeg", "png", "webp"};
-
-  for (const char* extension : extensions)
-  {
-    // Prioritize lookup by serial (Most specific)
-    if (!serial.empty())
-    {
-      const std::string cover_path(GetFullCoverPath(serial, extension));
-      if (FileSystem::FileExists(cover_path.c_str()))
-        return cover_path;
-    }
-
-    // Try file title (for modded games or specific like above)
-    const std::string_view file_title(Path::GetFileTitle(path));
-    if (!file_title.empty() && title != file_title)
-    {
-      const std::string cover_path(GetFullCoverPath(file_title, extension));
-      if (FileSystem::FileExists(cover_path.c_str()))
-        return cover_path;
-    }
-
-    // Last resort, check the game title
-    if (!title.empty())
-    {
-      const std::string cover_path(GetFullCoverPath(title, extension));
-      if (FileSystem::FileExists(cover_path.c_str()))
-        return cover_path;
-    }
-  }
-
-  return {};
-}
-
-std::string GameList::GetNewCoverImagePathForEntry(const Entry* entry, const char* new_filename, bool use_serial)
-{
-  const char* extension = std::strrchr(new_filename, '.');
-  if (!extension)
-    return {};
-
-  std::string existing_filename = GetCoverImagePathForEntry(entry);
-  if (!existing_filename.empty())
-  {
-    std::string::size_type pos = existing_filename.rfind('.');
-    if (pos != std::string::npos && existing_filename.compare(pos, std::strlen(extension), extension) == 0)
-      return existing_filename;
-  }
-
-  // Check for illegal characters, use serial instead.
-  const std::string sanitized_name(Path::SanitizeFileName(entry->title));
-
-  std::string name;
-  if (sanitized_name != entry->title || use_serial)
-    name = fmt::format("{}{}", entry->serial, extension);
-  else
-    name = fmt::format("{}{}", entry->title, extension);
-
-  return Path::Combine(EmuFolders::Covers, Path::SanitizeFileName(name));
-}
-
 size_t GameList::Entry::GetReleaseDateString(char* buffer, size_t buffer_size) const
 {
   if (release_date == 0)
@@ -993,193 +834,6 @@ size_t GameList::Entry::GetReleaseDateString(char* buffer, size_t buffer_size) c
   gmtime_r(&date_as_time, &date_tm);
 
   return std::strftime(buffer, buffer_size, "%d %B %Y", &date_tm);
-}
-
-std::string GameList::GetPlayedTimeFile()
-{
-  return Path::Combine(EmuFolders::DataRoot, "playtime.dat");
-}
-
-bool GameList::ParsePlayedTimeLine(char* line, std::string& serial, PlayedTimeEntry& entry)
-{
-  size_t len = std::strlen(line);
-  if (len != (PLAYED_TIME_LINE_LENGTH + 1)) // \n
-  {
-    WARNING_LOG("Malformed line: '{}'", line);
-    return false;
-  }
-
-  const std::string_view serial_tok(StringUtil::StripWhitespace(std::string_view(line, PLAYED_TIME_SERIAL_LENGTH)));
-  const std::string_view total_played_time_tok(
-    StringUtil::StripWhitespace(std::string_view(line + PLAYED_TIME_SERIAL_LENGTH + 1, PLAYED_TIME_LAST_TIME_LENGTH)));
-  const std::string_view last_played_time_tok(StringUtil::StripWhitespace(std::string_view(
-    line + PLAYED_TIME_SERIAL_LENGTH + 1 + PLAYED_TIME_LAST_TIME_LENGTH + 1, PLAYED_TIME_TOTAL_TIME_LENGTH)));
-
-  const std::optional<u64> total_played_time(StringUtil::FromChars<u64>(total_played_time_tok));
-  const std::optional<u64> last_played_time(StringUtil::FromChars<u64>(last_played_time_tok));
-  if (serial_tok.empty() || !last_played_time.has_value() || !total_played_time.has_value())
-  {
-    WARNING_LOG("Malformed line: '{}'", line);
-    return false;
-  }
-
-  serial = serial_tok;
-  entry.last_played_time = static_cast<std::time_t>(last_played_time.value());
-  entry.total_played_time = static_cast<std::time_t>(total_played_time.value());
-  return true;
-}
-
-std::string GameList::MakePlayedTimeLine(const std::string& serial, const PlayedTimeEntry& entry)
-{
-  return fmt::format("{:<{}} {:<{}} {:<{}}\n", serial, static_cast<unsigned>(PLAYED_TIME_SERIAL_LENGTH),
-                     entry.total_played_time, static_cast<unsigned>(PLAYED_TIME_TOTAL_TIME_LENGTH),
-                     entry.last_played_time, static_cast<unsigned>(PLAYED_TIME_LAST_TIME_LENGTH));
-}
-
-GameList::PlayedTimeMap GameList::LoadPlayedTimeMap(const std::string& path)
-{
-  PlayedTimeMap ret;
-
-  // Use write mode here, even though we're not writing, so we can lock the file from other updates.
-  Error error;
-  auto fp = FileSystem::OpenExistingOrCreateManagedCFile(path.c_str(), 0, &error);
-  if (!fp)
-  {
-    ERROR_LOG("Failed to open '{}' for load: {}", Path::GetFileName(path), error.GetDescription());
-    return ret;
-  }
-
-  FileSystem::POSIXLock flock(fp.get());
-
-  char line[256];
-  while (std::fgets(line, sizeof(line), fp.get()))
-  {
-    std::string serial;
-    PlayedTimeEntry entry;
-    if (!ParsePlayedTimeLine(line, serial, entry))
-      continue;
-
-    if (ret.find(serial) != ret.end())
-    {
-      WARNING_LOG("Duplicate entry: '{}'", serial);
-      continue;
-    }
-
-    ret.emplace(std::move(serial), entry);
-  }
-
-  return ret;
-}
-
-GameList::PlayedTimeEntry GameList::UpdatePlayedTimeFile(const std::string& path, const std::string& serial,
-                                                         std::time_t last_time, std::time_t add_time)
-{
-  const PlayedTimeEntry new_entry{last_time, add_time};
-
-  Error error;
-  auto fp = FileSystem::OpenExistingOrCreateManagedCFile(path.c_str(), 0, &error);
-  if (!fp)
-  {
-    ERROR_LOG("Failed to open '{}' for update: {}", Path::GetFileName(path), error.GetDescription());
-    return new_entry;
-  }
-
-  FileSystem::POSIXLock flock(fp.get());
-
-  for (;;)
-  {
-    char line[256];
-    const s64 line_pos = FileSystem::FTell64(fp.get());
-    if (!std::fgets(line, sizeof(line), fp.get()))
-      break;
-
-    std::string line_serial;
-    PlayedTimeEntry line_entry;
-    if (!ParsePlayedTimeLine(line, line_serial, line_entry))
-      continue;
-
-    if (line_serial != serial)
-      continue;
-
-    // found it!
-    line_entry.last_played_time = (last_time != 0) ? last_time : 0;
-    line_entry.total_played_time = (last_time != 0) ? (line_entry.total_played_time + add_time) : 0;
-
-    std::string new_line(MakePlayedTimeLine(serial, line_entry));
-    if (FileSystem::FSeek64(fp.get(), line_pos, SEEK_SET) != 0 ||
-        std::fwrite(new_line.data(), new_line.length(), 1, fp.get()) != 1)
-    {
-      ERROR_LOG("Failed to update '{}'.", path);
-    }
-
-    return line_entry;
-  }
-
-  if (last_time != 0)
-  {
-    // new entry.
-    std::string new_line(MakePlayedTimeLine(serial, new_entry));
-    if (FileSystem::FSeek64(fp.get(), 0, SEEK_END) != 0 ||
-        std::fwrite(new_line.data(), new_line.length(), 1, fp.get()) != 1)
-    {
-      ERROR_LOG("Failed to write '{}'.", path);
-    }
-  }
-
-  return new_entry;
-}
-
-void GameList::AddPlayedTimeForSerial(const std::string& serial, std::time_t last_time, std::time_t add_time)
-{
-  if (serial.empty())
-    return;
-
-  const PlayedTimeEntry pt(UpdatePlayedTimeFile(GetPlayedTimeFile(), serial, last_time, add_time));
-  VERBOSE_LOG("Add {} seconds play time to {} -> now {}", static_cast<unsigned>(add_time), serial.c_str(),
-              static_cast<unsigned>(pt.total_played_time));
-
-  std::unique_lock<std::recursive_mutex> lock(s_mutex);
-  for (GameList::Entry& entry : s_entries)
-  {
-    if (entry.serial != serial)
-      continue;
-
-    entry.last_played_time = pt.last_played_time;
-    entry.total_played_time = pt.total_played_time;
-  }
-}
-
-void GameList::ClearPlayedTimeForSerial(const std::string& serial)
-{
-  if (serial.empty())
-    return;
-
-  UpdatePlayedTimeFile(GetPlayedTimeFile(), serial, 0, 0);
-
-  std::unique_lock<std::recursive_mutex> lock(s_mutex);
-  for (GameList::Entry& entry : s_entries)
-  {
-    if (entry.serial != serial)
-      continue;
-
-    entry.last_played_time = 0;
-    entry.total_played_time = 0;
-  }
-}
-
-std::time_t GameList::GetCachedPlayedTimeForSerial(const std::string& serial)
-{
-  if (serial.empty())
-    return 0;
-
-  std::unique_lock<std::recursive_mutex> lock(s_mutex);
-  for (GameList::Entry& entry : s_entries)
-  {
-    if (entry.serial == serial)
-      return entry.total_played_time;
-  }
-
-  return 0;
 }
 
 TinyString GameList::FormatTimestamp(std::time_t timestamp)
@@ -1291,132 +945,6 @@ GameList::GetMatchingEntriesForSerial(const std::span<const std::string> serials
   }
 
   return ret;
-}
-
-bool GameList::DownloadCovers(const std::vector<std::string>& url_templates, bool use_serial,
-                              ProgressCallback* progress, std::function<void(const Entry*, std::string)> save_callback)
-{
-  if (!progress)
-    progress = ProgressCallback::NullProgressCallback;
-
-  bool has_title = false;
-  bool has_file_title = false;
-  bool has_serial = false;
-  for (const std::string& url_template : url_templates)
-  {
-    if (!has_title && url_template.find("${title}") != std::string::npos)
-      has_title = true;
-    if (!has_file_title && url_template.find("${filetitle}") != std::string::npos)
-      has_file_title = true;
-    if (!has_serial && url_template.find("${serial}") != std::string::npos)
-      has_serial = true;
-  }
-  if (!has_title && !has_file_title && !has_serial)
-  {
-    progress->DisplayError("URL template must contain at least one of ${title}, ${filetitle}, or ${serial}.");
-    return false;
-  }
-
-  std::vector<std::pair<std::string, std::string>> download_urls;
-  {
-    std::unique_lock lock(s_mutex);
-    for (const GameList::Entry& entry : s_entries)
-    {
-      const std::string existing_path(GetCoverImagePathForEntry(&entry));
-      if (!existing_path.empty())
-        continue;
-
-      for (const std::string& url_template : url_templates)
-      {
-        std::string url(url_template);
-        if (has_title)
-          StringUtil::ReplaceAll(&url, "${title}", Path::URLEncode(entry.title));
-        if (has_file_title)
-        {
-          std::string display_name(FileSystem::GetDisplayNameFromPath(entry.path));
-          StringUtil::ReplaceAll(&url, "${filetitle}", Path::URLEncode(Path::GetFileTitle(display_name)));
-        }
-        if (has_serial)
-          StringUtil::ReplaceAll(&url, "${serial}", Path::URLEncode(entry.serial));
-
-        download_urls.emplace_back(entry.path, std::move(url));
-      }
-    }
-  }
-  if (download_urls.empty())
-  {
-    progress->DisplayError("No URLs to download enumerated.");
-    return false;
-  }
-
-  std::unique_ptr<HTTPDownloader> downloader(HTTPDownloader::Create(Host::GetHTTPUserAgent()));
-  if (!downloader)
-  {
-    progress->DisplayError("Failed to create HTTP downloader.");
-    return false;
-  }
-
-  progress->SetCancellable(true);
-  progress->SetProgressRange(static_cast<u32>(download_urls.size()));
-
-  for (auto& [entry_path, url] : download_urls)
-  {
-    if (progress->IsCancelled())
-      break;
-
-    // make sure it didn't get done already
-    {
-      std::unique_lock lock(s_mutex);
-      const GameList::Entry* entry = GetEntryForPath(entry_path);
-      if (!entry || !GetCoverImagePathForEntry(entry).empty())
-      {
-        progress->IncrementProgressValue();
-        continue;
-      }
-
-      progress->FormatStatusText("Downloading cover for {}...", entry->title);
-    }
-
-    // we could actually do a few in parallel here...
-    std::string filename = Path::URLDecode(url);
-    downloader->CreateRequest(
-      std::move(url), [use_serial, &save_callback, entry_path = std::move(entry_path), filename = std::move(filename)](
-                        s32 status_code, const std::string& content_type, HTTPDownloader::Request::Data data) {
-        if (status_code != HTTPDownloader::HTTP_STATUS_OK || data.empty())
-          return;
-
-        std::unique_lock lock(s_mutex);
-        const GameList::Entry* entry = GetEntryForPath(entry_path);
-        if (!entry || !GetCoverImagePathForEntry(entry).empty())
-          return;
-
-        // prefer the content type from the response for the extension
-        // otherwise, if it's missing, and the request didn't have an extension.. fall back to jpegs.
-        std::string template_filename;
-        std::string content_type_extension(HTTPDownloader::GetExtensionForContentType(content_type));
-
-        // don't treat the domain name as an extension..
-        const std::string::size_type last_slash = filename.find('/');
-        const std::string::size_type last_dot = filename.find('.');
-        if (!content_type_extension.empty())
-          template_filename = fmt::format("cover.{}", content_type_extension);
-        else if (last_slash != std::string::npos && last_dot != std::string::npos && last_dot > last_slash)
-          template_filename = Path::GetFileName(filename);
-        else
-          template_filename = "cover.jpg";
-
-        std::string write_path(GetNewCoverImagePathForEntry(entry, template_filename.c_str(), use_serial));
-        if (write_path.empty())
-          return;
-
-        if (FileSystem::WriteBinaryFile(write_path.c_str(), data.data(), data.size()) && save_callback)
-          save_callback(entry, std::move(write_path));
-      });
-    downloader->WaitForAllRequests();
-    progress->IncrementProgressValue();
-  }
-
-  return true;
 }
 
 std::string GameList::GetCustomPropertiesFile()

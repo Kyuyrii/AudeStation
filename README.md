@@ -17,7 +17,7 @@
 </h1>
 
 <p align="center">
-  <img width="842" height="483" src="metainfo/audestation_lubuntu.png" />
+  <img width="842" height="483" src="https://raw.githubusercontent.com/Kyuyrii/AudeStation/00fd0fca18477b1cf913a82e78a29b8bb07867fa/metainfo/audestation_lubuntu.png" />
 </p>
 
 AudeStation is a fork of the last version of DuckStation that used the GPL3 license.

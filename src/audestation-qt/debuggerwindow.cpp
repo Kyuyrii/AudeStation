@@ -270,7 +270,6 @@ void DebuggerWindow::onCodeViewContextMenuRequested(const QPoint& pt)
 
   QMenu menu;
   menu.addAction(QStringLiteral("0x%1").arg(static_cast<uint>(address), 8, 16, QChar('0')))->setEnabled(false);
-  menu.addSeparator();
 
   QAction* action = menu.addAction(QIcon::fromTheme("debug-toggle-breakpoint"), tr("Toggle &Breakpoint"));
   connect(action, &QAction::triggered, this, [this, address]() { toggleBreakpoint(address); });
@@ -283,7 +282,6 @@ void DebuggerWindow::onCodeViewContextMenuRequested(const QPoint& pt)
     });
   });
 
-  menu.addSeparator();
   action = menu.addAction(QIcon::fromTheme("debugger-go-to-address"), tr("View in &Dump"));
   connect(action, &QAction::triggered, this, [this, address]() { scrollToMemoryAddress(address); });
 

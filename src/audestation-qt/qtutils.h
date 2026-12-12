@@ -1,5 +1,6 @@
-// SPDX-FileCopyrightText: 2019-2024 Connor McLaughlin <stenzek@gmail.com>
-// SPDX-License-Identifier: (GPL-3.0 OR CC-BY-NC-ND-4.0)
+// SPDX-FileCopyrightText: 2019-2024 Connor McLaughlin <stenzek@gmail.com>.
+// SPDX-FileCopyrightText: 2026 Kyuyrii Byakko
+// SPDX-License-Identifier: GPL-3.0-only
 
 #pragma once
 
@@ -31,9 +32,6 @@ class QUrl;
 
 enum class ConsoleRegion;
 enum class DiscRegion : u8;
-namespace GameDatabase {
-enum class CompatibilityRating : u8;
-}
 namespace GameList {
 enum class EntryType;
 }
@@ -107,7 +105,6 @@ QIcon GetIconForRegion(DiscRegion region);
 
 /// Returns icon for entry type.
 QIcon GetIconForEntryType(GameList::EntryType type);
-QIcon GetIconForCompatibility(GameDatabase::CompatibilityRating rating);
 
 /// Returns the pixel ratio/scaling factor for a widget.
 qreal GetDevicePixelRatioForWidget(const QWidget* widget);

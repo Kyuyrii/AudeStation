@@ -524,10 +524,10 @@ extern Settings g_settings;
 namespace EmuFolders {
 extern std::string AppRoot;
 extern std::string DataRoot;
+extern std::string DefaultCache;
 extern std::string Bios;
 extern std::string Cache;
 extern std::string Cheats;
-extern std::string Covers;
 extern std::string Dumps;
 extern std::string GameIcons;
 extern std::string GameSettings;

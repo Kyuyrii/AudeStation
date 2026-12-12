@@ -149,17 +149,12 @@ private Q_SLOTS:
   void onRemoveDiscActionTriggered();
   void onViewToolbarActionToggled(bool checked);
   void onViewStatusBarActionToggled(bool checked);
-  void onViewGameListActionTriggered();
-  void onViewGameGridActionTriggered();
-  void onViewSystemDisplayTriggered();
   void onViewGamePropertiesActionTriggered();
   void onAboutActionTriggered();
   void onToolsMemoryCardEditorTriggered();
   void onToolsMemoryScannerTriggered();
-  void onToolsCoverDownloaderTriggered();
   void onToolsMediaCaptureToggled(bool checked);
   void onToolsOpenDataDirectoryTriggered();
-  void onSettingsTriggeredFromToolbar();
 
   void onGameListRefreshComplete();
   void onGameListRefreshProgress(const QString& status, int current, int total);
@@ -224,8 +219,6 @@ private:
   void updateDebugMenuCropMode();
   void updateMenuSelectedTheme();
   std::string getDeviceDiscPath(const QString& title);
-  void setGameListEntryCoverImage(const GameList::Entry* entry);
-  void clearGameListEntryPlayTime(const GameList::Entry* entry);
   void reloadThemeSpecificImages();
   void destroySubWindows();
 
@@ -261,8 +254,6 @@ private:
   QLabel* m_status_fps_widget = nullptr;
   QLabel* m_status_vps_widget = nullptr;
   QLabel* m_status_resolution_widget = nullptr;
-
-  QMenu* m_settings_toolbar_menu = nullptr;
 
   SettingsWindow* m_settings_window = nullptr;
   ControllerSettingsWindow* m_controller_settings_window = nullptr;

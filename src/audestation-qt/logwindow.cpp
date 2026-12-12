@@ -126,8 +126,6 @@ void LogWindow::createUi()
   action = log_menu->addAction(tr("&Save..."));
   connect(action, &QAction::triggered, this, &LogWindow::onSaveTriggered);
 
-  log_menu->addSeparator();
-
   action = log_menu->addAction(tr("Cl&ose"));
   connect(action, &QAction::triggered, this, &LogWindow::close);
 
@@ -145,8 +143,6 @@ void LogWindow::createUi()
   action->setCheckable(true);
   SettingWidgetBinder::BindWidgetToBoolSetting(nullptr, action, "Logging", "LogToFile", false);
 
-  settings_menu->addSeparator();
-
   action = settings_menu->addAction(tr("Attach To &Main Window"));
   action->setCheckable(true);
   SettingWidgetBinder::BindWidgetToBoolSetting(nullptr, action, "Logging", "AttachLogWindowToMainWindow", true);
@@ -154,8 +150,6 @@ void LogWindow::createUi()
   action = settings_menu->addAction(tr("Show &Timestamps"));
   action->setCheckable(true);
   SettingWidgetBinder::BindWidgetToBoolSetting(nullptr, action, "Logging", "LogTimestamps", true);
-
-  settings_menu->addSeparator();
 
   m_level_menu = settings_menu->addMenu(tr("&Log Level"));
   for (u32 i = 0; i < static_cast<u32>(LOGLEVEL_COUNT); i++)

@@ -12,80 +12,14 @@
 #include "common/path.h"
 #include "common/string_util.h"
 
-#include <QtConcurrent/QtConcurrent>
 #include <QtCore/QDate>
 #include <QtCore/QDateTime>
-#include <QtCore/QFuture>
-#include <QtCore/QFutureWatcher>
 #include <QtGui/QGuiApplication>
 #include <QtGui/QIcon>
-#include <QtGui/QPainter>
 
 static constexpr std::array<const char*, GameListModel::Column_Count> s_column_names = {
-  {"Icon", "Serial", "Title", "File Title", "Developer", "Publisher", "Genre", "Year", "Players", "Time Played",
-   "Last Played", "Size", "File Size", "Region", "Compatibility", "Cover"}};
-
-static constexpr int COVER_ART_WIDTH = 512;
-static constexpr int COVER_ART_HEIGHT = 512;
-static constexpr int COVER_ART_SPACING = 32;
-static constexpr int MIN_COVER_CACHE_SIZE = 256;
-
-static int DPRScale(int size, float dpr)
-{
-  return static_cast<int>(static_cast<float>(size) * dpr);
-}
-
-static int DPRUnscale(int size, float dpr)
-{
-  return static_cast<int>(static_cast<float>(size) / dpr);
-}
-
-static void resizeAndPadPixmap(QPixmap* pm, int expected_width, int expected_height, float dpr)
-{
-  const int dpr_expected_width = DPRScale(expected_width, dpr);
-  const int dpr_expected_height = DPRScale(expected_height, dpr);
-  if (pm->width() == dpr_expected_width && pm->height() == dpr_expected_height)
-    return;
-
-  *pm = pm->scaled(dpr_expected_width, dpr_expected_height, Qt::KeepAspectRatio, Qt::SmoothTransformation);
-  if (pm->width() == dpr_expected_width && pm->height() == dpr_expected_height)
-    return;
-
-  // QPainter works in unscaled coordinates.
-  int xoffs = 0;
-  int yoffs = 0;
-  if (pm->width() < dpr_expected_width)
-    xoffs = DPRUnscale((dpr_expected_width - pm->width()) / 2, dpr);
-  if (pm->height() < dpr_expected_height)
-    yoffs = DPRUnscale((dpr_expected_height - pm->height()) / 2, dpr);
-
-  QPixmap padded_image(dpr_expected_width, dpr_expected_height);
-  padded_image.setDevicePixelRatio(dpr);
-  padded_image.fill(Qt::transparent);
-  QPainter painter;
-  if (painter.begin(&padded_image))
-  {
-    painter.setCompositionMode(QPainter::CompositionMode_Source);
-    painter.drawPixmap(xoffs, yoffs, *pm);
-    painter.setCompositionMode(QPainter::CompositionMode_Destination);
-    painter.fillRect(padded_image.rect(), QColor(0, 0, 0, 0));
-    painter.end();
-  }
-
-  *pm = padded_image;
-}
-
-static QPixmap createPlaceholderImage(const QPixmap& placeholder_pixmap, int width, int height)
-{
-  const float dpr = qApp->devicePixelRatio();
-  QPixmap pm(placeholder_pixmap.copy());
-  pm.setDevicePixelRatio(dpr);
-  if (pm.isNull())
-    return QPixmap();
-
-  resizeAndPadPixmap(&pm, width, height, dpr);
-  return pm;
-}
+  {"Icon", "Serial", "Title", "File Title", "Developer", "Publisher", "Genre", "Year", "Players", "Size", "File Size",
+   "Region"}};
 
 std::optional<GameListModel::Column> GameListModel::getColumnIdForName(std::string_view name)
 {
@@ -103,13 +37,10 @@ const char* GameListModel::getColumnName(Column col)
   return s_column_names[static_cast<int>(col)];
 }
 
-GameListModel::GameListModel(float cover_scale, bool show_cover_titles, bool show_game_icons,
-                             QObject* parent /* = nullptr */)
-  : QAbstractTableModel(parent), m_show_titles_for_covers(show_cover_titles), m_show_game_icons(show_game_icons),
-    m_memcard_pixmap_cache(128)
+GameListModel::GameListModel(bool show_game_icons, QObject* parent /* = nullptr */)
+  : QAbstractTableModel(parent), m_show_game_icons(show_game_icons), m_memcard_pixmap_cache(128)
 {
   loadCommonImages();
-  setCoverScale(cover_scale);
   setColumnDisplayNames();
 
   if (m_show_game_icons)
@@ -129,120 +60,10 @@ void GameListModel::setShowGameIcons(bool enabled)
   endResetModel();
 }
 
-void GameListModel::setCoverScale(float scale)
-{
-  if (m_cover_scale == scale)
-    return;
-
-  m_cover_pixmap_cache.Clear();
-  m_cover_scale = scale;
-  m_loading_pixmap = QPixmap(getCoverArtWidth(), getCoverArtHeight());
-  m_loading_pixmap.fill(QColor(0, 0, 0, 0));
-
-  emit coverScaleChanged();
-}
-
-void GameListModel::refreshCovers()
-{
-  m_cover_pixmap_cache.Clear();
-  refresh();
-}
-
-void GameListModel::updateCacheSize(int width, int height)
-{
-  // This is a bit conversative, since it doesn't consider padding, but better to be over than under.
-  const int cover_width = getCoverArtWidth();
-  const int cover_height = getCoverArtHeight();
-  const int num_columns = ((width + (cover_width - 1)) / cover_width);
-  const int num_rows = ((height + (cover_height - 1)) / cover_height);
-  m_cover_pixmap_cache.SetMaxCapacity(static_cast<int>(std::max(num_columns * num_rows, MIN_COVER_CACHE_SIZE)));
-}
-
 void GameListModel::reloadThemeSpecificImages()
 {
-  m_cover_pixmap_cache.Clear();
   loadThemeSpecificImages();
   refresh();
-}
-
-void GameListModel::loadOrGenerateCover(const GameList::Entry* ge)
-{
-  QFuture<QPixmap> future =
-    QtConcurrent::run([this, path = ge->path, title = ge->title, serial = ge->serial]() -> QPixmap {
-      QPixmap image;
-      const std::string cover_path(GameList::GetCoverImagePath(path, serial, title));
-      if (!cover_path.empty())
-      {
-        const float dpr = qApp->devicePixelRatio();
-        image = QPixmap(QString::fromStdString(cover_path));
-        if (!image.isNull())
-        {
-          image.setDevicePixelRatio(dpr);
-          resizeAndPadPixmap(&image, getCoverArtWidth(), getCoverArtHeight(), dpr);
-        }
-      }
-
-      if (image.isNull())
-        image = createPlaceholderImage(m_placeholder_pixmap, getCoverArtWidth(), getCoverArtHeight());
-
-      return image;
-    });
-
-  // Context must be 'this' so we run on the UI thread.
-  future.then(this, [this, path = ge->path](QPixmap pm) {
-    m_cover_pixmap_cache.Insert(std::move(path), std::move(pm));
-    invalidateCoverForPath(path);
-  });
-}
-
-void GameListModel::invalidateCoverForPath(const std::string& path)
-{
-  std::optional<u32> row;
-  if (hasTakenGameList())
-  {
-    for (u32 i = 0; i < static_cast<u32>(m_taken_entries->size()); i++)
-    {
-      if (path == m_taken_entries.value()[i].path)
-      {
-        row = i;
-        break;
-      }
-    }
-  }
-  else
-  {
-    // This isn't ideal, but not sure how else we can get the row, when it might change while scanning...
-    auto lock = GameList::GetLock();
-    const u32 count = GameList::GetEntryCount();
-    for (u32 i = 0; i < count; i++)
-    {
-      if (GameList::GetEntryByIndex(i)->path == path)
-      {
-        row = i;
-        break;
-      }
-    }
-  }
-
-  if (!row.has_value())
-  {
-    // Game removed?
-    return;
-  }
-
-  const QModelIndex mi(index(static_cast<int>(row.value()), Column_Cover));
-  emit dataChanged(mi, mi, {Qt::DecorationRole});
-}
-
-QString GameListModel::formatTimespan(time_t timespan)
-{
-  // avoid an extra string conversion
-  const u32 hours = static_cast<u32>(timespan / 3600);
-  const u32 minutes = static_cast<u32>((timespan % 3600) / 60);
-  if (hours > 0)
-    return qApp->translate("GameList", "%n hours", "", hours);
-  else
-    return qApp->translate("GameList", "%n minutes", "", minutes);
 }
 
 const QPixmap& GameListModel::getIconPixmapForEntry(const GameList::Entry* ge) const
@@ -313,21 +134,6 @@ void GameListModel::fixIconPixmapSize(QPixmap& pm)
   const int new_width = static_cast<int>(static_cast<float>(width) / scale);
   const int new_height = static_cast<int>(static_cast<float>(height) / scale);
   pm = pm.scaled(new_width, new_height);
-}
-
-int GameListModel::getCoverArtWidth() const
-{
-  return std::max(static_cast<int>(static_cast<float>(COVER_ART_WIDTH) * m_cover_scale), 1);
-}
-
-int GameListModel::getCoverArtHeight() const
-{
-  return std::max(static_cast<int>(static_cast<float>(COVER_ART_HEIGHT) * m_cover_scale), 1);
-}
-
-int GameListModel::getCoverArtSpacing() const
-{
-  return std::max(static_cast<int>(static_cast<float>(COVER_ART_SPACING) * m_cover_scale), 1);
 }
 
 int GameListModel::rowCount(const QModelIndex& parent) const
@@ -431,25 +237,6 @@ QVariant GameListModel::data(const QModelIndex& index, int role, const GameList:
         case Column_UncompressedSize:
           return QString("%1 MB").arg(static_cast<double>(ge->uncompressed_size) / 1048576.0, 0, 'f', 2);
 
-        case Column_TimePlayed:
-        {
-          if (ge->total_played_time == 0)
-            return {};
-          else
-            return formatTimespan(ge->total_played_time);
-        }
-
-        case Column_LastPlayed:
-          return QtUtils::StringViewToQString(GameList::FormatTimestamp(ge->last_played_time));
-
-        case Column_Cover:
-        {
-          if (m_show_titles_for_covers)
-            return QString::fromStdString(ge->title);
-          else
-            return {};
-        }
-
         default:
           return {};
       }
@@ -466,7 +253,6 @@ QVariant GameListModel::data(const QModelIndex& index, int role, const GameList:
           return QString::fromStdString(ge->serial);
 
         case Column_Title:
-        case Column_Cover:
           return QString::fromStdString(ge->title);
 
         case Column_FileTitle:
@@ -489,15 +275,6 @@ QVariant GameListModel::data(const QModelIndex& index, int role, const GameList:
 
         case Column_Region:
           return static_cast<int>(ge->region);
-
-        case Column_Compatibility:
-          return static_cast<int>(ge->compatibility);
-
-        case Column_TimePlayed:
-          return static_cast<qlonglong>(ge->total_played_time);
-
-        case Column_LastPlayed:
-          return static_cast<qlonglong>(ge->last_played_time);
 
         case Column_FileSize:
           return static_cast<qulonglong>(ge->file_size);
@@ -523,24 +300,6 @@ QVariant GameListModel::data(const QModelIndex& index, int role, const GameList:
         {
           return m_region_pixmaps[static_cast<u32>(ge->region)];
         }
-
-        case Column_Compatibility:
-        {
-          return m_compatibility_pixmaps[static_cast<u32>(ge->compatibility)];
-        }
-
-        case Column_Cover:
-        {
-          QPixmap* pm = m_cover_pixmap_cache.Lookup(ge->path);
-          if (pm)
-            return *pm;
-
-          // We insert the placeholder into the cache, so that we don't repeatedly
-          // queue loading jobs for this game.
-          const_cast<GameListModel*>(this)->loadOrGenerateCover(ge);
-          return *m_cover_pixmap_cache.Insert(ge->path, m_loading_pixmap);
-        }
-        break;
 
         default:
           return {};
@@ -667,14 +426,6 @@ bool GameListModel::lessThan(const GameList::Entry* left, const GameList::Entry*
       return (static_cast<int>(left->region) < static_cast<int>(right->region));
     }
 
-    case Column_Compatibility:
-    {
-      if (left->compatibility == right->compatibility)
-        return titlesLessThan(left, right);
-
-      return (static_cast<int>(left->compatibility) < static_cast<int>(right->compatibility));
-    }
-
     case Column_FileSize:
     {
       if (left->file_size == right->file_size)
@@ -720,22 +471,6 @@ bool GameListModel::lessThan(const GameList::Entry* left, const GameList::Entry*
       return (left->release_date < right->release_date);
     }
 
-    case Column_TimePlayed:
-    {
-      if (left->total_played_time == right->total_played_time)
-        return titlesLessThan(left, right);
-
-      return (left->total_played_time < right->total_played_time);
-    }
-
-    case Column_LastPlayed:
-    {
-      if (left->last_played_time == right->last_played_time)
-        return titlesLessThan(left, right);
-
-      return (left->last_played_time < right->last_played_time);
-    }
-
     case Column_Players:
     {
       u8 left_players = (left->min_players << 4) + left->max_players;
@@ -758,20 +493,11 @@ void GameListModel::loadThemeSpecificImages()
 
   for (u32 i = 0; i < static_cast<u32>(DiscRegion::Count); i++)
     m_region_pixmaps[i] = QtUtils::GetIconForRegion(static_cast<DiscRegion>(i)).pixmap(42, 30);
-
-  m_placeholder_pixmap =
-    QIcon::fromTheme(QStringLiteral("disc-line")).pixmap(QSize(COVER_ART_WIDTH, COVER_ART_HEIGHT));
 }
 
 void GameListModel::loadCommonImages()
 {
   loadThemeSpecificImages();
-
-  for (int i = 0; i < static_cast<int>(GameDatabase::CompatibilityRating::Count); i++)
-  {
-    m_compatibility_pixmaps[i] =
-      QtUtils::GetIconForCompatibility(static_cast<GameDatabase::CompatibilityRating>(i)).pixmap(96, 24);
-  }
 }
 
 void GameListModel::setColumnDisplayNames()
@@ -785,10 +511,7 @@ void GameListModel::setColumnDisplayNames()
   m_column_display_names[Column_Genre] = tr("Genre");
   m_column_display_names[Column_Year] = tr("Year");
   m_column_display_names[Column_Players] = tr("Players");
-  m_column_display_names[Column_TimePlayed] = tr("Time Played");
-  m_column_display_names[Column_LastPlayed] = tr("Last Played");
   m_column_display_names[Column_FileSize] = tr("Size");
   m_column_display_names[Column_UncompressedSize] = tr("Raw Size");
   m_column_display_names[Column_Region] = tr("Region");
-  m_column_display_names[Column_Compatibility] = tr("Compatibility");
 }

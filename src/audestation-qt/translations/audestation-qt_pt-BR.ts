@@ -2675,60 +2675,6 @@ Esta ação não poderá ser desfeita.</translation>
     </message>
 </context>
 <context>
-    <name>CoverDownloadDialog</name>
-    <message>
-        <location filename="../coverdownloaddialog.ui" line="14"/>
-        <source>Download Covers</source>
-        <translation>Baixar capas</translation>
-    </message>
-    <message>
-        <location filename="../coverdownloaddialog.ui" line="38"/>
-        <source>AudeStation can automatically download covers for games which do not currently have a cover set. We do not host any cover images, the user must provide their own source for images.</source>
-        <translation>O AudeStation pode baixar automaticamente capas para jogos que ainda não possuem suas capas definidas. Não hospedamos nenhuma imagem de capa, o usuário deve fornecer sua própria fonte de imagens.</translation>
-    </message>
-    <message>
-        <location filename="../coverdownloaddialog.ui" line="50"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;In the box below, specify the URLs to download covers from, with one template URL per line. The following variables are available:&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;${title}:&lt;/span&gt; Title of the game.&lt;br/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;${filetitle}:&lt;/span&gt; Name component of the game&apos;s filename.&lt;br/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;${serial}:&lt;/span&gt; Serial of the game.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Example:&lt;/span&gt; https://www.example-not-a-real-domain.com/covers/${serial}.jpg&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Na caixa abaixo, especifique os links para download de capas, sendo um link por linha. As seguintes variáveis ​​estão disponíveis:&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;&lt;/span&gt;- Título do jogo.&lt;br/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;&lt;/span&gt;- Nome do arquivo do jogo.&lt;br/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;&lt;/span&gt; - Número de série do jogo.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Exemplo:&lt;/span&gt; https://www.dominio.de.exemplo.com/capas/${serial}.jpg&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <location filename="../coverdownloaddialog.ui" line="63"/>
-        <source>By default, the downloaded covers will be saved with the game&apos;s title. If this is not desired, you can check the &quot;Use Serial File Names&quot; box below. Using serials instead of game titles will prevent conflicts when multiple regions of the same game are used.</source>
-        <translation>Por padrão, as capas baixadas serão salvas com o título do jogo. Se não quiser desta forma, você pode marcar a caixa &quot;Usar nomes de arquivos seriais&quot; abaixo. O uso de número de séries em vez de títulos de jogos evitará conflitos quando várias regiões do mesmo jogo forem usadas.</translation>
-    </message>
-    <message>
-        <location filename="../coverdownloaddialog.ui" line="73"/>
-        <source>Use Serial File Names</source>
-        <translation>Usar nomes de arquivos seriais</translation>
-    </message>
-    <message>
-        <location filename="../coverdownloaddialog.ui" line="80"/>
-        <source>Waiting to start...</source>
-        <translation>Esperando para iniciar...</translation>
-    </message>
-    <message>
-        <location filename="../coverdownloaddialog.ui" line="95"/>
-        <location filename="../coverdownloaddialog.cpp" line="87"/>
-        <source>Start</source>
-        <translation>Iniciar</translation>
-    </message>
-    <message>
-        <location filename="../coverdownloaddialog.ui" line="105"/>
-        <source>Close</source>
-        <translation>Fechar</translation>
-    </message>
-    <message>
-        <location filename="../coverdownloaddialog.cpp" line="65"/>
-        <source>Download complete.</source>
-        <translation>Download terminado.</translation>
-    </message>
-    <message>
-        <location filename="../coverdownloaddialog.cpp" line="87"/>
-        <source>Stop</source>
-        <translation>Parar</translation>
-    </message>
-</context>
-<context>
     <name>DebuggerAddBreakpointDialog</name>
     <message>
         <location filename="../debuggeraddbreakpointdialog.ui" line="14"/>
@@ -2835,260 +2781,260 @@ Esta ação não poderá ser desfeita.</translation>
         <translation>&amp;Depurar</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="50"/>
-        <location filename="../debuggerwindow.ui" line="244"/>
+        <location filename="../debuggerwindow.ui" line="46"/>
+        <location filename="../debuggerwindow.ui" line="236"/>
         <source>Breakpoints</source>
         <translation>Pontos de interrupção</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="62"/>
+        <location filename="../debuggerwindow.ui" line="58"/>
         <source>toolBar</source>
         <translation>#</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="92"/>
+        <location filename="../debuggerwindow.ui" line="84"/>
         <source>Disassembly</source>
         <translation>Desmontar</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="114"/>
+        <location filename="../debuggerwindow.ui" line="106"/>
         <source>Registers</source>
         <translation>Registros</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="145"/>
+        <location filename="../debuggerwindow.ui" line="137"/>
         <source>Memory</source>
         <translation>Memória</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="167"/>
+        <location filename="../debuggerwindow.ui" line="159"/>
         <source>RAM</source>
         <translation>RAM</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="177"/>
+        <location filename="../debuggerwindow.ui" line="169"/>
         <source>Scratchpad</source>
         <translation>Rascunho</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="184"/>
+        <location filename="../debuggerwindow.ui" line="176"/>
         <source>EXP1</source>
         <translation>EXP1</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="191"/>
+        <location filename="../debuggerwindow.ui" line="183"/>
         <source>BIOS</source>
         <translation>BIOS</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="216"/>
+        <location filename="../debuggerwindow.ui" line="208"/>
         <source>Search</source>
         <translation>Procurar</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="264"/>
+        <location filename="../debuggerwindow.ui" line="256"/>
         <source>#</source>
         <translation>#</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="269"/>
+        <location filename="../debuggerwindow.ui" line="261"/>
         <source>Address</source>
         <translation>Endereço</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="274"/>
+        <location filename="../debuggerwindow.ui" line="266"/>
         <source>Type</source>
         <translation>Tipo</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="279"/>
+        <location filename="../debuggerwindow.ui" line="271"/>
         <source>Hit Count</source>
         <translation>Contador</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="289"/>
+        <location filename="../debuggerwindow.ui" line="281"/>
         <source>Stack</source>
         <translation>Pilha</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="314"/>
+        <location filename="../debuggerwindow.ui" line="306"/>
         <source>Pause/Continue</source>
         <translation>Pausar/continuar</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="311"/>
+        <location filename="../debuggerwindow.ui" line="303"/>
         <source>&amp;Pause/Continue</source>
         <translation>&amp;Pausar/continuar</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="317"/>
+        <location filename="../debuggerwindow.ui" line="309"/>
         <source>F5</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="328"/>
+        <location filename="../debuggerwindow.ui" line="320"/>
         <source>Step Into</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="325"/>
+        <location filename="../debuggerwindow.ui" line="317"/>
         <source>&amp;Step Into</source>
         <translation>&amp;Entrar</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="331"/>
+        <location filename="../debuggerwindow.ui" line="323"/>
         <source>F11</source>
         <translation>F11</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="342"/>
+        <location filename="../debuggerwindow.ui" line="334"/>
         <source>Step Over</source>
         <translation>Pular</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="339"/>
+        <location filename="../debuggerwindow.ui" line="331"/>
         <source>Step &amp;Over</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="345"/>
+        <location filename="../debuggerwindow.ui" line="337"/>
         <source>F10</source>
         <translation>F10</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="356"/>
+        <location filename="../debuggerwindow.ui" line="348"/>
         <source>Toggle Breakpoint</source>
         <translation>Alternar ponto de interrupção</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="353"/>
-        <location filename="../debuggerwindow.cpp" line="275"/>
+        <location filename="../debuggerwindow.ui" line="345"/>
+        <location filename="../debuggerwindow.cpp" line="274"/>
         <source>Toggle &amp;Breakpoint</source>
         <translation>&amp;Alternar ponto de interrupção</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="359"/>
+        <location filename="../debuggerwindow.ui" line="351"/>
         <source>F9</source>
         <translation>F9</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="364"/>
+        <location filename="../debuggerwindow.ui" line="356"/>
         <source>&amp;Close</source>
         <translation>&amp;Fechar</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="375"/>
+        <location filename="../debuggerwindow.ui" line="367"/>
         <source>Step Out</source>
         <translation>Sair</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="372"/>
+        <location filename="../debuggerwindow.ui" line="364"/>
         <source>Step O&amp;ut</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="378"/>
+        <location filename="../debuggerwindow.ui" line="370"/>
         <source>Ctrl+F11</source>
         <translation>Ctrl+F11</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="389"/>
+        <location filename="../debuggerwindow.ui" line="381"/>
         <source>Run To Cursor</source>
         <translation>Ir para o cursor</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="386"/>
-        <location filename="../debuggerwindow.cpp" line="278"/>
+        <location filename="../debuggerwindow.ui" line="378"/>
+        <location filename="../debuggerwindow.cpp" line="277"/>
         <source>&amp;Run To Cursor</source>
         <translation>&amp;Executar para cursores</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="392"/>
+        <location filename="../debuggerwindow.ui" line="384"/>
         <source>Ctrl+F10</source>
         <translation>Ctrl+F10</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="403"/>
+        <location filename="../debuggerwindow.ui" line="395"/>
         <source>Clear Breakpoints</source>
         <translation>Limpar pontos de interrupção</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="400"/>
+        <location filename="../debuggerwindow.ui" line="392"/>
         <source>&amp;Clear Breakpoints</source>
         <translation>&amp;Limpar pontos de interrupção</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="406"/>
+        <location filename="../debuggerwindow.ui" line="398"/>
         <source>Ctrl+Del</source>
         <translation>Ctrl+Del</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="417"/>
+        <location filename="../debuggerwindow.ui" line="409"/>
         <source>Add Breakpoint</source>
         <translation>Adicionar ponto de interrupção</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="420"/>
+        <location filename="../debuggerwindow.ui" line="412"/>
         <source>Ctrl+F9</source>
         <translation>Ctrl+F9</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="431"/>
+        <location filename="../debuggerwindow.ui" line="423"/>
         <source>Go To PC</source>
         <translation>Ir para (próxima instrução)</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="428"/>
+        <location filename="../debuggerwindow.ui" line="420"/>
         <source>&amp;Go To PC</source>
         <translation>&amp;Ir para (próxima instrução)</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="434"/>
+        <location filename="../debuggerwindow.ui" line="426"/>
         <source>Ctrl+P</source>
         <translation>Ctrl+P</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="445"/>
+        <location filename="../debuggerwindow.ui" line="437"/>
         <source>Go To Address</source>
         <translation>Ir para endereço</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="442"/>
+        <location filename="../debuggerwindow.ui" line="434"/>
         <source>Go To &amp;Address</source>
         <translation>Ir para &amp;endereço</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="414"/>
+        <location filename="../debuggerwindow.ui" line="406"/>
         <source>&amp;Add Breakpoint</source>
         <translation>Adicionar ponto de interrupção</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="448"/>
+        <location filename="../debuggerwindow.ui" line="440"/>
         <source>Ctrl+G</source>
         <translation>Ctrl+G</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="456"/>
+        <location filename="../debuggerwindow.ui" line="448"/>
         <source>&amp;Dump Address</source>
         <translation>&amp;Endereço de despejo</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="459"/>
+        <location filename="../debuggerwindow.ui" line="451"/>
         <source>Ctrl+D</source>
         <translation>Ctrl+D</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="470"/>
+        <location filename="../debuggerwindow.ui" line="462"/>
         <source>Trace</source>
         <translation>Rastreio</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="467"/>
+        <location filename="../debuggerwindow.ui" line="459"/>
         <source>&amp;Trace</source>
         <translation>&amp;Rastrear</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="473"/>
+        <location filename="../debuggerwindow.ui" line="465"/>
         <source>Ctrl+T</source>
         <translation>Ctrl+T</translation>
     </message>
@@ -3134,43 +3080,43 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
         <translation>Falha ao adicionar ponto de interrupção de saída, você está em uma função válida?</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.cpp" line="287"/>
+        <location filename="../debuggerwindow.cpp" line="285"/>
         <source>View in &amp;Dump</source>
         <translation>Ver no &amp;despejo</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.cpp" line="290"/>
+        <location filename="../debuggerwindow.cpp" line="288"/>
         <source>&amp;Follow Load/Store</source>
         <translation>Carregar/armazenar</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.cpp" line="342"/>
-        <location filename="../debuggerwindow.cpp" line="369"/>
+        <location filename="../debuggerwindow.cpp" line="340"/>
+        <location filename="../debuggerwindow.cpp" line="367"/>
         <source>Invalid search pattern. It should contain hex digits or question marks.</source>
         <translation>Padrão de busca inválido! Os valores devem conter digitos em hexadecimal ou pontos de exclamação.</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.cpp" line="381"/>
+        <location filename="../debuggerwindow.cpp" line="379"/>
         <source>Pattern not found.</source>
         <translation>Padrão não encontrado.</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.cpp" line="397"/>
+        <location filename="../debuggerwindow.cpp" line="395"/>
         <source>Pattern found at 0x%1 (passed the end of memory).</source>
         <translation>Padrão encontrado em 0x%1. (além do endereço de memória).</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.cpp" line="403"/>
+        <location filename="../debuggerwindow.cpp" line="401"/>
         <source>Pattern found at 0x%1.</source>
         <translation>Padrão encontrado em 0x%1.</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.cpp" line="661"/>
+        <location filename="../debuggerwindow.cpp" line="659"/>
         <source>Failed to add breakpoint. A breakpoint may already exist at this address.</source>
         <translation>Falha ao adicionar ponto de interrupção. Pode ser que já exista algum neste endereço.</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.cpp" line="680"/>
+        <location filename="../debuggerwindow.cpp" line="678"/>
         <source>Failed to remove breakpoint. This breakpoint may not exist.</source>
         <translation>Falha ao remover ponto de interrupção. O mesmo pode não existir.</translation>
     </message>
@@ -3201,37 +3147,37 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
 <context>
     <name>EmuThread</name>
     <message>
-        <location filename="../qthost.cpp" line="756"/>
-        <location filename="../qthost.cpp" line="770"/>
-        <location filename="../qthost.cpp" line="797"/>
-        <location filename="../qthost.cpp" line="1199"/>
-        <location filename="../qthost.cpp" line="1331"/>
-        <location filename="../qthost.cpp" line="1350"/>
+        <location filename="../qthost.cpp" line="786"/>
+        <location filename="../qthost.cpp" line="800"/>
+        <location filename="../qthost.cpp" line="827"/>
+        <location filename="../qthost.cpp" line="1229"/>
+        <location filename="../qthost.cpp" line="1361"/>
+        <location filename="../qthost.cpp" line="1380"/>
         <source>Error</source>
         <translation>Erro</translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="757"/>
+        <location filename="../qthost.cpp" line="787"/>
         <source>Failed to boot system: %1</source>
         <translation>Falha ao iniciar o sistema: %1</translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="771"/>
+        <location filename="../qthost.cpp" line="801"/>
         <source>Failed to load state: %1</source>
         <translation>Falha ao carregar o estado: %1</translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="797"/>
+        <location filename="../qthost.cpp" line="827"/>
         <source>No resume save state found.</source>
         <translation>Salvamento rápido não encontrado.</translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="1087"/>
+        <location filename="../qthost.cpp" line="1117"/>
         <source>Memory Card Busy</source>
         <translation>Cartão de memória em uso</translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="1088"/>
+        <location filename="../qthost.cpp" line="1118"/>
         <source>WARNING: Your game is still saving to the memory card. Continuing to %1 may IRREVERSIBLY DESTROY YOUR MEMORY CARD. We recommend resuming your game and waiting 5 seconds for it to finish saving.
 
 Do you want to %1 anyway?</source>
@@ -3240,43 +3186,43 @@ Do you want to %1 anyway?</source>
 Deseja continuar para %1 mesmo assim?</translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="1112"/>
+        <location filename="../qthost.cpp" line="1142"/>
         <source>shut down</source>
         <translation>encerrar</translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="1134"/>
+        <location filename="../qthost.cpp" line="1164"/>
         <source>reset</source>
         <translation>reiniciar</translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="1168"/>
+        <location filename="../qthost.cpp" line="1198"/>
         <source>change disc</source>
         <translation>mudar disco</translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="1199"/>
+        <location filename="../qthost.cpp" line="1229"/>
         <source>Failed to switch to subimage %1</source>
         <translation>Falha ao alternar para a subimagem %1</translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="1331"/>
-        <location filename="../qthost.cpp" line="1350"/>
+        <location filename="../qthost.cpp" line="1361"/>
+        <location filename="../qthost.cpp" line="1380"/>
         <source>Failed to save state: %1</source>
         <translation>Falha ao salvar o estado: %1</translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="1849"/>
+        <location filename="../qthost.cpp" line="1879"/>
         <source>%1x%2</source>
         <translation>%1x%2</translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="1858"/>
+        <location filename="../qthost.cpp" line="1888"/>
         <source>Game: %1 FPS</source>
         <translation>Jogo: %1 FPS</translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="1868"/>
+        <location filename="../qthost.cpp" line="1898"/>
         <source>Video: %1 FPS (%2%)</source>
         <translation>Vídeo: %1 FPS (%2%)</translation>
     </message>
@@ -3599,27 +3545,24 @@ Deseja continuar para %1 mesmo assim?</translation>
     <message>
         <location filename="../foldersettingswidget.ui" line="38"/>
         <location filename="../foldersettingswidget.ui" line="78"/>
-        <location filename="../foldersettingswidget.ui" line="118"/>
+        <location filename="../foldersettingswidget.ui" line="129"/>
         <location filename="../foldersettingswidget.ui" line="169"/>
-        <location filename="../foldersettingswidget.ui" line="209"/>
         <source>Browse...</source>
         <translation>Buscar...</translation>
     </message>
     <message>
         <location filename="../foldersettingswidget.ui" line="45"/>
         <location filename="../foldersettingswidget.ui" line="85"/>
-        <location filename="../foldersettingswidget.ui" line="125"/>
+        <location filename="../foldersettingswidget.ui" line="115"/>
         <location filename="../foldersettingswidget.ui" line="155"/>
-        <location filename="../foldersettingswidget.ui" line="195"/>
         <source>Open...</source>
         <translation>Abrir...</translation>
     </message>
     <message>
         <location filename="../foldersettingswidget.ui" line="52"/>
         <location filename="../foldersettingswidget.ui" line="92"/>
-        <location filename="../foldersettingswidget.ui" line="132"/>
+        <location filename="../foldersettingswidget.ui" line="139"/>
         <location filename="../foldersettingswidget.ui" line="179"/>
-        <location filename="../foldersettingswidget.ui" line="219"/>
         <source>Reset</source>
         <translation>Redefinir</translation>
     </message>
@@ -3629,67 +3572,52 @@ Deseja continuar para %1 mesmo assim?</translation>
         <translation>Usado para armazenar shaders e dados da lista de jogos.</translation>
     </message>
     <message>
-        <location filename="../foldersettingswidget.ui" line="69"/>
-        <source>Covers Directory</source>
-        <translation>Diretório de capas</translation>
-    </message>
-    <message>
-        <location filename="../foldersettingswidget.ui" line="99"/>
-        <source>Used for storing covers in the game grid/Big Picture UIs.</source>
-        <translation>Usado para armazenar capas no modo grade e no modo tela grande.</translation>
-    </message>
-    <message>
-        <location filename="../foldersettingswidget.ui" line="149"/>
+        <location filename="../foldersettingswidget.ui" line="109"/>
         <source>Screenshots Directory</source>
         <translation>Diretório de capturas de tela</translation>
     </message>
     <message>
-        <location filename="../foldersettingswidget.ui" line="162"/>
+        <location filename="../foldersettingswidget.ui" line="122"/>
         <source>Used for screenshots.</source>
         <translation>Usado para capturas de tela.</translation>
     </message>
     <message>
-        <location filename="../foldersettingswidget.ui" line="189"/>
+        <location filename="../foldersettingswidget.ui" line="149"/>
         <source>Videos Directory</source>
         <translation>Diretório de vídeos</translation>
     </message>
     <message>
-        <location filename="../foldersettingswidget.ui" line="202"/>
+        <location filename="../foldersettingswidget.ui" line="162"/>
         <source>Used for media capture, regardless of whether audio and/or video is enabled.</source>
         <translation>Usado para captura de mídia, independentemente de o áudio e/ou vídeo estar ativado.</translation>
     </message>
     <message>
-        <location filename="../foldersettingswidget.ui" line="109"/>
+        <location filename="../foldersettingswidget.ui" line="69"/>
         <source>Save States Directory</source>
         <translation>Diretório dos estados salvos</translation>
     </message>
     <message>
-        <location filename="../foldersettingswidget.ui" line="139"/>
+        <location filename="../foldersettingswidget.ui" line="99"/>
         <source>Used for storing save states.</source>
         <translation>Usado para armazenar estados salvos.</translation>
     </message>
     <message>
-        <location filename="../foldersettingswidget.cpp" line="17"/>
+        <location filename="../foldersettingswidget.cpp" line="19"/>
         <source>Select Cache Directory</source>
         <translation>Selecione o diretório de cache</translation>
     </message>
     <message>
-        <location filename="../foldersettingswidget.cpp" line="20"/>
-        <source>Select Covers Directory</source>
-        <translation>Selecione o diretório de capas</translation>
-    </message>
-    <message>
-        <location filename="../foldersettingswidget.cpp" line="24"/>
+        <location filename="../foldersettingswidget.cpp" line="22"/>
         <source>Select Save States Directory</source>
         <translation>Selecione o diretório de estados salvos</translation>
     </message>
     <message>
-        <location filename="../foldersettingswidget.cpp" line="27"/>
+        <location filename="../foldersettingswidget.cpp" line="25"/>
         <source>Select Screenshots Directory</source>
         <translation>Selecionar diretório de capturas de tela</translation>
     </message>
     <message>
-        <location filename="../foldersettingswidget.cpp" line="29"/>
+        <location filename="../foldersettingswidget.cpp" line="27"/>
         <source>Select Videos Directory</source>
         <translation>Selecione o diretório de vídeos</translation>
     </message>
@@ -3697,84 +3625,69 @@ Deseja continuar para %1 mesmo assim?</translation>
 <context>
     <name>GameListModel</name>
     <message>
-        <location filename="../gamelistmodel.cpp" line="429"/>
+        <location filename="../gamelistmodel.cpp" line="235"/>
         <source>Unknown</source>
         <translation>Desconhecido</translation>
     </message>
     <message>
-        <location filename="../gamelistmodel.cpp" line="779"/>
+        <location filename="../gamelistmodel.cpp" line="505"/>
         <source>Icon</source>
         <translation>Ícone</translation>
     </message>
     <message>
-        <location filename="../gamelistmodel.cpp" line="780"/>
+        <location filename="../gamelistmodel.cpp" line="506"/>
         <source>Serial</source>
         <translation>Serial</translation>
     </message>
     <message>
-        <location filename="../gamelistmodel.cpp" line="781"/>
+        <location filename="../gamelistmodel.cpp" line="507"/>
         <source>Title</source>
         <translation>Título</translation>
     </message>
     <message>
-        <location filename="../gamelistmodel.cpp" line="782"/>
+        <location filename="../gamelistmodel.cpp" line="508"/>
         <source>File Title</source>
         <translation>Título do jogo (na pasta)</translation>
     </message>
     <message>
-        <location filename="../gamelistmodel.cpp" line="783"/>
+        <location filename="../gamelistmodel.cpp" line="509"/>
         <source>Developer</source>
         <translation>Desenvolvido por</translation>
     </message>
     <message>
-        <location filename="../gamelistmodel.cpp" line="784"/>
+        <location filename="../gamelistmodel.cpp" line="510"/>
         <source>Publisher</source>
         <translation>Publicado por</translation>
     </message>
     <message>
-        <location filename="../gamelistmodel.cpp" line="785"/>
+        <location filename="../gamelistmodel.cpp" line="511"/>
         <source>Genre</source>
         <translation>Genêro</translation>
     </message>
     <message>
-        <location filename="../gamelistmodel.cpp" line="786"/>
+        <location filename="../gamelistmodel.cpp" line="512"/>
         <source>Year</source>
         <translation>Ano</translation>
     </message>
     <message>
-        <location filename="../gamelistmodel.cpp" line="787"/>
+        <location filename="../gamelistmodel.cpp" line="513"/>
         <source>Players</source>
         <translation>Jogadores</translation>
     </message>
     <message>
-        <location filename="../gamelistmodel.cpp" line="788"/>
-        <source>Time Played</source>
-        <translation>Tempo de jogo</translation>
-    </message>
-    <message>
-        <location filename="../gamelistmodel.cpp" line="789"/>
-        <source>Last Played</source>
-        <translation>Jogou pela última vez</translation>
-    </message>
-    <message>
-        <location filename="../gamelistmodel.cpp" line="790"/>
+        <location filename="../gamelistmodel.cpp" line="514"/>
         <source>Size</source>
         <translation>Tamanho</translation>
     </message>
     <message>
-        <location filename="../gamelistmodel.cpp" line="791"/>
+        <location filename="../gamelistmodel.cpp" line="515"/>
         <source>Raw Size</source>
         <translation>Tamanho bruto</translation>
     </message>
     <message>
-        <location filename="../gamelistmodel.cpp" line="792"/>
+        <location filename="../gamelistmodel.cpp" line="516"/>
         <source>Region</source>
         <translation>Região</translation>
-    </message>
-    <message>
-        <location filename="../gamelistmodel.cpp" line="793"/>
-        <source>Compatibility</source>
-        <translation>Compatibilidade</translation>
     </message>
 </context>
 <context>
@@ -3792,7 +3705,7 @@ Deseja continuar para %1 mesmo assim?</translation>
     <message>
         <location filename="../gamelistsettingswidget.ui" line="76"/>
         <location filename="../gamelistsettingswidget.ui" line="171"/>
-        <location filename="../gamelistsettingswidget.cpp" line="184"/>
+        <location filename="../gamelistsettingswidget.cpp" line="185"/>
         <source>Remove</source>
         <translation>Remover</translation>
     </message>
@@ -3864,44 +3777,6 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
         <location filename="../gamelistsettingswidget.cpp" line="247"/>
         <source>Select Directory</source>
         <translation>Escolher diretório</translation>
-    </message>
-</context>
-<context>
-    <name>GameListWidget</name>
-    <message>
-        <location filename="../gamelistwidget.ui" line="57"/>
-        <source>Game List</source>
-        <translation>Lista de jogos</translation>
-    </message>
-    <message>
-        <location filename="../gamelistwidget.ui" line="80"/>
-        <source>Game Grid</source>
-        <translation>Grade de jogos</translation>
-    </message>
-    <message>
-        <location filename="../gamelistwidget.ui" line="103"/>
-        <source>Merge Multi-Disc Games</source>
-        <translation>Mesclar jogos multidiscos</translation>
-    </message>
-    <message>
-        <location filename="../gamelistwidget.ui" line="126"/>
-        <source>Show Titles</source>
-        <translation>Mostrar títulos</translation>
-    </message>
-    <message>
-        <location filename="../gamelistwidget.ui" line="189"/>
-        <source>All Types</source>
-        <translation>Todos os tipos</translation>
-    </message>
-    <message>
-        <location filename="../gamelistwidget.ui" line="202"/>
-        <source>All Regions</source>
-        <translation>Todas as regiões</translation>
-    </message>
-    <message>
-        <location filename="../gamelistwidget.ui" line="220"/>
-        <source>Search...</source>
-        <translation>Buscar...</translation>
     </message>
 </context>
 <context>
@@ -4003,11 +3878,6 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
         <translation>Verificar</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.ui" line="306"/>
-        <source>Comments</source>
-        <translation>Comentários</translation>
-    </message>
-    <message>
         <location filename="../gamesummarywidget.ui" line="269"/>
         <source>Type:</source>
         <translation>Tipo:</translation>
@@ -4018,110 +3888,100 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
         <translation>Título:</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.ui" line="290"/>
-        <source>Compatibility:</source>
-        <translation>Compatibilidade:</translation>
-    </message>
-    <message>
-        <location filename="../gamesummarywidget.cpp" line="86"/>
-        <location filename="../gamesummarywidget.cpp" line="96"/>
-        <location filename="../gamesummarywidget.cpp" line="123"/>
+        <location filename="../gamesummarywidget.cpp" line="78"/>
+        <location filename="../gamesummarywidget.cpp" line="88"/>
+        <location filename="../gamesummarywidget.cpp" line="115"/>
+        <location filename="../gamesummarywidget.cpp" line="131"/>
+        <location filename="../gamesummarywidget.cpp" line="136"/>
+        <location filename="../gamesummarywidget.cpp" line="137"/>
+        <location filename="../gamesummarywidget.cpp" line="138"/>
         <location filename="../gamesummarywidget.cpp" line="139"/>
-        <location filename="../gamesummarywidget.cpp" line="146"/>
-        <location filename="../gamesummarywidget.cpp" line="147"/>
-        <location filename="../gamesummarywidget.cpp" line="148"/>
-        <location filename="../gamesummarywidget.cpp" line="149"/>
-        <location filename="../gamesummarywidget.cpp" line="150"/>
+        <location filename="../gamesummarywidget.cpp" line="140"/>
         <source>Unknown</source>
         <translation>Desconhecido</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="88"/>
+        <location filename="../gamesummarywidget.cpp" line="80"/>
         <source>%1 (Published by %2)</source>
         <translation>%1 (Publicado por %2)</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="94"/>
+        <location filename="../gamesummarywidget.cpp" line="86"/>
         <source>Published by %1</source>
         <translation>Publicado por %1</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="101"/>
+        <location filename="../gamesummarywidget.cpp" line="93"/>
         <source>Released %1</source>
         <translation>Lançado %1</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="107"/>
+        <location filename="../gamesummarywidget.cpp" line="99"/>
         <source>%1-%2 players</source>
         <translation>%1-%2 Jogadores</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="109"/>
+        <location filename="../gamesummarywidget.cpp" line="101"/>
         <source>%1 players</source>
         <translation>%1 Jogadores</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="116"/>
+        <location filename="../gamesummarywidget.cpp" line="108"/>
         <source>%1-%2 memory card blocks</source>
         <translation>%1-%2 blocos de cartão de memória</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="118"/>
+        <location filename="../gamesummarywidget.cpp" line="110"/>
         <source>%1 memory card blocks</source>
         <translation>%1 blocos de cartão de memória</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="162"/>
+        <location filename="../gamesummarywidget.cpp" line="150"/>
         <source>Use Global Settings</source>
         <translation>Usar configuração global</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="199"/>
+        <location filename="../gamesummarywidget.cpp" line="187"/>
         <source>%1 [%2]</source>
         <translation>%1 [%2]</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="253"/>
+        <location filename="../gamesummarywidget.cpp" line="241"/>
         <source>Track %1</source>
         <translation>Faixa %1</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="261"/>
+        <location filename="../gamesummarywidget.cpp" line="249"/>
         <source>&lt;not computed&gt;</source>
         <translation>&lt;Não calculado&gt;</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="274"/>
-        <source>Compatibility Report</source>
-        <translation>Relatório de compatibilidade</translation>
-    </message>
-    <message>
-        <location filename="../gamesummarywidget.cpp" line="309"/>
+        <location filename="../gamesummarywidget.cpp" line="277"/>
         <source>Error</source>
         <translation>Erro</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="309"/>
+        <location filename="../gamesummarywidget.cpp" line="277"/>
         <source>Failed to open CD image for hashing.</source>
         <translation>Falha ao abrir a imagem do CD.</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="408"/>
+        <location filename="../gamesummarywidget.cpp" line="376"/>
         <source>Revision: %1</source>
         <translation>Revisão: %1</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="408"/>
+        <location filename="../gamesummarywidget.cpp" line="376"/>
         <source>N/A</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="413"/>
+        <location filename="../gamesummarywidget.cpp" line="381"/>
         <source>Serial Mismatch: %1 vs %2</source>
         <translation>Número de série incompatível: %1 vs %2 {1 ?}</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="453"/>
+        <location filename="../gamesummarywidget.cpp" line="421"/>
         <source>Search on Redump.org</source>
         <translation>Procurar em Redump.org</translation>
     </message>
@@ -5815,72 +5675,72 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
         <translation>Salvar...</translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="131"/>
+        <location filename="../logwindow.cpp" line="129"/>
         <source>Cl&amp;ose</source>
         <translation>Fechar</translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="134"/>
+        <location filename="../logwindow.cpp" line="132"/>
         <source>&amp;Settings</source>
         <translation>Configurações</translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="136"/>
+        <location filename="../logwindow.cpp" line="134"/>
         <source>Log To &amp;System Console</source>
         <translation>Registro no console do sistema</translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="140"/>
+        <location filename="../logwindow.cpp" line="138"/>
         <source>Log To &amp;Debug Console</source>
         <translation>Registrar no console de depuração</translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="144"/>
+        <location filename="../logwindow.cpp" line="142"/>
         <source>Log To &amp;File</source>
         <translation>Registro em arquivo</translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="150"/>
+        <location filename="../logwindow.cpp" line="146"/>
         <source>Attach To &amp;Main Window</source>
         <translation>Anexar à janela principal</translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="154"/>
+        <location filename="../logwindow.cpp" line="150"/>
         <source>Show &amp;Timestamps</source>
         <translation>Mostrar registros de data e hora</translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="160"/>
+        <location filename="../logwindow.cpp" line="154"/>
         <source>&amp;Log Level</source>
         <translation>Nível do registro</translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="169"/>
+        <location filename="../logwindow.cpp" line="163"/>
         <source>&amp;Filters</source>
         <translation>Filtros</translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="255"/>
+        <location filename="../logwindow.cpp" line="249"/>
         <source>Select Log File</source>
         <translation>Selecionar arquivo de registro</translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="255"/>
+        <location filename="../logwindow.cpp" line="249"/>
         <source>Log Files (*.txt)</source>
         <translation>Arquivos de registro (*.txt)</translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="262"/>
+        <location filename="../logwindow.cpp" line="256"/>
         <source>Error</source>
         <translation>Erro</translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="262"/>
+        <location filename="../logwindow.cpp" line="256"/>
         <source>Failed to open file for writing.</source>
         <translation>Falha ao abrir o arquivo para escrita.</translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="269"/>
+        <location filename="../logwindow.cpp" line="263"/>
         <source>Log was written to %1.
 </source>
         <translation>O registro foi gravado em %1.
@@ -5934,202 +5794,110 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <location filename="../mainwindow.ui" line="42"/>
-        <location filename="../mainwindow.cpp" line="1174"/>
-        <location filename="../mainwindow.cpp" line="1384"/>
+        <location filename="../mainwindow.cpp" line="1169"/>
+        <location filename="../mainwindow.cpp" line="1355"/>
         <source>Change Disc</source>
         <translation>Mudar disco</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="56"/>
-        <location filename="../mainwindow.ui" line="460"/>
+        <location filename="../mainwindow.ui" line="55"/>
         <source>Cheats</source>
         <translation>Trapaças</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="64"/>
-        <location filename="../mainwindow.cpp" line="708"/>
-        <location filename="../mainwindow.cpp" line="1045"/>
+        <location filename="../mainwindow.ui" line="63"/>
+        <location filename="../mainwindow.cpp" line="706"/>
+        <location filename="../mainwindow.cpp" line="1040"/>
         <source>Load State</source>
         <translation>Carregar estado</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="72"/>
+        <location filename="../mainwindow.ui" line="71"/>
         <source>Save State</source>
         <translation>Salvar estado</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="100"/>
+        <location filename="../mainwindow.ui" line="88"/>
         <source>S&amp;ettings</source>
         <translation>&amp;Configurações</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="125"/>
+        <location filename="../mainwindow.ui" line="96"/>
         <source>&amp;Help</source>
         <translation>&amp;Ajuda</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="133"/>
+        <location filename="../mainwindow.ui" line="104"/>
         <source>&amp;Debug</source>
         <translation>&amp;Depurar</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="137"/>
+        <location filename="../mainwindow.ui" line="108"/>
         <source>Switch GPU Renderer</source>
         <translation>Mudar renderizador da GPU</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="142"/>
+        <location filename="../mainwindow.ui" line="113"/>
         <source>Switch CPU Emulation Mode</source>
         <translation>Mudar modo de emulação para CPU</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="175"/>
+        <location filename="../mainwindow.ui" line="142"/>
         <source>&amp;View</source>
         <translation>&amp;Exibir</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="201"/>
+        <location filename="../mainwindow.ui" line="161"/>
         <source>&amp;Tools</source>
         <translation>&amp;Ferramentas</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="221"/>
+        <location filename="../mainwindow.ui" line="177"/>
         <source>toolBar</source>
         <translation>Barra de ferramentas</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="269"/>
+        <location filename="../mainwindow.ui" line="215"/>
         <source>Start &amp;Disc...</source>
         <translation>&amp;Iniciar disco...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="277"/>
+        <location filename="../mainwindow.ui" line="223"/>
         <source>Start &amp;BIOS</source>
         <translation>Iniciar &amp;BIOS</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="285"/>
-        <source>&amp;Scan For New Games</source>
-        <translation>&amp;Examinar novos jogos</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="293"/>
-        <source>&amp;Rescan All Games</source>
-        <translation>Examinar todos os jogos</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="301"/>
+        <location filename="../mainwindow.ui" line="231"/>
         <source>Power &amp;Off</source>
         <translation>&amp;Desligar</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="309"/>
+        <location filename="../mainwindow.ui" line="239"/>
         <source>&amp;Reset</source>
         <translation>&amp;Reiniciar</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="320"/>
+        <location filename="../mainwindow.ui" line="250"/>
         <source>&amp;Pause</source>
         <translation>Pausa&amp;r</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="328"/>
-        <source>&amp;Load State</source>
-        <translation>Carregar &amp;estado</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="336"/>
-        <source>&amp;Save State</source>
-        <translation>Salvar &amp;estado</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="344"/>
-        <source>E&amp;xit</source>
-        <translation>&amp;Sair</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="352"/>
-        <source>B&amp;IOS</source>
-        <translation>BIOS</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="360"/>
-        <source>C&amp;onsole</source>
-        <translation>Console</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="368"/>
-        <source>E&amp;mulation</source>
-        <translation>Emulação</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="376"/>
+        <location filename="../mainwindow.ui" line="274"/>
         <source>&amp;Controllers</source>
         <translation>Controles</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="384"/>
-        <source>&amp;Hotkeys</source>
-        <translation>Atalhos</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="400"/>
-        <source>&amp;Post-Processing</source>
-        <translation>Pós-processamento</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="418"/>
-        <source>View Third-Party Notices...</source>
-        <translation>Exibir avisos de terceiros...</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="468"/>
-        <source>Audio</source>
-        <translation>Áudio</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="476"/>
-        <source>Folders</source>
-        <translation>Pastas</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="484"/>
-        <source>Game List</source>
-        <translation>Lista de jogos</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="500"/>
-        <source>Advanced</source>
-        <translation>Avançado</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="516"/>
-        <location filename="../mainwindow.ui" line="527"/>
-        <source>&amp;Settings</source>
-        <translation>Co&amp;nfigurações</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="666"/>
-        <source>&amp;Memory Cards</source>
-        <translation>Cartões de memória</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="818"/>
-        <source>Cover Downloader</source>
-        <translation>Baixar capas</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="842"/>
+        <location filename="../mainwindow.ui" line="567"/>
         <source>Media Ca&amp;pture</source>
         <translation>Mídia e captura</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="408"/>
+        <location filename="../mainwindow.ui" line="282"/>
         <source>Fullscreen</source>
         <translation>Tela cheia</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="413"/>
+        <location filename="../mainwindow.ui" line="287"/>
         <source>Resolution Scale</source>
         <translation>Escala de resolução</translation>
     </message>
@@ -6139,263 +5907,213 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
         <translation>&amp;Sistema</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="147"/>
+        <location filename="../mainwindow.ui" line="118"/>
         <source>Switch Crop Mode</source>
         <translation>Mudar modo de corte</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="179"/>
+        <location filename="../mainwindow.ui" line="146"/>
         <source>&amp;Window Size</source>
         <translation>&amp;Tamanho da janela</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="261"/>
+        <location filename="../mainwindow.ui" line="207"/>
         <source>Start &amp;File...</source>
         <translation>Iniciar arquivo...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="392"/>
-        <source>&amp;Graphics</source>
-        <translation>&amp;Gráficos</translation>
+        <location filename="../mainwindow.ui" line="258"/>
+        <source>Quick &amp;load</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="427"/>
+        <location filename="../mainwindow.ui" line="266"/>
+        <source>Quick &amp;save</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.ui" line="295"/>
+        <source>View Third-Party notices...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.ui" line="304"/>
         <source>About &amp;Qt...</source>
         <translation>Sobre o &amp;Qt...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="436"/>
+        <location filename="../mainwindow.ui" line="313"/>
         <source>&amp;About AudeStation...</source>
         <translation>Sobre o emulador...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="444"/>
-        <source>Change Disc...</source>
-        <translation>Mudar disco...</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="452"/>
+        <location filename="../mainwindow.ui" line="321"/>
         <source>Cheats...</source>
         <translation>Trapaças...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="492"/>
-        <source>&amp;Interface</source>
-        <translation>Interface</translation>
+        <location filename="../mainwindow.ui" line="329"/>
+        <source>&amp;AudeStation Settings</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="508"/>
-        <source>Add Game Directory...</source>
-        <translation>Adicionar diretório de jogos...</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="535"/>
+        <location filename="../mainwindow.ui" line="337"/>
         <source>From File...</source>
         <translation>Do arquivo...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="540"/>
+        <location filename="../mainwindow.ui" line="342"/>
         <source>From Device...</source>
         <translation>Do dispositivo...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="545"/>
+        <location filename="../mainwindow.ui" line="347"/>
         <source>From Game List...</source>
         <translation>Da lista de jogos...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="550"/>
+        <location filename="../mainwindow.ui" line="352"/>
         <source>Remove Disc</source>
         <translation>Remover disco</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="555"/>
+        <location filename="../mainwindow.ui" line="357"/>
         <source>Resume State</source>
         <translation>Retomar o estado</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="563"/>
+        <location filename="../mainwindow.ui" line="365"/>
         <source>Show VRAM</source>
         <translation>Mostrar VRAM</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="571"/>
+        <location filename="../mainwindow.ui" line="373"/>
         <source>Dump CPU to VRAM Copies</source>
         <translation>Despejar cópias do CPU para a VRAM</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="579"/>
+        <location filename="../mainwindow.ui" line="381"/>
         <source>Dump VRAM to CPU Copies</source>
         <translation>Despejar cópias da VRAM para o CPU</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="587"/>
+        <location filename="../mainwindow.ui" line="389"/>
         <source>Disable All Enhancements</source>
         <translation>Desativar todas as melhorias</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="592"/>
+        <location filename="../mainwindow.ui" line="394"/>
         <source>Dump RAM...</source>
         <translation>Despejar para RAM...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="597"/>
+        <location filename="../mainwindow.ui" line="399"/>
         <source>Dump VRAM...</source>
         <translation>Despejar para RAM...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="602"/>
+        <location filename="../mainwindow.ui" line="404"/>
         <source>Dump SPU RAM...</source>
         <translation>Despejar SPU para RAM...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="610"/>
+        <location filename="../mainwindow.ui" line="412"/>
         <source>Show GPU State</source>
         <translation>Mostrar estado da GPU</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="618"/>
+        <location filename="../mainwindow.ui" line="420"/>
         <source>Show CD-ROM State</source>
         <translation>Mostrar estado do CD-ROM</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="626"/>
+        <location filename="../mainwindow.ui" line="428"/>
         <source>Show SPU State</source>
         <translation>Mostrar estado do SPU</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="634"/>
+        <location filename="../mainwindow.ui" line="436"/>
         <source>Show Timers State</source>
         <translation>Mostrar estado do temporizador</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="642"/>
+        <location filename="../mainwindow.ui" line="444"/>
         <source>Show MDEC State</source>
         <translation>Mostrar estado do MDEC</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="650"/>
+        <location filename="../mainwindow.ui" line="452"/>
         <source>Show DMA State</source>
         <translation>Mostrar estado DMA</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="658"/>
+        <location filename="../mainwindow.ui" line="460"/>
         <source>&amp;Screenshot</source>
         <translation>C&amp;aptura de tela</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="674"/>
-        <location filename="../mainwindow.cpp" line="705"/>
+        <location filename="../mainwindow.ui" line="468"/>
+        <location filename="../mainwindow.cpp" line="703"/>
         <source>Resume</source>
         <translation>Continuar</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="677"/>
+        <location filename="../mainwindow.ui" line="471"/>
         <source>Resumes the last save state created.</source>
         <translation>Continua pelo último estado salvo criado</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="688"/>
+        <location filename="../mainwindow.ui" line="482"/>
         <source>&amp;Toolbar</source>
         <translation>&amp;Barra de ferramentas</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="699"/>
+        <location filename="../mainwindow.ui" line="493"/>
         <source>&amp;Status Bar</source>
         <translation>&amp;Barra de situação</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="707"/>
-        <source>Game &amp;List</source>
-        <translation>Jogos em modo &amp;lista</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="726"/>
+        <location filename="../mainwindow.ui" line="504"/>
         <source>Game &amp;Properties</source>
         <translation>&amp;Propriedades do jogo</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="736"/>
+        <location filename="../mainwindow.ui" line="514"/>
         <source>CPU D&amp;ebugger</source>
         <translation>Depurador de CPU</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="744"/>
+        <location filename="../mainwindow.ui" line="522"/>
         <source>Enable GDB Server</source>
         <translation>Ativar servidor GDB</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="752"/>
-        <source>Game &amp;Grid</source>
-        <translation>Jogos em modo grade</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="763"/>
+        <location filename="../mainwindow.ui" line="533"/>
         <source>Merge Multi-Disc Games</source>
         <translation>Mesclar jogos multidiscos</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="774"/>
-        <source>Show Titles (Grid View)</source>
-        <translation>Mostrar títulos (modo grade)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="779"/>
-        <source>Zoom &amp;In (Grid View)</source>
-        <translation>Mais zoom (modo grade)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="782"/>
-        <source>Ctrl++</source>
-        <translation>Ctrl++</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="787"/>
-        <source>Zoom &amp;Out (Grid View)</source>
-        <translation>Menos zoom (modo grade)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="790"/>
-        <source>Ctrl+-</source>
-        <translation>Ctrl+-</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="795"/>
-        <source>Refresh &amp;Covers (Grid View)</source>
-        <translation>Atualizar capas (modo grade)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="800"/>
+        <location filename="../mainwindow.ui" line="538"/>
         <source>Open Memory Card Directory...</source>
         <translation>Abrir diretório do cartão de memória...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="805"/>
+        <location filename="../mainwindow.ui" line="543"/>
         <source>Open Data Directory...</source>
         <translation>Abrir diretório de arquivos...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="813"/>
-        <source>Power Off &amp;Without Saving</source>
-        <translation>Desligar sem salvar</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="823"/>
+        <location filename="../mainwindow.ui" line="548"/>
         <source>Memory &amp;Scanner</source>
         <translation>Leitor de memória</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="834"/>
+        <location filename="../mainwindow.ui" line="559"/>
         <source>Show Game Icons (List View)</source>
         <translation>Exibir ícones de jogos (exibição em modo lista)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="715"/>
-        <source>System &amp;Display</source>
-        <translation>Sistema e &amp;vídeo</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="731"/>
+        <location filename="../mainwindow.ui" line="509"/>
         <source>Memory &amp;Card Editor</source>
         <translation>Editor de cartão de memória</translation>
     </message>
@@ -6405,18 +6123,18 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
         <translation>Falha ao tentar obter informação da janela</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="573"/>
-        <location filename="../mainwindow.cpp" line="1159"/>
+        <location filename="../mainwindow.cpp" line="571"/>
+        <location filename="../mainwindow.cpp" line="1154"/>
         <source>Select Disc Image</source>
         <translation>Escolha uma imagem de disco</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1144"/>
+        <location filename="../mainwindow.cpp" line="1139"/>
         <source>Start Disc</source>
         <translation>Iniciar disco</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="588"/>
+        <location filename="../mainwindow.cpp" line="586"/>
         <source>Could not find any CD-ROM devices. Please ensure you have a CD-ROM drive connected and sufficient permissions to access it.</source>
         <translation>Não foi possível encontrar nenhum dispositivo de CD-ROM. Certifique-se de ter uma unidade de CD-ROM conectada e permissões suficientes para acessá-la.</translation>
     </message>
@@ -6427,131 +6145,131 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="217"/>
-        <location filename="../mainwindow.cpp" line="934"/>
-        <location filename="../mainwindow.cpp" line="1065"/>
-        <location filename="../mainwindow.cpp" line="1299"/>
+        <location filename="../mainwindow.cpp" line="930"/>
+        <location filename="../mainwindow.cpp" line="1060"/>
+        <location filename="../mainwindow.cpp" line="1276"/>
         <source>Error</source>
         <translation>Erro</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="465"/>
+        <location filename="../mainwindow.cpp" line="463"/>
         <source>Paused</source>
         <translation>Pausado</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="602"/>
+        <location filename="../mainwindow.cpp" line="600"/>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="606"/>
+        <location filename="../mainwindow.cpp" line="604"/>
         <source>Select disc drive:</source>
         <translation>Escolha a unidade de disco:</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="727"/>
+        <location filename="../mainwindow.cpp" line="725"/>
         <source>Resume (%1)</source>
         <translation>Continuar (%1)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="734"/>
-        <location filename="../mainwindow.cpp" line="816"/>
-        <location filename="../mainwindow.cpp" line="850"/>
+        <location filename="../mainwindow.cpp" line="732"/>
+        <location filename="../mainwindow.cpp" line="813"/>
+        <location filename="../mainwindow.cpp" line="846"/>
         <source>Game Save %1 (%2)</source>
         <translation>Jogo salvo %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="743"/>
+        <location filename="../mainwindow.cpp" line="741"/>
         <source>Edit Memory Cards...</source>
         <translation>Editar cartões de memória...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="755"/>
+        <location filename="../mainwindow.cpp" line="753"/>
         <source>Delete Save States...</source>
         <translation>Apagar estados salvos...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="761"/>
+        <location filename="../mainwindow.cpp" line="759"/>
         <source>Confirm Save State Deletion</source>
         <translation>Confirmar deleção de estado salvo</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="762"/>
+        <location filename="../mainwindow.cpp" line="760"/>
         <source>Are you sure you want to delete all save states for %1?
 
 The saves will not be recoverable.</source>
         <translation>Tem certeza de que deseja apagar os estados salvos %1? Não será possivel reverter esta ação.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="800"/>
+        <location filename="../mainwindow.cpp" line="798"/>
         <source>Load From File...</source>
         <translation>Carregar do arquivo...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="802"/>
-        <location filename="../mainwindow.cpp" line="839"/>
+        <location filename="../mainwindow.cpp" line="800"/>
+        <location filename="../mainwindow.cpp" line="836"/>
         <source>Select Save State File</source>
         <translation>Escolher arquivo de salvamento rápido</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="802"/>
-        <location filename="../mainwindow.cpp" line="839"/>
+        <location filename="../mainwindow.cpp" line="800"/>
+        <location filename="../mainwindow.cpp" line="836"/>
         <source>Save States (*.sav)</source>
         <translation>Salvamento rápido (*.sav)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="808"/>
+        <location filename="../mainwindow.cpp" line="806"/>
         <source>Undo Load State</source>
         <translation>Desfazer estado carregado</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="816"/>
-        <location filename="../mainwindow.cpp" line="850"/>
+        <location filename="../mainwindow.cpp" line="813"/>
+        <location filename="../mainwindow.cpp" line="846"/>
         <source>Game Save %1 (Empty)</source>
         <translation>Jogo salvo %1 (Vazio)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="834"/>
+        <location filename="../mainwindow.cpp" line="831"/>
         <source>Save To File...</source>
         <translation>Salvar para arquivo...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="906"/>
+        <location filename="../mainwindow.cpp" line="902"/>
         <source>Enable Cheats</source>
         <translation>Ativar trapaças</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="914"/>
+        <location filename="../mainwindow.cpp" line="910"/>
         <source>Enable For All Games</source>
         <translation>Ativar para todos os jogos</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="915"/>
+        <location filename="../mainwindow.cpp" line="911"/>
         <source>Enable For This Game</source>
         <translation>Ativar para este jogo</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="934"/>
+        <location filename="../mainwindow.cpp" line="930"/>
         <source>Failed to enable cheats for %1.</source>
         <translation>Falha ao ativar trapaças para %1.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="959"/>
+        <location filename="../mainwindow.cpp" line="954"/>
         <source>&amp;Enabled Cheats</source>
         <translation>&amp;Trapaças ativadas</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="961"/>
+        <location filename="../mainwindow.cpp" line="956"/>
         <source>&amp;Apply Cheats</source>
         <translation>&amp;Aplicar trapaças</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1039"/>
+        <location filename="../mainwindow.cpp" line="1034"/>
         <source>Load Resume State</source>
         <translation>Carregar estado salvo</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1041"/>
+        <location filename="../mainwindow.cpp" line="1036"/>
         <source>A resume save state was found for this game, saved at:
 
 %1.
@@ -6564,239 +6282,166 @@ Do you want to load this state, or start from a fresh boot?</source>
 Você deseja que este arquivo seja carregado ou que seja reiniciado novamente?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1046"/>
+        <location filename="../mainwindow.cpp" line="1041"/>
         <source>Fresh Boot</source>
         <translation>Inicialização limpa</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1047"/>
+        <location filename="../mainwindow.cpp" line="1042"/>
         <source>Delete And Boot</source>
         <translation>Excluir e iniciar</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1066"/>
+        <location filename="../mainwindow.cpp" line="1061"/>
         <source>Failed to delete save state file &apos;%1&apos;.</source>
         <translation>Falha ao apagar o arquivo de estado salvo &apos;%1&apos;.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1122"/>
+        <location filename="../mainwindow.cpp" line="1117"/>
         <source>Confirm Disc Change</source>
         <translation>Confirmar troca de disco</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1123"/>
+        <location filename="../mainwindow.cpp" line="1118"/>
         <source>Do you want to swap discs or boot the new image (via system reset)?</source>
         <translation>Deseja trocar discos ou inicializar outro (via reinicialização do sistema)?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1125"/>
+        <location filename="../mainwindow.cpp" line="1120"/>
         <source>Swap Disc</source>
         <translation>Trocar disco</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1126"/>
+        <location filename="../mainwindow.cpp" line="1121"/>
         <source>Reset</source>
         <translation>Redefinir</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2495"/>
+        <location filename="../mainwindow.cpp" line="2347"/>
         <source>Media Capture</source>
         <translation type="unfinished">Mídia e captura</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="917"/>
-        <location filename="../mainwindow.cpp" line="1127"/>
+        <location filename="../mainwindow.cpp" line="913"/>
+        <location filename="../mainwindow.cpp" line="1122"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="950"/>
+        <location filename="../mainwindow.cpp" line="946"/>
         <source>Cheat Manager</source>
         <translation>Gerenciador de trapaças</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1299"/>
+        <location filename="../mainwindow.cpp" line="1276"/>
         <source>You must select a disc to change discs.</source>
         <translation>Você deve escolher um disco para confirmar a troca</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1436"/>
-        <source>All Cover Image Types (*.jpg *.jpeg *.png *.webp)</source>
-        <translation>Todos os tipos de imagem de capa (*.jpg *.jpeg *.png *.webp)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="1450"/>
-        <source>You must select a different file to the current cover image.</source>
-        <translation>Você deve selecionar um arquivo diferente da imagem de capa atual.</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="1474"/>
-        <source>Failed to remove &apos;%1&apos;</source>
-        <translation>Falha ao remover &apos;%1&apos;</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="1483"/>
-        <source>Confirm Reset</source>
-        <translation>Confirmar redefinição</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="1484"/>
-        <source>Are you sure you want to reset the play time for &apos;%1&apos;?
-
-This action cannot be undone.</source>
-        <translation>Tem certeza de que deseja redefinir o tempo de jogo para &apos;%1&apos;?
-
-Esta ação não poderá ser desfeita.</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="1337"/>
-        <location filename="../mainwindow.cpp" line="1401"/>
+        <location filename="../mainwindow.cpp" line="1314"/>
+        <location filename="../mainwindow.cpp" line="1367"/>
         <source>Properties...</source>
         <translation>Propriedades...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1341"/>
+        <location filename="../mainwindow.cpp" line="1318"/>
         <source>Open Containing Directory...</source>
         <translation>Abrir diretório...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1346"/>
-        <location filename="../mainwindow.cpp" line="1412"/>
-        <source>Set Cover Image...</source>
-        <translation>Definir imagem de capa...</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="1356"/>
+        <location filename="../mainwindow.cpp" line="1327"/>
         <source>Default Boot</source>
         <translation>Inicialização padrão</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1359"/>
+        <location filename="../mainwindow.cpp" line="1330"/>
         <source>Fast Boot</source>
         <translation>Inicialização rápida</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1365"/>
+        <location filename="../mainwindow.cpp" line="1336"/>
         <source>Full Boot</source>
         <translation>Inicialização completa</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1373"/>
+        <location filename="../mainwindow.cpp" line="1344"/>
         <source>Boot and Debug</source>
         <translation>Iniciar jogo com depurador</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1393"/>
+        <location filename="../mainwindow.cpp" line="1362"/>
         <source>Exclude From List</source>
         <translation>Excluir da lista</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1396"/>
-        <source>Reset Play Time</source>
-        <translation>Redefinir tempo de jogo</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="1421"/>
+        <location filename="../mainwindow.cpp" line="1380"/>
         <source>Select Disc</source>
         <translation>Escolher disco</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1427"/>
+        <location filename="../mainwindow.cpp" line="1384"/>
         <source>Add Search Directory...</source>
         <translation>Adicionar um novo diretório...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1436"/>
-        <source>Select Cover Image</source>
-        <translation>Escolher imagem de capa</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="1454"/>
-        <source>Cover Already Exists</source>
-        <translation>Capa já existe</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="1455"/>
-        <source>A cover image for this game already exists, do you wish to replace it?</source>
-        <translation>A capa para este jogo já existe, deseja substituí-lá?</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="1450"/>
-        <location filename="../mainwindow.cpp" line="1464"/>
-        <location filename="../mainwindow.cpp" line="1469"/>
-        <location filename="../mainwindow.cpp" line="1474"/>
-        <source>Copy Error</source>
-        <translation>Erro ao copiar</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="1464"/>
-        <source>Failed to remove existing cover &apos;%1&apos;</source>
-        <translation>Falha ao remover capa existente &apos;%1&apos;</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="1469"/>
-        <source>Failed to copy &apos;%1&apos; to &apos;%2&apos;</source>
-        <translation>Falha ao copiar &apos;%1&apos; para &apos;%2&apos;</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="1604"/>
+        <location filename="../mainwindow.cpp" line="1498"/>
         <source>%1x Scale</source>
         <translation>Expandir para %1x</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1957"/>
-        <location filename="../mainwindow.cpp" line="1965"/>
-        <location filename="../mainwindow.cpp" line="1973"/>
+        <location filename="../mainwindow.cpp" line="1815"/>
+        <location filename="../mainwindow.cpp" line="1823"/>
+        <location filename="../mainwindow.cpp" line="1831"/>
         <source>Destination File</source>
         <translation>Destino do arquivo</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1957"/>
-        <location filename="../mainwindow.cpp" line="1973"/>
+        <location filename="../mainwindow.cpp" line="1815"/>
+        <location filename="../mainwindow.cpp" line="1831"/>
         <source>Binary Files (*.bin)</source>
         <translation>Arquivos binários (*.bin)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1965"/>
+        <location filename="../mainwindow.cpp" line="1823"/>
         <source>Binary Files (*.bin);;PNG Images (*.png)</source>
         <translation>Arquivos (*.bin);;Imagens (*.png)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2348"/>
+        <location filename="../mainwindow.cpp" line="2209"/>
         <source>Confirm Shutdown</source>
         <translation>Confirmar desligamento</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2350"/>
+        <location filename="../mainwindow.cpp" line="2211"/>
         <source>Are you sure you want to shut down the virtual machine?</source>
         <translation>Tem certeza de que deseja desligar a máquina virtual?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2352"/>
+        <location filename="../mainwindow.cpp" line="2213"/>
         <source>Save State For Resume</source>
         <translation>Salvar estado e continuar</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2419"/>
-        <location filename="../mainwindow.cpp" line="2426"/>
-        <location filename="../mainwindow.cpp" line="2445"/>
-        <location filename="../mainwindow.cpp" line="2454"/>
+        <location filename="../mainwindow.cpp" line="2280"/>
+        <location filename="../mainwindow.cpp" line="2287"/>
+        <location filename="../mainwindow.cpp" line="2306"/>
+        <location filename="../mainwindow.cpp" line="2315"/>
         <source>Memory Card Not Found</source>
         <translation>Cartão de memória não encontrado</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2420"/>
+        <location filename="../mainwindow.cpp" line="2281"/>
         <source>Memory card &apos;%1&apos; does not exist. Do you want to create an empty memory card?</source>
         <translation>Cartão de memória &apos;%1&apos; não existe, você deseja criar um cartão de memória vazio?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2446"/>
-        <location filename="../mainwindow.cpp" line="2455"/>
+        <location filename="../mainwindow.cpp" line="2307"/>
+        <location filename="../mainwindow.cpp" line="2316"/>
         <source>Memory card &apos;%1&apos; could not be found. Try starting the game and saving to create it.</source>
         <translation>Cartão de memória &apos;%1&apos; não encotrado. Experimente iniciar o jogo e salvá-lo para que ele seja criado.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="908"/>
+        <location filename="../mainwindow.cpp" line="904"/>
         <source>Using cheats can have unpredictable effects on games, causing crashes, graphical glitches, and corrupted saves. By using the cheat manager, you agree that it is an unsupported configuration, and we will not provide you with any assistance when games break.
 
 Cheats persist through save states even after being disabled, please remember to reset/reboot the game after turning off any codes.
@@ -6809,12 +6454,12 @@ As trapaças ficam guardadas no estado de salvamento rápido mesmo após serem d
 Tem certeza de que deseja continuar?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2427"/>
+        <location filename="../mainwindow.cpp" line="2288"/>
         <source>Failed to create memory card &apos;%1&apos;: %2</source>
         <translation>Erro ao criar cartão de memória &apos;%1&apos;: %2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2491"/>
+        <location filename="../mainwindow.cpp" line="2343"/>
         <source>%1 Files (*.%2)</source>
         <translation>%1 Arquivos (*.%2)</translation>
     </message>
@@ -7671,7 +7316,7 @@ The URL was: %1</source>
         <translation>Cancelar</translation>
     </message>
     <message>
-        <location filename="../selectdiscdialog.cpp" line="88"/>
+        <location filename="../selectdiscdialog.cpp" line="83"/>
         <source>Select Disc for %1</source>
         <translation>Escolha disco para %1</translation>
     </message>

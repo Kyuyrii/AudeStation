@@ -1,5 +1,6 @@
-// SPDX-FileCopyrightText: 2019-2022 Connor McLaughlin <stenzek@gmail.com>
-// SPDX-License-Identifier: (GPL-3.0 OR CC-BY-NC-ND-4.0)
+// SPDX-FileCopyrightText: 2019-2024 Connor McLaughlin <stenzek@gmail.com>.
+// SPDX-FileCopyrightText: 2026 Kyuyrii Byakko
+// SPDX-License-Identifier: GPL-3.0-only
 
 #include <QtWidgets/QMessageBox>
 #include <algorithm>
@@ -14,12 +15,9 @@ FolderSettingsWidget::FolderSettingsWidget(SettingsWindow* dialog, QWidget* pare
 
   m_ui.setupUi(this);
 
-  SettingWidgetBinder::BindWidgetToFolderSetting(sif, m_ui.cache, m_ui.cacheBrowse, tr("Select Cache Directory"),
-                                                 m_ui.cacheOpen, m_ui.cacheReset, "Folders", "Cache",
-                                                 Path::Combine(EmuFolders::DataRoot, "cache"));
-  SettingWidgetBinder::BindWidgetToFolderSetting(sif, m_ui.covers, m_ui.coversBrowse, tr("Select Covers Directory"),
-                                                 m_ui.coversOpen, m_ui.coversReset, "Folders", "Covers",
-                                                 Path::Combine(EmuFolders::DataRoot, "covers"));
+  SettingWidgetBinder::BindWidgetToFolderSetting(
+    sif, m_ui.cache, m_ui.cacheBrowse, tr("Select Cache Directory"), m_ui.cacheOpen, m_ui.cacheReset, "Folders",
+    "Cache", EmuFolders::DefaultCache.empty() ? Path::Combine(EmuFolders::DataRoot, "cache") : EmuFolders::DefaultCache);
   SettingWidgetBinder::BindWidgetToFolderSetting(
     sif, m_ui.saveStates, m_ui.saveStatesBrowse, tr("Select Save States Directory"), m_ui.saveStatesOpen,
     m_ui.saveStatesReset, "Folders", "SaveStates", Path::Combine(EmuFolders::DataRoot, "savestates"));

@@ -2680,60 +2680,6 @@ You cannot undo this action.</source>
     </message>
 </context>
 <context>
-    <name>CoverDownloadDialog</name>
-    <message>
-        <location filename="../coverdownloaddialog.ui" line="14"/>
-        <source>Download Covers</source>
-        <translation>カバーのダウンロード</translation>
-    </message>
-    <message>
-        <location filename="../coverdownloaddialog.ui" line="38"/>
-        <source>AudeStation can automatically download covers for games which do not currently have a cover set. We do not host any cover images, the user must provide their own source for images.</source>
-        <translation>AudeStation は現在カバーが設定されていないゲームのカバーを自動でダウンロードすることができます。我々はカバー画像を提供していません。ユーザーが自分で画像のダウンロード元を指定する必要があります。</translation>
-    </message>
-    <message>
-        <location filename="../coverdownloaddialog.ui" line="50"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;In the box below, specify the URLs to download covers from, with one template URL per line. The following variables are available:&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;${title}:&lt;/span&gt; Title of the game.&lt;br/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;${filetitle}:&lt;/span&gt; Name component of the game&apos;s filename.&lt;br/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;${serial}:&lt;/span&gt; Serial of the game.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Example:&lt;/span&gt; https://www.example-not-a-real-domain.com/covers/${serial}.jpg&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;下の入力欄にカバーをダウンロードする URL のテンプレートを 1行につき 1つ記入してください。テンプレート中では以下の変数が使用可能です:&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;${title}:&lt;/span&gt; ゲーム名&lt;br/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;${filetitle}:&lt;/span&gt; ゲームのファイル名(拡張子を除いた部分)&lt;br/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;${serial}:&lt;/span&gt; ゲームのシリアル番号&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;例:&lt;/span&gt; https://www.example-not-a-real-domain.com/covers/${serial}.jpg&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <location filename="../coverdownloaddialog.ui" line="63"/>
-        <source>By default, the downloaded covers will be saved with the game&apos;s title. If this is not desired, you can check the &quot;Use Serial File Names&quot; box below. Using serials instead of game titles will prevent conflicts when multiple regions of the same game are used.</source>
-        <translation>デフォルトでは、ダウンロードされたカバーはゲーム名をファイル名にして保存されます。これが望ましくない場合、下の &quot;シリアル番号をファイル名に使う&quot; をチェックしてください。シリアル番号を使うと、国内版と海外版など複数の同じゲームが登録されている場合に、別々のカバー画像をつけられます。</translation>
-    </message>
-    <message>
-        <location filename="../coverdownloaddialog.ui" line="73"/>
-        <source>Use Serial File Names</source>
-        <translation>シリアル番号をファイル名に使う</translation>
-    </message>
-    <message>
-        <location filename="../coverdownloaddialog.ui" line="80"/>
-        <source>Waiting to start...</source>
-        <translation>スタート待機中...</translation>
-    </message>
-    <message>
-        <location filename="../coverdownloaddialog.ui" line="95"/>
-        <location filename="../coverdownloaddialog.cpp" line="87"/>
-        <source>Start</source>
-        <translation>スタート</translation>
-    </message>
-    <message>
-        <location filename="../coverdownloaddialog.ui" line="105"/>
-        <source>Close</source>
-        <translation>閉じる</translation>
-    </message>
-    <message>
-        <location filename="../coverdownloaddialog.cpp" line="65"/>
-        <source>Download complete.</source>
-        <translation>ダウンロード完了。</translation>
-    </message>
-    <message>
-        <location filename="../coverdownloaddialog.cpp" line="87"/>
-        <source>Stop</source>
-        <translation>ストップ</translation>
-    </message>
-</context>
-<context>
     <name>DebuggerAddBreakpointDialog</name>
     <message>
         <location filename="../debuggeraddbreakpointdialog.ui" line="14"/>
@@ -2840,260 +2786,260 @@ You cannot undo this action.</source>
         <translation>デバッグ(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="50"/>
-        <location filename="../debuggerwindow.ui" line="244"/>
+        <location filename="../debuggerwindow.ui" line="46"/>
+        <location filename="../debuggerwindow.ui" line="236"/>
         <source>Breakpoints</source>
         <translation>ブレークポイント</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="62"/>
+        <location filename="../debuggerwindow.ui" line="58"/>
         <source>toolBar</source>
         <translation>ツールバー</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="92"/>
+        <location filename="../debuggerwindow.ui" line="84"/>
         <source>Disassembly</source>
         <translation>逆アセンブル</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="114"/>
+        <location filename="../debuggerwindow.ui" line="106"/>
         <source>Registers</source>
         <translation>レジスタ</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="145"/>
+        <location filename="../debuggerwindow.ui" line="137"/>
         <source>Memory</source>
         <translation>メモリー</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="167"/>
+        <location filename="../debuggerwindow.ui" line="159"/>
         <source>RAM</source>
         <translation>RAM</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="177"/>
+        <location filename="../debuggerwindow.ui" line="169"/>
         <source>Scratchpad</source>
         <translation>スクラッチパッド</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="184"/>
+        <location filename="../debuggerwindow.ui" line="176"/>
         <source>EXP1</source>
         <translation>EXP1</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="191"/>
+        <location filename="../debuggerwindow.ui" line="183"/>
         <source>BIOS</source>
         <translation>BIOS</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="216"/>
+        <location filename="../debuggerwindow.ui" line="208"/>
         <source>Search</source>
         <translation>検索</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="264"/>
+        <location filename="../debuggerwindow.ui" line="256"/>
         <source>#</source>
         <translation>#</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="269"/>
+        <location filename="../debuggerwindow.ui" line="261"/>
         <source>Address</source>
         <translation>アドレス</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="274"/>
+        <location filename="../debuggerwindow.ui" line="266"/>
         <source>Type</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="279"/>
+        <location filename="../debuggerwindow.ui" line="271"/>
         <source>Hit Count</source>
         <translation>ヒット数</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="289"/>
+        <location filename="../debuggerwindow.ui" line="281"/>
         <source>Stack</source>
         <translation>スタック</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="314"/>
+        <location filename="../debuggerwindow.ui" line="306"/>
         <source>Pause/Continue</source>
         <translation>一時停止/続行</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="311"/>
+        <location filename="../debuggerwindow.ui" line="303"/>
         <source>&amp;Pause/Continue</source>
         <translation>一時停止/続行(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="317"/>
+        <location filename="../debuggerwindow.ui" line="309"/>
         <source>F5</source>
         <translation>F5</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="328"/>
+        <location filename="../debuggerwindow.ui" line="320"/>
         <source>Step Into</source>
         <translation>ステップイン</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="325"/>
+        <location filename="../debuggerwindow.ui" line="317"/>
         <source>&amp;Step Into</source>
         <translation>ステップイン(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="331"/>
+        <location filename="../debuggerwindow.ui" line="323"/>
         <source>F11</source>
         <translation>F11</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="342"/>
+        <location filename="../debuggerwindow.ui" line="334"/>
         <source>Step Over</source>
         <translation>ステップオーバー</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="339"/>
+        <location filename="../debuggerwindow.ui" line="331"/>
         <source>Step &amp;Over</source>
         <translation>ステップオーバー(&amp;O)</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="345"/>
+        <location filename="../debuggerwindow.ui" line="337"/>
         <source>F10</source>
         <translation>F10</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="356"/>
+        <location filename="../debuggerwindow.ui" line="348"/>
         <source>Toggle Breakpoint</source>
         <translation>ブレークポイント有効/無効の切り替え</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="353"/>
-        <location filename="../debuggerwindow.cpp" line="275"/>
+        <location filename="../debuggerwindow.ui" line="345"/>
+        <location filename="../debuggerwindow.cpp" line="274"/>
         <source>Toggle &amp;Breakpoint</source>
         <translation>ブレークポイント有効/無効の切り替え(&amp;B)</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="359"/>
+        <location filename="../debuggerwindow.ui" line="351"/>
         <source>F9</source>
         <translation>F9</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="364"/>
+        <location filename="../debuggerwindow.ui" line="356"/>
         <source>&amp;Close</source>
         <translation>閉じる(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="375"/>
+        <location filename="../debuggerwindow.ui" line="367"/>
         <source>Step Out</source>
         <translation>ステップアウト</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="372"/>
+        <location filename="../debuggerwindow.ui" line="364"/>
         <source>Step O&amp;ut</source>
         <translation>ステップアウト(&amp;U)</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="378"/>
+        <location filename="../debuggerwindow.ui" line="370"/>
         <source>Ctrl+F11</source>
         <translation>Ctrl+F11</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="389"/>
+        <location filename="../debuggerwindow.ui" line="381"/>
         <source>Run To Cursor</source>
         <translation>カーソルまで実行</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="386"/>
-        <location filename="../debuggerwindow.cpp" line="278"/>
+        <location filename="../debuggerwindow.ui" line="378"/>
+        <location filename="../debuggerwindow.cpp" line="277"/>
         <source>&amp;Run To Cursor</source>
         <translation>カーソルまで実行(&amp;R)</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="392"/>
+        <location filename="../debuggerwindow.ui" line="384"/>
         <source>Ctrl+F10</source>
         <translation>Ctrl+F10</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="403"/>
+        <location filename="../debuggerwindow.ui" line="395"/>
         <source>Clear Breakpoints</source>
         <translation>ブレークポイントのクリア</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="400"/>
+        <location filename="../debuggerwindow.ui" line="392"/>
         <source>&amp;Clear Breakpoints</source>
         <translation>ブレークポイントのクリア(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="406"/>
+        <location filename="../debuggerwindow.ui" line="398"/>
         <source>Ctrl+Del</source>
         <translation>Ctrl+Del</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="417"/>
+        <location filename="../debuggerwindow.ui" line="409"/>
         <source>Add Breakpoint</source>
         <translation>ブレークポイントの追加</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="420"/>
+        <location filename="../debuggerwindow.ui" line="412"/>
         <source>Ctrl+F9</source>
         <translation>Ctrl+F9</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="431"/>
+        <location filename="../debuggerwindow.ui" line="423"/>
         <source>Go To PC</source>
         <translation>PC に移動</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="428"/>
+        <location filename="../debuggerwindow.ui" line="420"/>
         <source>&amp;Go To PC</source>
         <translation>PC に移動(&amp;G)</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="434"/>
+        <location filename="../debuggerwindow.ui" line="426"/>
         <source>Ctrl+P</source>
         <translation>Ctrl+P</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="445"/>
+        <location filename="../debuggerwindow.ui" line="437"/>
         <source>Go To Address</source>
         <translation>アドレスに移動</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="442"/>
+        <location filename="../debuggerwindow.ui" line="434"/>
         <source>Go To &amp;Address</source>
         <translation>アドレスに移動(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="414"/>
+        <location filename="../debuggerwindow.ui" line="406"/>
         <source>&amp;Add Breakpoint</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="448"/>
+        <location filename="../debuggerwindow.ui" line="440"/>
         <source>Ctrl+G</source>
         <translation>Ctrl+G</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="456"/>
+        <location filename="../debuggerwindow.ui" line="448"/>
         <source>&amp;Dump Address</source>
         <translation>アドレスをダンプ(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="459"/>
+        <location filename="../debuggerwindow.ui" line="451"/>
         <source>Ctrl+D</source>
         <translation>Ctrl+D</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="470"/>
+        <location filename="../debuggerwindow.ui" line="462"/>
         <source>Trace</source>
         <translation>Trace</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="467"/>
+        <location filename="../debuggerwindow.ui" line="459"/>
         <source>&amp;Trace</source>
         <translation>トレース(&amp;T)</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="473"/>
+        <location filename="../debuggerwindow.ui" line="465"/>
         <source>Ctrl+T</source>
         <translation>Ctrl+T</translation>
     </message>
@@ -3130,17 +3076,17 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.cpp" line="290"/>
+        <location filename="../debuggerwindow.cpp" line="288"/>
         <source>&amp;Follow Load/Store</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.cpp" line="661"/>
+        <location filename="../debuggerwindow.cpp" line="659"/>
         <source>Failed to add breakpoint. A breakpoint may already exist at this address.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.cpp" line="680"/>
+        <location filename="../debuggerwindow.cpp" line="678"/>
         <source>Failed to remove breakpoint. This breakpoint may not exist.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3155,28 +3101,28 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
         <translation>ステップアウトブレークポイントの追加に失敗しました。有効な関数内にいますか？</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.cpp" line="287"/>
+        <location filename="../debuggerwindow.cpp" line="285"/>
         <source>View in &amp;Dump</source>
         <translation>ダンプに表示(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.cpp" line="342"/>
-        <location filename="../debuggerwindow.cpp" line="369"/>
+        <location filename="../debuggerwindow.cpp" line="340"/>
+        <location filename="../debuggerwindow.cpp" line="367"/>
         <source>Invalid search pattern. It should contain hex digits or question marks.</source>
         <translation>無効な検索パターン。16進数または疑問符を含める必要があります。</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.cpp" line="381"/>
+        <location filename="../debuggerwindow.cpp" line="379"/>
         <source>Pattern not found.</source>
         <translation>パターンが見つかりません。</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.cpp" line="397"/>
+        <location filename="../debuggerwindow.cpp" line="395"/>
         <source>Pattern found at 0x%1 (passed the end of memory).</source>
         <translation>0x%1 でパターンが見つかりました (メモリ終端に到達したため先頭から再検索しました)。</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.cpp" line="403"/>
+        <location filename="../debuggerwindow.cpp" line="401"/>
         <source>Pattern found at 0x%1.</source>
         <translation>0x%1 でパターンが見つかりました。</translation>
     </message>
@@ -3207,37 +3153,37 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
 <context>
     <name>EmuThread</name>
     <message>
-        <location filename="../qthost.cpp" line="756"/>
-        <location filename="../qthost.cpp" line="770"/>
-        <location filename="../qthost.cpp" line="797"/>
-        <location filename="../qthost.cpp" line="1199"/>
-        <location filename="../qthost.cpp" line="1331"/>
-        <location filename="../qthost.cpp" line="1350"/>
+        <location filename="../qthost.cpp" line="786"/>
+        <location filename="../qthost.cpp" line="800"/>
+        <location filename="../qthost.cpp" line="827"/>
+        <location filename="../qthost.cpp" line="1229"/>
+        <location filename="../qthost.cpp" line="1361"/>
+        <location filename="../qthost.cpp" line="1380"/>
         <source>Error</source>
         <translation>エラー</translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="757"/>
+        <location filename="../qthost.cpp" line="787"/>
         <source>Failed to boot system: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="771"/>
+        <location filename="../qthost.cpp" line="801"/>
         <source>Failed to load state: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="797"/>
+        <location filename="../qthost.cpp" line="827"/>
         <source>No resume save state found.</source>
         <translation>再開用ステートセーブが見つかりません。</translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="1087"/>
+        <location filename="../qthost.cpp" line="1117"/>
         <source>Memory Card Busy</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="1088"/>
+        <location filename="../qthost.cpp" line="1118"/>
         <source>WARNING: Your game is still saving to the memory card. Continuing to %1 may IRREVERSIBLY DESTROY YOUR MEMORY CARD. We recommend resuming your game and waiting 5 seconds for it to finish saving.
 
 Do you want to %1 anyway?</source>
@@ -3246,43 +3192,43 @@ Do you want to %1 anyway?</source>
 とにかく%1しますか?</translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="1112"/>
+        <location filename="../qthost.cpp" line="1142"/>
         <source>shut down</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="1134"/>
+        <location filename="../qthost.cpp" line="1164"/>
         <source>reset</source>
         <translation>リセット</translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="1168"/>
+        <location filename="../qthost.cpp" line="1198"/>
         <source>change disc</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="1199"/>
+        <location filename="../qthost.cpp" line="1229"/>
         <source>Failed to switch to subimage %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="1331"/>
-        <location filename="../qthost.cpp" line="1350"/>
+        <location filename="../qthost.cpp" line="1361"/>
+        <location filename="../qthost.cpp" line="1380"/>
         <source>Failed to save state: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="1849"/>
+        <location filename="../qthost.cpp" line="1879"/>
         <source>%1x%2</source>
         <translation>%1x%2</translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="1858"/>
+        <location filename="../qthost.cpp" line="1888"/>
         <source>Game: %1 FPS</source>
         <translation>ゲーム: %1 FPS</translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="1868"/>
+        <location filename="../qthost.cpp" line="1898"/>
         <source>Video: %1 FPS (%2%)</source>
         <translation>表示: %1 FPS (%2%)</translation>
     </message>
@@ -3606,27 +3552,24 @@ Do you want to %1 anyway?</source>
     <message>
         <location filename="../foldersettingswidget.ui" line="38"/>
         <location filename="../foldersettingswidget.ui" line="78"/>
-        <location filename="../foldersettingswidget.ui" line="118"/>
+        <location filename="../foldersettingswidget.ui" line="129"/>
         <location filename="../foldersettingswidget.ui" line="169"/>
-        <location filename="../foldersettingswidget.ui" line="209"/>
         <source>Browse...</source>
         <translation>参照...</translation>
     </message>
     <message>
         <location filename="../foldersettingswidget.ui" line="45"/>
         <location filename="../foldersettingswidget.ui" line="85"/>
-        <location filename="../foldersettingswidget.ui" line="125"/>
+        <location filename="../foldersettingswidget.ui" line="115"/>
         <location filename="../foldersettingswidget.ui" line="155"/>
-        <location filename="../foldersettingswidget.ui" line="195"/>
         <source>Open...</source>
         <translation>開く...</translation>
     </message>
     <message>
         <location filename="../foldersettingswidget.ui" line="52"/>
         <location filename="../foldersettingswidget.ui" line="92"/>
-        <location filename="../foldersettingswidget.ui" line="132"/>
+        <location filename="../foldersettingswidget.ui" line="139"/>
         <location filename="../foldersettingswidget.ui" line="179"/>
-        <location filename="../foldersettingswidget.ui" line="219"/>
         <source>Reset</source>
         <translation>リセット</translation>
     </message>
@@ -3636,67 +3579,52 @@ Do you want to %1 anyway?</source>
         <translation>シェーダーとゲームリストの保存に使用します。</translation>
     </message>
     <message>
-        <location filename="../foldersettingswidget.ui" line="69"/>
-        <source>Covers Directory</source>
-        <translation>カバーディレクトリ</translation>
-    </message>
-    <message>
-        <location filename="../foldersettingswidget.ui" line="99"/>
-        <source>Used for storing covers in the game grid/Big Picture UIs.</source>
-        <translation>ゲームグリッド/大画面 UI に表示するカバー画像の保存に使用します。</translation>
-    </message>
-    <message>
-        <location filename="../foldersettingswidget.ui" line="149"/>
+        <location filename="../foldersettingswidget.ui" line="109"/>
         <source>Screenshots Directory</source>
         <translation>スクリーンショットディレクトリ</translation>
     </message>
     <message>
-        <location filename="../foldersettingswidget.ui" line="162"/>
+        <location filename="../foldersettingswidget.ui" line="122"/>
         <source>Used for screenshots.</source>
         <translation>スクリーンショットの保存に使用します。</translation>
     </message>
     <message>
-        <location filename="../foldersettingswidget.ui" line="189"/>
+        <location filename="../foldersettingswidget.ui" line="149"/>
         <source>Videos Directory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../foldersettingswidget.ui" line="202"/>
+        <location filename="../foldersettingswidget.ui" line="162"/>
         <source>Used for media capture, regardless of whether audio and/or video is enabled.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../foldersettingswidget.ui" line="109"/>
+        <location filename="../foldersettingswidget.ui" line="69"/>
         <source>Save States Directory</source>
         <translation>ステートセーブディレクトリ</translation>
     </message>
     <message>
-        <location filename="../foldersettingswidget.ui" line="139"/>
+        <location filename="../foldersettingswidget.ui" line="99"/>
         <source>Used for storing save states.</source>
         <translation>ステートセーブの保存に使用します。</translation>
     </message>
     <message>
-        <location filename="../foldersettingswidget.cpp" line="17"/>
+        <location filename="../foldersettingswidget.cpp" line="19"/>
         <source>Select Cache Directory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../foldersettingswidget.cpp" line="20"/>
-        <source>Select Covers Directory</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../foldersettingswidget.cpp" line="24"/>
+        <location filename="../foldersettingswidget.cpp" line="22"/>
         <source>Select Save States Directory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../foldersettingswidget.cpp" line="27"/>
+        <location filename="../foldersettingswidget.cpp" line="25"/>
         <source>Select Screenshots Directory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../foldersettingswidget.cpp" line="29"/>
+        <location filename="../foldersettingswidget.cpp" line="27"/>
         <source>Select Videos Directory</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3704,84 +3632,69 @@ Do you want to %1 anyway?</source>
 <context>
     <name>GameListModel</name>
     <message>
-        <location filename="../gamelistmodel.cpp" line="429"/>
+        <location filename="../gamelistmodel.cpp" line="235"/>
         <source>Unknown</source>
         <translation>不明</translation>
     </message>
     <message>
-        <location filename="../gamelistmodel.cpp" line="779"/>
+        <location filename="../gamelistmodel.cpp" line="505"/>
         <source>Icon</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../gamelistmodel.cpp" line="780"/>
+        <location filename="../gamelistmodel.cpp" line="506"/>
         <source>Serial</source>
         <translation>シリアル番号</translation>
     </message>
     <message>
-        <location filename="../gamelistmodel.cpp" line="781"/>
+        <location filename="../gamelistmodel.cpp" line="507"/>
         <source>Title</source>
         <translation>ゲーム名</translation>
     </message>
     <message>
-        <location filename="../gamelistmodel.cpp" line="782"/>
+        <location filename="../gamelistmodel.cpp" line="508"/>
         <source>File Title</source>
         <translation>ファイル名</translation>
     </message>
     <message>
-        <location filename="../gamelistmodel.cpp" line="783"/>
+        <location filename="../gamelistmodel.cpp" line="509"/>
         <source>Developer</source>
         <translation>開発元</translation>
     </message>
     <message>
-        <location filename="../gamelistmodel.cpp" line="784"/>
+        <location filename="../gamelistmodel.cpp" line="510"/>
         <source>Publisher</source>
         <translation>販売元</translation>
     </message>
     <message>
-        <location filename="../gamelistmodel.cpp" line="785"/>
+        <location filename="../gamelistmodel.cpp" line="511"/>
         <source>Genre</source>
         <translation>ジャンル</translation>
     </message>
     <message>
-        <location filename="../gamelistmodel.cpp" line="786"/>
+        <location filename="../gamelistmodel.cpp" line="512"/>
         <source>Year</source>
         <translation>発売年</translation>
     </message>
     <message>
-        <location filename="../gamelistmodel.cpp" line="787"/>
+        <location filename="../gamelistmodel.cpp" line="513"/>
         <source>Players</source>
         <translation>同時プレイ人数</translation>
     </message>
     <message>
-        <location filename="../gamelistmodel.cpp" line="788"/>
-        <source>Time Played</source>
-        <translation>プレイ時間</translation>
-    </message>
-    <message>
-        <location filename="../gamelistmodel.cpp" line="789"/>
-        <source>Last Played</source>
-        <translation>最後にプレイした日</translation>
-    </message>
-    <message>
-        <location filename="../gamelistmodel.cpp" line="790"/>
+        <location filename="../gamelistmodel.cpp" line="514"/>
         <source>Size</source>
         <translation>サイズ</translation>
     </message>
     <message>
-        <location filename="../gamelistmodel.cpp" line="791"/>
+        <location filename="../gamelistmodel.cpp" line="515"/>
         <source>Raw Size</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../gamelistmodel.cpp" line="792"/>
+        <location filename="../gamelistmodel.cpp" line="516"/>
         <source>Region</source>
         <translation>リージョン</translation>
-    </message>
-    <message>
-        <location filename="../gamelistmodel.cpp" line="793"/>
-        <source>Compatibility</source>
-        <translation>互換性</translation>
     </message>
 </context>
 <context>
@@ -3799,7 +3712,7 @@ Do you want to %1 anyway?</source>
     <message>
         <location filename="../gamelistsettingswidget.ui" line="76"/>
         <location filename="../gamelistsettingswidget.ui" line="171"/>
-        <location filename="../gamelistsettingswidget.cpp" line="184"/>
+        <location filename="../gamelistsettingswidget.cpp" line="185"/>
         <source>Remove</source>
         <translation>削除</translation>
     </message>
@@ -3871,44 +3784,6 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <location filename="../gamelistsettingswidget.cpp" line="247"/>
         <source>Select Directory</source>
         <translation>ディレクトリ選択</translation>
-    </message>
-</context>
-<context>
-    <name>GameListWidget</name>
-    <message>
-        <location filename="../gamelistwidget.ui" line="57"/>
-        <source>Game List</source>
-        <translation>ゲームリスト</translation>
-    </message>
-    <message>
-        <location filename="../gamelistwidget.ui" line="80"/>
-        <source>Game Grid</source>
-        <translation>ゲームグリッド</translation>
-    </message>
-    <message>
-        <location filename="../gamelistwidget.ui" line="103"/>
-        <source>Merge Multi-Disc Games</source>
-        <translation>マルチディスクゲームを統合する</translation>
-    </message>
-    <message>
-        <location filename="../gamelistwidget.ui" line="126"/>
-        <source>Show Titles</source>
-        <translation>ゲーム名を表示</translation>
-    </message>
-    <message>
-        <location filename="../gamelistwidget.ui" line="189"/>
-        <source>All Types</source>
-        <translation>すべての種類</translation>
-    </message>
-    <message>
-        <location filename="../gamelistwidget.ui" line="202"/>
-        <source>All Regions</source>
-        <translation>すべてのリージョン</translation>
-    </message>
-    <message>
-        <location filename="../gamelistwidget.ui" line="220"/>
-        <source>Search...</source>
-        <translation>検索...</translation>
     </message>
 </context>
 <context>
@@ -4010,11 +3885,6 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.ui" line="306"/>
-        <source>Comments</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../gamesummarywidget.ui" line="269"/>
         <source>Type:</source>
         <translation>種類:</translation>
@@ -4025,110 +3895,100 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>ゲーム名:</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.ui" line="290"/>
-        <source>Compatibility:</source>
-        <translation>互換性:</translation>
-    </message>
-    <message>
-        <location filename="../gamesummarywidget.cpp" line="86"/>
-        <location filename="../gamesummarywidget.cpp" line="96"/>
-        <location filename="../gamesummarywidget.cpp" line="123"/>
+        <location filename="../gamesummarywidget.cpp" line="78"/>
+        <location filename="../gamesummarywidget.cpp" line="88"/>
+        <location filename="../gamesummarywidget.cpp" line="115"/>
+        <location filename="../gamesummarywidget.cpp" line="131"/>
+        <location filename="../gamesummarywidget.cpp" line="136"/>
+        <location filename="../gamesummarywidget.cpp" line="137"/>
+        <location filename="../gamesummarywidget.cpp" line="138"/>
         <location filename="../gamesummarywidget.cpp" line="139"/>
-        <location filename="../gamesummarywidget.cpp" line="146"/>
-        <location filename="../gamesummarywidget.cpp" line="147"/>
-        <location filename="../gamesummarywidget.cpp" line="148"/>
-        <location filename="../gamesummarywidget.cpp" line="149"/>
-        <location filename="../gamesummarywidget.cpp" line="150"/>
+        <location filename="../gamesummarywidget.cpp" line="140"/>
         <source>Unknown</source>
         <translation>不明</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="88"/>
+        <location filename="../gamesummarywidget.cpp" line="80"/>
         <source>%1 (Published by %2)</source>
         <translation>%1 (販売元: %2)</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="94"/>
+        <location filename="../gamesummarywidget.cpp" line="86"/>
         <source>Published by %1</source>
         <translation>販売元 %1</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="101"/>
+        <location filename="../gamesummarywidget.cpp" line="93"/>
         <source>Released %1</source>
         <translation>発売日 %1</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="107"/>
+        <location filename="../gamesummarywidget.cpp" line="99"/>
         <source>%1-%2 players</source>
         <translation>プレイヤー %1-%2 人</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="109"/>
+        <location filename="../gamesummarywidget.cpp" line="101"/>
         <source>%1 players</source>
         <translation>プレイヤー %1 人</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="116"/>
+        <location filename="../gamesummarywidget.cpp" line="108"/>
         <source>%1-%2 memory card blocks</source>
         <translation>メモリーカード %1-%2 ブロック</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="118"/>
+        <location filename="../gamesummarywidget.cpp" line="110"/>
         <source>%1 memory card blocks</source>
         <translation>メモリーカード %1 ブロック</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="162"/>
+        <location filename="../gamesummarywidget.cpp" line="150"/>
         <source>Use Global Settings</source>
         <translation>グローバル設定を使用</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="199"/>
+        <location filename="../gamesummarywidget.cpp" line="187"/>
         <source>%1 [%2]</source>
         <translation type="unfinished">%1 [%2]</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="253"/>
+        <location filename="../gamesummarywidget.cpp" line="241"/>
         <source>Track %1</source>
         <translation>トラック %1</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="261"/>
+        <location filename="../gamesummarywidget.cpp" line="249"/>
         <source>&lt;not computed&gt;</source>
         <translation>&lt;未計算&gt;</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="274"/>
-        <source>Compatibility Report</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../gamesummarywidget.cpp" line="309"/>
+        <location filename="../gamesummarywidget.cpp" line="277"/>
         <source>Error</source>
         <translation>エラー</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="309"/>
+        <location filename="../gamesummarywidget.cpp" line="277"/>
         <source>Failed to open CD image for hashing.</source>
         <translation>ハッシュ計算時に CD イメージを開くことができませんでした。</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="408"/>
+        <location filename="../gamesummarywidget.cpp" line="376"/>
         <source>Revision: %1</source>
         <translation>リビジョン: %1</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="408"/>
+        <location filename="../gamesummarywidget.cpp" line="376"/>
         <source>N/A</source>
         <translation>なし</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="413"/>
+        <location filename="../gamesummarywidget.cpp" line="381"/>
         <source>Serial Mismatch: %1 vs %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="453"/>
+        <location filename="../gamesummarywidget.cpp" line="421"/>
         <source>Search on Redump.org</source>
         <translation>Redump.org で検索</translation>
     </message>
@@ -5821,72 +5681,72 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>セーブ(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="131"/>
+        <location filename="../logwindow.cpp" line="129"/>
         <source>Cl&amp;ose</source>
         <translation>閉じる(&amp;O)</translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="134"/>
+        <location filename="../logwindow.cpp" line="132"/>
         <source>&amp;Settings</source>
         <translation>設定(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="136"/>
+        <location filename="../logwindow.cpp" line="134"/>
         <source>Log To &amp;System Console</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="140"/>
+        <location filename="../logwindow.cpp" line="138"/>
         <source>Log To &amp;Debug Console</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="144"/>
+        <location filename="../logwindow.cpp" line="142"/>
         <source>Log To &amp;File</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="150"/>
+        <location filename="../logwindow.cpp" line="146"/>
         <source>Attach To &amp;Main Window</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="154"/>
+        <location filename="../logwindow.cpp" line="150"/>
         <source>Show &amp;Timestamps</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="160"/>
+        <location filename="../logwindow.cpp" line="154"/>
         <source>&amp;Log Level</source>
         <translation type="unfinished">ログレベル(&amp;L)</translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="169"/>
+        <location filename="../logwindow.cpp" line="163"/>
         <source>&amp;Filters</source>
         <translation>フィルター(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="255"/>
+        <location filename="../logwindow.cpp" line="249"/>
         <source>Select Log File</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="255"/>
+        <location filename="../logwindow.cpp" line="249"/>
         <source>Log Files (*.txt)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="262"/>
+        <location filename="../logwindow.cpp" line="256"/>
         <source>Error</source>
         <translation type="unfinished">エラー</translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="262"/>
+        <location filename="../logwindow.cpp" line="256"/>
         <source>Failed to open file for writing.</source>
         <translation type="unfinished">書き込みのためのファイルを開けませんでした。</translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="269"/>
+        <location filename="../logwindow.cpp" line="263"/>
         <source>Log was written to %1.
 </source>
         <translation type="unfinished"></translation>
@@ -5939,237 +5799,160 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <location filename="../mainwindow.ui" line="42"/>
-        <location filename="../mainwindow.cpp" line="1174"/>
-        <location filename="../mainwindow.cpp" line="1384"/>
+        <location filename="../mainwindow.cpp" line="1169"/>
+        <location filename="../mainwindow.cpp" line="1355"/>
         <source>Change Disc</source>
         <translation>ディスク交換</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="56"/>
-        <location filename="../mainwindow.ui" line="460"/>
+        <location filename="../mainwindow.ui" line="55"/>
         <source>Cheats</source>
         <translation>チート</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="64"/>
-        <location filename="../mainwindow.cpp" line="708"/>
-        <location filename="../mainwindow.cpp" line="1045"/>
+        <location filename="../mainwindow.ui" line="63"/>
+        <location filename="../mainwindow.cpp" line="706"/>
+        <location filename="../mainwindow.cpp" line="1040"/>
         <source>Load State</source>
         <translation>ステートロード</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="72"/>
+        <location filename="../mainwindow.ui" line="71"/>
         <source>Save State</source>
         <translation>ステートセーブ</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="100"/>
+        <location filename="../mainwindow.ui" line="88"/>
         <source>S&amp;ettings</source>
         <translation>設定(&amp;E)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="125"/>
+        <location filename="../mainwindow.ui" line="96"/>
         <source>&amp;Help</source>
         <translation>ヘルプ(&amp;H)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="133"/>
+        <location filename="../mainwindow.ui" line="104"/>
         <source>&amp;Debug</source>
         <translation>デバッグ(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="137"/>
+        <location filename="../mainwindow.ui" line="108"/>
         <source>Switch GPU Renderer</source>
         <translation>GPU レンダラーの切り替え</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="142"/>
+        <location filename="../mainwindow.ui" line="113"/>
         <source>Switch CPU Emulation Mode</source>
         <translation>CPU エミュレーションモードの切り替え</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="175"/>
+        <location filename="../mainwindow.ui" line="142"/>
         <source>&amp;View</source>
         <translation>表示(&amp;V)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="201"/>
+        <location filename="../mainwindow.ui" line="161"/>
         <source>&amp;Tools</source>
         <translation>ツール(&amp;T)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="221"/>
+        <location filename="../mainwindow.ui" line="177"/>
         <source>toolBar</source>
         <translation>ツールバー</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="352"/>
-        <source>B&amp;IOS</source>
-        <translation>BIOS(&amp;I)</translation>
+        <location filename="../mainwindow.ui" line="258"/>
+        <source>Quick &amp;load</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="360"/>
-        <source>C&amp;onsole</source>
-        <translation>コンソール(&amp;O)</translation>
+        <location filename="../mainwindow.ui" line="266"/>
+        <source>Quick &amp;save</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="368"/>
-        <source>E&amp;mulation</source>
-        <translation>エミュレーション(&amp;M)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="376"/>
+        <location filename="../mainwindow.ui" line="274"/>
         <source>&amp;Controllers</source>
         <translation>コントローラー(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="384"/>
-        <source>&amp;Hotkeys</source>
-        <translation>ホットキー(&amp;H)</translation>
+        <location filename="../mainwindow.ui" line="295"/>
+        <source>View Third-Party notices...</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="834"/>
+        <location filename="../mainwindow.ui" line="559"/>
         <source>Show Game Icons (List View)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="842"/>
+        <location filename="../mainwindow.ui" line="567"/>
         <source>Media Ca&amp;pture</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="400"/>
-        <source>&amp;Post-Processing</source>
-        <translation>ポストプロセス(&amp;P)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="468"/>
-        <source>Audio</source>
-        <translation>オーディオ</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="476"/>
-        <source>Folders</source>
-        <translation>フォルダ</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="484"/>
-        <source>Game List</source>
-        <translation>ゲームリスト</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="500"/>
-        <source>Advanced</source>
-        <translation>高度な設定</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="516"/>
-        <location filename="../mainwindow.ui" line="527"/>
-        <source>&amp;Settings</source>
-        <translation>設定(&amp;S)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="618"/>
+        <location filename="../mainwindow.ui" line="420"/>
         <source>Show CD-ROM State</source>
         <translation>CDROM の状態を表示</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="666"/>
-        <source>&amp;Memory Cards</source>
-        <translation>メモリーカード(&amp;M)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="731"/>
+        <location filename="../mainwindow.ui" line="509"/>
         <source>Memory &amp;Card Editor</source>
         <translation>メモリーカードエディタ(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="763"/>
+        <location filename="../mainwindow.ui" line="533"/>
         <source>Merge Multi-Disc Games</source>
         <translation>マルチディスクゲームを統合する</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="790"/>
-        <source>Ctrl+-</source>
-        <translation>Ctrl+-</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="800"/>
+        <location filename="../mainwindow.ui" line="538"/>
         <source>Open Memory Card Directory...</source>
         <translation>メモリーカードディレクトリを開く...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="805"/>
+        <location filename="../mainwindow.ui" line="543"/>
         <source>Open Data Directory...</source>
         <translation>データディレクトリを開く...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="269"/>
+        <location filename="../mainwindow.ui" line="215"/>
         <source>Start &amp;Disc...</source>
         <translation>ディスク起動(&amp;D)...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="277"/>
+        <location filename="../mainwindow.ui" line="223"/>
         <source>Start &amp;BIOS</source>
         <translation>BIOS 起動(&amp;B)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="285"/>
-        <source>&amp;Scan For New Games</source>
-        <translation>新規ゲームをスキャン(&amp;S)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="293"/>
-        <source>&amp;Rescan All Games</source>
-        <translation>すべてのゲームを再スキャン(&amp;R)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="301"/>
+        <location filename="../mainwindow.ui" line="231"/>
         <source>Power &amp;Off</source>
         <translation>電源オフ(&amp;O)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="309"/>
+        <location filename="../mainwindow.ui" line="239"/>
         <source>&amp;Reset</source>
         <translation>リセット(&amp;R)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="320"/>
+        <location filename="../mainwindow.ui" line="250"/>
         <source>&amp;Pause</source>
         <translation>一時停止(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="328"/>
-        <source>&amp;Load State</source>
-        <translation>ステートロード(&amp;L)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="336"/>
-        <source>&amp;Save State</source>
-        <translation>ステートセーブ(&amp;S)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="344"/>
-        <source>E&amp;xit</source>
-        <translation>終了(&amp;X)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="408"/>
+        <location filename="../mainwindow.ui" line="282"/>
         <source>Fullscreen</source>
         <translation>フルスクリーン</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="413"/>
+        <location filename="../mainwindow.ui" line="287"/>
         <source>Resolution Scale</source>
         <translation>解像度スケール</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="444"/>
-        <source>Change Disc...</source>
-        <translation>ディスク交換...</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="452"/>
+        <location filename="../mainwindow.ui" line="321"/>
         <source>Cheats...</source>
         <translation>チート...</translation>
     </message>
@@ -6179,244 +5962,179 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>システム(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="147"/>
+        <location filename="../mainwindow.ui" line="118"/>
         <source>Switch Crop Mode</source>
         <translation>トリミングモードの切り替え</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="179"/>
+        <location filename="../mainwindow.ui" line="146"/>
         <source>&amp;Window Size</source>
         <translation>ウィンドウサイズ(&amp;W)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="261"/>
+        <location filename="../mainwindow.ui" line="207"/>
         <source>Start &amp;File...</source>
         <translation>イメージ起動(&amp;F)...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="392"/>
-        <source>&amp;Graphics</source>
-        <translation>グラフィック(&amp;G)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="418"/>
-        <source>View Third-Party Notices...</source>
-        <translation type="unfinished">サードパーティーの通知を見る...</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="427"/>
+        <location filename="../mainwindow.ui" line="304"/>
         <source>About &amp;Qt...</source>
         <translation>Qt について(&amp;Q)...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="436"/>
+        <location filename="../mainwindow.ui" line="313"/>
         <source>&amp;About AudeStation...</source>
         <translation>AudeStation について(&amp;A)...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="492"/>
-        <source>&amp;Interface</source>
-        <translation>インターフェース(&amp;I)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="508"/>
-        <source>Add Game Directory...</source>
-        <translation>ゲームディレクトリを追加...</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="535"/>
+        <location filename="../mainwindow.ui" line="337"/>
         <source>From File...</source>
         <translation>ファイルから...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="540"/>
+        <location filename="../mainwindow.ui" line="342"/>
         <source>From Device...</source>
         <translation>光学ドライブから...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="545"/>
+        <location filename="../mainwindow.ui" line="347"/>
         <source>From Game List...</source>
         <translation>ゲームリストから...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="550"/>
+        <location filename="../mainwindow.ui" line="352"/>
         <source>Remove Disc</source>
         <translation>ディスク取り出し</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="555"/>
+        <location filename="../mainwindow.ui" line="357"/>
         <source>Resume State</source>
         <translation>状態を再開</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="563"/>
+        <location filename="../mainwindow.ui" line="365"/>
         <source>Show VRAM</source>
         <translation>VRAM を表示</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="571"/>
+        <location filename="../mainwindow.ui" line="373"/>
         <source>Dump CPU to VRAM Copies</source>
         <translation>CPU から VRAM へのコピーをダンプ</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="579"/>
+        <location filename="../mainwindow.ui" line="381"/>
         <source>Dump VRAM to CPU Copies</source>
         <translation>VRAM から CPU へのコピーをダンプ</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="587"/>
+        <location filename="../mainwindow.ui" line="389"/>
         <source>Disable All Enhancements</source>
         <translation>すべての拡張機能を無効化</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="592"/>
+        <location filename="../mainwindow.ui" line="394"/>
         <source>Dump RAM...</source>
         <translation>RAM ダンプ...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="597"/>
+        <location filename="../mainwindow.ui" line="399"/>
         <source>Dump VRAM...</source>
         <translation>VRAM ダンプ...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="602"/>
+        <location filename="../mainwindow.ui" line="404"/>
         <source>Dump SPU RAM...</source>
         <translation>SPU RAM ダンプ...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="610"/>
+        <location filename="../mainwindow.ui" line="412"/>
         <source>Show GPU State</source>
         <translation>GPU の状態を表示</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="626"/>
+        <location filename="../mainwindow.ui" line="428"/>
         <source>Show SPU State</source>
         <translation>SPU の状態を表示</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="634"/>
+        <location filename="../mainwindow.ui" line="436"/>
         <source>Show Timers State</source>
         <translation>タイマーの状態を表示</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="642"/>
+        <location filename="../mainwindow.ui" line="444"/>
         <source>Show MDEC State</source>
         <translation>MDEC の状態を表示</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="650"/>
+        <location filename="../mainwindow.ui" line="452"/>
         <source>Show DMA State</source>
         <translation>DMA の状態を表示</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="658"/>
+        <location filename="../mainwindow.ui" line="460"/>
         <source>&amp;Screenshot</source>
         <translation>スクリーンショット(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="674"/>
-        <location filename="../mainwindow.cpp" line="705"/>
+        <location filename="../mainwindow.ui" line="468"/>
+        <location filename="../mainwindow.cpp" line="703"/>
         <source>Resume</source>
         <translation>再開</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="677"/>
+        <location filename="../mainwindow.ui" line="471"/>
         <source>Resumes the last save state created.</source>
         <translation>最後に保存されたステートセーブで再開します。</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="688"/>
+        <location filename="../mainwindow.ui" line="482"/>
         <source>&amp;Toolbar</source>
         <translation>ツールバー(&amp;T)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="699"/>
+        <location filename="../mainwindow.ui" line="493"/>
         <source>&amp;Status Bar</source>
         <translation>ステータスバー(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="707"/>
-        <source>Game &amp;List</source>
-        <translation>ゲームリスト(&amp;L)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="726"/>
+        <location filename="../mainwindow.ui" line="504"/>
         <source>Game &amp;Properties</source>
         <translation>ゲームプロパティ(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="823"/>
+        <location filename="../mainwindow.ui" line="548"/>
         <source>Memory &amp;Scanner</source>
         <translation>メモリ検索(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="736"/>
+        <location filename="../mainwindow.ui" line="514"/>
         <source>CPU D&amp;ebugger</source>
         <translation>CPU デバッガ(&amp;E)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="744"/>
+        <location filename="../mainwindow.ui" line="329"/>
+        <source>&amp;AudeStation Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.ui" line="522"/>
         <source>Enable GDB Server</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="752"/>
-        <source>Game &amp;Grid</source>
-        <translation>ゲームグリッド(&amp;G)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="774"/>
-        <source>Show Titles (Grid View)</source>
-        <translation>ゲーム名表示 (グリッドビュー)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="782"/>
-        <source>Ctrl++</source>
-        <translation>Ctrl++</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="787"/>
-        <source>Zoom &amp;Out (Grid View)</source>
-        <translation>ズームアウト (グリッドビュー)(&amp;O)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="813"/>
-        <source>Power Off &amp;Without Saving</source>
-        <translation>保存せずに電源オフ(&amp;W)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="818"/>
-        <source>Cover Downloader</source>
-        <translation>カバーダウンローダー</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="779"/>
-        <source>Zoom &amp;In (Grid View)</source>
-        <translation>ズームイン (グリッドビュー)(&amp;I)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="795"/>
-        <source>Refresh &amp;Covers (Grid View)</source>
-        <translation>カバーの更新 (グリッドビュー)(&amp;C)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="715"/>
-        <source>System &amp;Display</source>
-        <translation>システム表示(&amp;D)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="573"/>
-        <location filename="../mainwindow.cpp" line="1159"/>
+        <location filename="../mainwindow.cpp" line="571"/>
+        <location filename="../mainwindow.cpp" line="1154"/>
         <source>Select Disc Image</source>
         <translation>ディスクイメージを選択</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1144"/>
+        <location filename="../mainwindow.cpp" line="1139"/>
         <source>Start Disc</source>
         <translation>ディスク起動</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="588"/>
+        <location filename="../mainwindow.cpp" line="586"/>
         <source>Could not find any CD-ROM devices. Please ensure you have a CD-ROM drive connected and sufficient permissions to access it.</source>
         <translation>CD-ROM デバイスが見つかりませんでした。CD-ROM ドライブが接続されており、&lt;br&gt;それにアクセスするための十分な権限があることを確認してください。</translation>
     </message>
@@ -6427,9 +6145,9 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="217"/>
-        <location filename="../mainwindow.cpp" line="934"/>
-        <location filename="../mainwindow.cpp" line="1065"/>
-        <location filename="../mainwindow.cpp" line="1299"/>
+        <location filename="../mainwindow.cpp" line="930"/>
+        <location filename="../mainwindow.cpp" line="1060"/>
+        <location filename="../mainwindow.cpp" line="1276"/>
         <source>Error</source>
         <translation>エラー</translation>
     </message>
@@ -6439,49 +6157,49 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>ウィジェットからウィンドウ情報を取得できませんでした</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="465"/>
+        <location filename="../mainwindow.cpp" line="463"/>
         <source>Paused</source>
         <translation>一時停止中</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="602"/>
+        <location filename="../mainwindow.cpp" line="600"/>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="606"/>
+        <location filename="../mainwindow.cpp" line="604"/>
         <source>Select disc drive:</source>
         <translation>ディスクドライブを選択:</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="727"/>
+        <location filename="../mainwindow.cpp" line="725"/>
         <source>Resume (%1)</source>
         <translation>再開 (%1)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="734"/>
-        <location filename="../mainwindow.cpp" line="816"/>
-        <location filename="../mainwindow.cpp" line="850"/>
+        <location filename="../mainwindow.cpp" line="732"/>
+        <location filename="../mainwindow.cpp" line="813"/>
+        <location filename="../mainwindow.cpp" line="846"/>
         <source>Game Save %1 (%2)</source>
         <translation>ゲームセーブ %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="743"/>
+        <location filename="../mainwindow.cpp" line="741"/>
         <source>Edit Memory Cards...</source>
         <translation>メモリーカードを編集...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="755"/>
+        <location filename="../mainwindow.cpp" line="753"/>
         <source>Delete Save States...</source>
         <translation>ステートセーブを削除...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="761"/>
+        <location filename="../mainwindow.cpp" line="759"/>
         <source>Confirm Save State Deletion</source>
         <translation>ステートセーブ削除の確認</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="762"/>
+        <location filename="../mainwindow.cpp" line="760"/>
         <source>Are you sure you want to delete all save states for %1?
 
 The saves will not be recoverable.</source>
@@ -6490,75 +6208,75 @@ The saves will not be recoverable.</source>
 元に戻すことはできません。</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="800"/>
+        <location filename="../mainwindow.cpp" line="798"/>
         <source>Load From File...</source>
         <translation>ファイルからロード...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="802"/>
-        <location filename="../mainwindow.cpp" line="839"/>
+        <location filename="../mainwindow.cpp" line="800"/>
+        <location filename="../mainwindow.cpp" line="836"/>
         <source>Select Save State File</source>
         <translation>ステートセーブファイルを選択</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="802"/>
-        <location filename="../mainwindow.cpp" line="839"/>
+        <location filename="../mainwindow.cpp" line="800"/>
+        <location filename="../mainwindow.cpp" line="836"/>
         <source>Save States (*.sav)</source>
         <translation>ステートセーブ (*.sav)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="808"/>
+        <location filename="../mainwindow.cpp" line="806"/>
         <source>Undo Load State</source>
         <translation>ステートロード前に戻す(Undo)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="816"/>
-        <location filename="../mainwindow.cpp" line="850"/>
+        <location filename="../mainwindow.cpp" line="813"/>
+        <location filename="../mainwindow.cpp" line="846"/>
         <source>Game Save %1 (Empty)</source>
         <translation>ゲームセーブ %1 (空)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="834"/>
+        <location filename="../mainwindow.cpp" line="831"/>
         <source>Save To File...</source>
         <translation>ファイルにセーブ...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="906"/>
+        <location filename="../mainwindow.cpp" line="902"/>
         <source>Enable Cheats</source>
         <translation>チートを有効化</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="914"/>
+        <location filename="../mainwindow.cpp" line="910"/>
         <source>Enable For All Games</source>
         <translation>全てのゲームに対し有効化</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="915"/>
+        <location filename="../mainwindow.cpp" line="911"/>
         <source>Enable For This Game</source>
         <translation>このゲームに対し有効化</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="934"/>
+        <location filename="../mainwindow.cpp" line="930"/>
         <source>Failed to enable cheats for %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="959"/>
+        <location filename="../mainwindow.cpp" line="954"/>
         <source>&amp;Enabled Cheats</source>
         <translation>チート有効化(&amp;E)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="961"/>
+        <location filename="../mainwindow.cpp" line="956"/>
         <source>&amp;Apply Cheats</source>
         <translation>チート適用(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1039"/>
+        <location filename="../mainwindow.cpp" line="1034"/>
         <source>Load Resume State</source>
         <translation>ステートセーブからの再開</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1041"/>
+        <location filename="../mainwindow.cpp" line="1036"/>
         <source>A resume save state was found for this game, saved at:
 
 %1.
@@ -6571,250 +6289,177 @@ Do you want to load this state, or start from a fresh boot?</source>
 このステートセーブをロードしますか、それとも新規に起動しますか?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1046"/>
+        <location filename="../mainwindow.cpp" line="1041"/>
         <source>Fresh Boot</source>
         <translation>新規に起動</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1047"/>
+        <location filename="../mainwindow.cpp" line="1042"/>
         <source>Delete And Boot</source>
         <translation>削除して起動</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1066"/>
+        <location filename="../mainwindow.cpp" line="1061"/>
         <source>Failed to delete save state file &apos;%1&apos;.</source>
         <translation>ステートセーブファイル &apos;%1&apos; を削除できませんでした。</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1122"/>
+        <location filename="../mainwindow.cpp" line="1117"/>
         <source>Confirm Disc Change</source>
         <translation>ディスク交換の確認</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1123"/>
+        <location filename="../mainwindow.cpp" line="1118"/>
         <source>Do you want to swap discs or boot the new image (via system reset)?</source>
         <translation>ディスクを交換しますか、それとも新しいイメージを(システムリセットして)起動しますか?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1125"/>
+        <location filename="../mainwindow.cpp" line="1120"/>
         <source>Swap Disc</source>
         <translation>ディスク交換</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1126"/>
+        <location filename="../mainwindow.cpp" line="1121"/>
         <source>Reset</source>
         <translation>リセット</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2427"/>
+        <location filename="../mainwindow.cpp" line="2288"/>
         <source>Failed to create memory card &apos;%1&apos;: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2491"/>
+        <location filename="../mainwindow.cpp" line="2343"/>
         <source>%1 Files (*.%2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2495"/>
+        <location filename="../mainwindow.cpp" line="2347"/>
         <source>Media Capture</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="917"/>
-        <location filename="../mainwindow.cpp" line="1127"/>
+        <location filename="../mainwindow.cpp" line="913"/>
+        <location filename="../mainwindow.cpp" line="1122"/>
         <source>Cancel</source>
         <translation>キャンセル</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="950"/>
+        <location filename="../mainwindow.cpp" line="946"/>
         <source>Cheat Manager</source>
         <translation>チートマネージャ</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1299"/>
+        <location filename="../mainwindow.cpp" line="1276"/>
         <source>You must select a disc to change discs.</source>
         <translation>ディスクを変更するには、ディスクを選択する必要があります。</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1337"/>
-        <location filename="../mainwindow.cpp" line="1401"/>
+        <location filename="../mainwindow.cpp" line="1314"/>
+        <location filename="../mainwindow.cpp" line="1367"/>
         <source>Properties...</source>
         <translation>プロパティ...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1341"/>
+        <location filename="../mainwindow.cpp" line="1318"/>
         <source>Open Containing Directory...</source>
         <translation>ファイルがある場所を開く...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1346"/>
-        <location filename="../mainwindow.cpp" line="1412"/>
-        <source>Set Cover Image...</source>
-        <translation>カバーイメージ画像を設定...</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="1356"/>
+        <location filename="../mainwindow.cpp" line="1327"/>
         <source>Default Boot</source>
         <translation>デフォルト起動</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1359"/>
+        <location filename="../mainwindow.cpp" line="1330"/>
         <source>Fast Boot</source>
         <translation>高速ブート (BIOS スキップ)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1365"/>
+        <location filename="../mainwindow.cpp" line="1336"/>
         <source>Full Boot</source>
         <translation>フルブート</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1373"/>
+        <location filename="../mainwindow.cpp" line="1344"/>
         <source>Boot and Debug</source>
         <translation>起動とデバッグ</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1393"/>
+        <location filename="../mainwindow.cpp" line="1362"/>
         <source>Exclude From List</source>
         <translation>リストから除外 (除外パスに追加)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1396"/>
-        <source>Reset Play Time</source>
-        <translation>プレイ時間をリセット</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="1421"/>
+        <location filename="../mainwindow.cpp" line="1380"/>
         <source>Select Disc</source>
         <translation>ディスクを選択</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1427"/>
+        <location filename="../mainwindow.cpp" line="1384"/>
         <source>Add Search Directory...</source>
         <translation>検索ディレクトリを追加...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1436"/>
-        <source>Select Cover Image</source>
-        <translation>カバーイメージ画像を選択</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="1454"/>
-        <source>Cover Already Exists</source>
-        <translation>カバーはすでに存在します</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="1455"/>
-        <source>A cover image for this game already exists, do you wish to replace it?</source>
-        <translation>このゲームのカバー画像はすでに存在しますが、置き換えますか？</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="1450"/>
-        <location filename="../mainwindow.cpp" line="1464"/>
-        <location filename="../mainwindow.cpp" line="1469"/>
-        <location filename="../mainwindow.cpp" line="1474"/>
-        <source>Copy Error</source>
-        <translation>コピーエラー</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="1436"/>
-        <source>All Cover Image Types (*.jpg *.jpeg *.png *.webp)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="1450"/>
-        <source>You must select a different file to the current cover image.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="1464"/>
-        <source>Failed to remove existing cover &apos;%1&apos;</source>
-        <translation>既存のカバー &apos;%1&apos;の削除に失敗しました</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="1469"/>
-        <source>Failed to copy &apos;%1&apos; to &apos;%2&apos;</source>
-        <translation>&apos;%1&apos; を &apos;%2&apos;にコピーできませんでした</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="1474"/>
-        <source>Failed to remove &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="1483"/>
-        <source>Confirm Reset</source>
-        <translation>リセットの確認</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="1484"/>
-        <source>Are you sure you want to reset the play time for &apos;%1&apos;?
-
-This action cannot be undone.</source>
-        <translation>&apos;%1&apos; のプレイ時間をリセットしてもよろしいですか？
-
-この操作は元に戻せません。</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="1604"/>
+        <location filename="../mainwindow.cpp" line="1498"/>
         <source>%1x Scale</source>
         <translation>%1x 倍</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1957"/>
-        <location filename="../mainwindow.cpp" line="1965"/>
-        <location filename="../mainwindow.cpp" line="1973"/>
+        <location filename="../mainwindow.cpp" line="1815"/>
+        <location filename="../mainwindow.cpp" line="1823"/>
+        <location filename="../mainwindow.cpp" line="1831"/>
         <source>Destination File</source>
         <translation>宛先ファイル</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1957"/>
-        <location filename="../mainwindow.cpp" line="1973"/>
+        <location filename="../mainwindow.cpp" line="1815"/>
+        <location filename="../mainwindow.cpp" line="1831"/>
         <source>Binary Files (*.bin)</source>
         <translation>バイナリファイル (*.bin)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1965"/>
+        <location filename="../mainwindow.cpp" line="1823"/>
         <source>Binary Files (*.bin);;PNG Images (*.png)</source>
         <translation>バイナリファイル (*.bin);;PNG 画像 (*.png)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2348"/>
+        <location filename="../mainwindow.cpp" line="2209"/>
         <source>Confirm Shutdown</source>
         <translation>シャットダウンの確認</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2350"/>
+        <location filename="../mainwindow.cpp" line="2211"/>
         <source>Are you sure you want to shut down the virtual machine?</source>
         <translation>コンソールをシャットダウンしてもよろしいですか?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2352"/>
+        <location filename="../mainwindow.cpp" line="2213"/>
         <source>Save State For Resume</source>
         <translation>再開用にステートセーブする</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2419"/>
-        <location filename="../mainwindow.cpp" line="2426"/>
-        <location filename="../mainwindow.cpp" line="2445"/>
-        <location filename="../mainwindow.cpp" line="2454"/>
+        <location filename="../mainwindow.cpp" line="2280"/>
+        <location filename="../mainwindow.cpp" line="2287"/>
+        <location filename="../mainwindow.cpp" line="2306"/>
+        <location filename="../mainwindow.cpp" line="2315"/>
         <source>Memory Card Not Found</source>
         <translation>メモリーカードが見つかりません</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2420"/>
+        <location filename="../mainwindow.cpp" line="2281"/>
         <source>Memory card &apos;%1&apos; does not exist. Do you want to create an empty memory card?</source>
         <translation>メモリーカード&lt;br&gt;&apos;%1&apos;&lt;br&gt;は存在しません。
 空のメモリーカードを作成しますか？</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2446"/>
-        <location filename="../mainwindow.cpp" line="2455"/>
+        <location filename="../mainwindow.cpp" line="2307"/>
+        <location filename="../mainwindow.cpp" line="2316"/>
         <source>Memory card &apos;%1&apos; could not be found. Try starting the game and saving to create it.</source>
         <translation>メモリーカード &apos;%1&apos; が見つかりませんでした。ゲームを開始し、保存(作成)してください。</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="908"/>
+        <location filename="../mainwindow.cpp" line="904"/>
         <source>Using cheats can have unpredictable effects on games, causing crashes, graphical glitches, and corrupted saves. By using the cheat manager, you agree that it is an unsupported configuration, and we will not provide you with any assistance when games break.
 
 Cheats persist through save states even after being disabled, please remember to reset/reboot the game after turning off any codes.
@@ -7676,7 +7321,7 @@ URL は次のとおりです: %1</translation>
         <translation>キャンセル</translation>
     </message>
     <message>
-        <location filename="../selectdiscdialog.cpp" line="88"/>
+        <location filename="../selectdiscdialog.cpp" line="83"/>
         <source>Select Disc for %1</source>
         <translation type="unfinished"></translation>
     </message>

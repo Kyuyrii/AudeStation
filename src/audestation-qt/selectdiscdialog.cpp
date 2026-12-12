@@ -1,5 +1,6 @@
-// SPDX-FileCopyrightText: 2019-2023 Connor McLaughlin <stenzek@gmail.com>
-// SPDX-License-Identifier: (GPL-3.0 OR CC-BY-NC-ND-4.0)
+// SPDX-FileCopyrightText: 2019-2024 Connor McLaughlin <stenzek@gmail.com>.
+// SPDX-FileCopyrightText: 2026 Kyuyrii Byakko
+// SPDX-License-Identifier: GPL-3.0-only
 
 #include "selectdiscdialog.h"
 #include "qtutils.h"
@@ -65,7 +66,6 @@ void SelectDiscDialog::populateList(const std::string& disc_set_name)
 {
   const auto lock = GameList::GetLock();
   const std::vector<const GameList::Entry*> entries = GameList::GetDiscSetMembers(disc_set_name);
-  const GameList::Entry* last_played_entry = nullptr;
 
   for (const GameList::Entry* entry : entries)
   {
@@ -74,15 +74,10 @@ void SelectDiscDialog::populateList(const std::string& disc_set_name)
     item->setIcon(0, QtUtils::GetIconForEntryType(GameList::EntryType::Disc));
     item->setText(0, QString::number(entry->disc_set_index + 1));
     item->setText(1, QtUtils::StringViewToQString(Path::GetFileName(entry->path)));
-    item->setText(2, QtUtils::StringViewToQString(GameList::FormatTimestamp(entry->last_played_time)));
     m_ui.discList->addTopLevelItem(item);
 
-    if (!last_played_entry ||
-        (entry->last_played_time > 0 && entry->last_played_time > last_played_entry->last_played_time))
-    {
-      last_played_entry = entry;
+    if (m_ui.discList->topLevelItemCount() == 1)
       m_ui.discList->setCurrentItem(item);
-    }
   }
 
   setWindowTitle(tr("Select Disc for %1").arg(QString::fromStdString(disc_set_name)));

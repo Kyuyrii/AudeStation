@@ -2680,60 +2680,6 @@ You cannot undo this action.</source>
     </message>
 </context>
 <context>
-    <name>CoverDownloadDialog</name>
-    <message>
-        <location filename="../coverdownloaddialog.cpp" line="87"/>
-        <source>Stop</source>
-        <translation>停止</translation>
-    </message>
-    <message>
-        <location filename="../coverdownloaddialog.ui" line="105"/>
-        <source>Close</source>
-        <translation>关闭</translation>
-    </message>
-    <message>
-        <location filename="../coverdownloaddialog.ui" line="95"/>
-        <location filename="../coverdownloaddialog.cpp" line="87"/>
-        <source>Start</source>
-        <translation>开始</translation>
-    </message>
-    <message>
-        <location filename="../coverdownloaddialog.cpp" line="65"/>
-        <source>Download complete.</source>
-        <translation>下载完成。</translation>
-    </message>
-    <message>
-        <location filename="../coverdownloaddialog.ui" line="73"/>
-        <source>Use Serial File Names</source>
-        <translation>使用序号文件名</translation>
-    </message>
-    <message>
-        <location filename="../coverdownloaddialog.ui" line="50"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;In the box below, specify the URLs to download covers from, with one template URL per line. The following variables are available:&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;${title}:&lt;/span&gt; Title of the game.&lt;br/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;${filetitle}:&lt;/span&gt; Name component of the game&apos;s filename.&lt;br/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;${serial}:&lt;/span&gt; Serial of the game.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Example:&lt;/span&gt; https://www.example-not-a-real-domain.com/covers/${serial}.jpg&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;在下面的框中，指定要下载封面的URL，每行一个模板URL。可用的变量如下:&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;${title}:&lt;/span&gt; 游戏标题。&lt;br/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;${filetitle}:&lt;/span&gt; 含游戏文件名的组合名称。&lt;br/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;${serial}:&lt;/span&gt; 游戏序号。&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;范例:&lt;/span&gt; https://www.example-not-a-real-domain.com/covers/${serial}.jpg&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <location filename="../coverdownloaddialog.ui" line="63"/>
-        <source>By default, the downloaded covers will be saved with the game&apos;s title. If this is not desired, you can check the &quot;Use Serial File Names&quot; box below. Using serials instead of game titles will prevent conflicts when multiple regions of the same game are used.</source>
-        <translation>默认情况下，下载的封面将以游戏标题保存。如果这不合您要求，您可以勾选下面的“使用序号文件名”框。当使用同一游戏的多个区域时，使用序号而不是游戏标题可以防止冲突。</translation>
-    </message>
-    <message>
-        <location filename="../coverdownloaddialog.ui" line="14"/>
-        <source>Download Covers</source>
-        <translation>下载封面</translation>
-    </message>
-    <message>
-        <location filename="../coverdownloaddialog.ui" line="80"/>
-        <source>Waiting to start...</source>
-        <translation>等待开始…</translation>
-    </message>
-    <message>
-        <location filename="../coverdownloaddialog.ui" line="38"/>
-        <source>AudeStation can automatically download covers for games which do not currently have a cover set. We do not host any cover images, the user must provide their own source for images.</source>
-        <translation>AudeStation可为当前没有封面集的游戏去自动下载封面。我们不托管任何封面图片，用户必须提供他们自己的图片来源。</translation>
-    </message>
-</context>
-<context>
     <name>DebuggerAddBreakpointDialog</name>
     <message>
         <location filename="../debuggeraddbreakpointdialog.ui" line="14"/>
@@ -2830,42 +2776,42 @@ You cannot undo this action.</source>
 <context>
     <name>DebuggerWindow</name>
     <message>
-        <location filename="../debuggerwindow.ui" line="264"/>
+        <location filename="../debuggerwindow.ui" line="256"/>
         <source>#</source>
         <translation>#</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="317"/>
+        <location filename="../debuggerwindow.ui" line="309"/>
         <source>F5</source>
         <translation>F5</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="359"/>
+        <location filename="../debuggerwindow.ui" line="351"/>
         <source>F9</source>
         <translation>F9</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="345"/>
+        <location filename="../debuggerwindow.ui" line="337"/>
         <source>F10</source>
         <translation>F10</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="331"/>
+        <location filename="../debuggerwindow.ui" line="323"/>
         <source>F11</source>
         <translation>F11</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="167"/>
+        <location filename="../debuggerwindow.ui" line="159"/>
         <source>RAM</source>
         <translation>内存</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="191"/>
+        <location filename="../debuggerwindow.ui" line="183"/>
         <source>BIOS</source>
         <translation>BIOS</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="184"/>
+        <location filename="../debuggerwindow.ui" line="176"/>
         <source>EXP1</source>
         <translation>EXP1</translation>
     </message>
@@ -2875,44 +2821,44 @@ You cannot undo this action.</source>
         <translation>输入内存地址:</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="289"/>
+        <location filename="../debuggerwindow.ui" line="281"/>
         <source>Stack</source>
         <translation>堆栈</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="470"/>
+        <location filename="../debuggerwindow.ui" line="462"/>
         <source>Trace</source>
         <translation>追踪</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="431"/>
+        <location filename="../debuggerwindow.ui" line="423"/>
         <source>Go To PC</source>
         <translation>转到电脑</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="428"/>
+        <location filename="../debuggerwindow.ui" line="420"/>
         <source>&amp;Go To PC</source>
         <translation>转到电脑(&amp;G)</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.cpp" line="342"/>
-        <location filename="../debuggerwindow.cpp" line="369"/>
+        <location filename="../debuggerwindow.cpp" line="340"/>
+        <location filename="../debuggerwindow.cpp" line="367"/>
         <source>Invalid search pattern. It should contain hex digits or question marks.</source>
         <translation>无效的搜索模式。它应当包含十六进制数字或问号。</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="339"/>
+        <location filename="../debuggerwindow.ui" line="331"/>
         <source>Step &amp;Over</source>
         <translation>跨越(&amp;O)</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="50"/>
-        <location filename="../debuggerwindow.ui" line="244"/>
+        <location filename="../debuggerwindow.ui" line="46"/>
+        <location filename="../debuggerwindow.ui" line="236"/>
         <source>Breakpoints</source>
         <translation>断点</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="364"/>
+        <location filename="../debuggerwindow.ui" line="356"/>
         <source>&amp;Close</source>
         <translation>关闭(&amp;C)</translation>
     </message>
@@ -2922,83 +2868,83 @@ You cannot undo this action.</source>
         <translation>调试(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="467"/>
+        <location filename="../debuggerwindow.ui" line="459"/>
         <source>&amp;Trace</source>
         <translation>追踪(&amp;T)</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="400"/>
+        <location filename="../debuggerwindow.ui" line="392"/>
         <source>&amp;Clear Breakpoints</source>
         <translation>清除断点(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="459"/>
+        <location filename="../debuggerwindow.ui" line="451"/>
         <source>Ctrl+D</source>
         <translation>Ctrl+D</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="448"/>
+        <location filename="../debuggerwindow.ui" line="440"/>
         <source>Ctrl+G</source>
         <translation>Ctrl+G</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="274"/>
+        <location filename="../debuggerwindow.ui" line="266"/>
         <source>Type</source>
         <translation>类型</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="414"/>
+        <location filename="../debuggerwindow.ui" line="406"/>
         <source>&amp;Add Breakpoint</source>
         <translation>添加断点(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="434"/>
+        <location filename="../debuggerwindow.ui" line="426"/>
         <source>Ctrl+P</source>
         <translation>Ctrl+P</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="473"/>
+        <location filename="../debuggerwindow.ui" line="465"/>
         <source>Ctrl+T</source>
         <translation>Ctrl+T</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="145"/>
+        <location filename="../debuggerwindow.ui" line="137"/>
         <source>Memory</source>
         <translation>存储器</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="216"/>
+        <location filename="../debuggerwindow.ui" line="208"/>
         <source>Search</source>
         <translation>搜索</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="356"/>
+        <location filename="../debuggerwindow.ui" line="348"/>
         <source>Toggle Breakpoint</source>
         <translation>断点开关</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.cpp" line="397"/>
+        <location filename="../debuggerwindow.cpp" line="395"/>
         <source>Pattern found at 0x%1 (passed the end of memory).</source>
         <translation>在0x%1找到了模式 (通过了内存的末端)。</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="279"/>
+        <location filename="../debuggerwindow.ui" line="271"/>
         <source>Hit Count</source>
         <translation>响应次数</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="403"/>
+        <location filename="../debuggerwindow.ui" line="395"/>
         <source>Clear Breakpoints</source>
         <translation>清除断点</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="353"/>
-        <location filename="../debuggerwindow.cpp" line="275"/>
+        <location filename="../debuggerwindow.ui" line="345"/>
+        <location filename="../debuggerwindow.cpp" line="274"/>
         <source>Toggle &amp;Breakpoint</source>
         <translation>断点开关(&amp;B)</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="442"/>
+        <location filename="../debuggerwindow.ui" line="434"/>
         <source>Go To &amp;Address</source>
         <translation>转到地址(&amp;A)</translation>
     </message>
@@ -3015,62 +2961,62 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
 此文件能达到几个GB，所以请注意固态硬盘的耐受。</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="269"/>
+        <location filename="../debuggerwindow.ui" line="261"/>
         <source>Address</source>
         <translation>地址</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="177"/>
+        <location filename="../debuggerwindow.ui" line="169"/>
         <source>Scratchpad</source>
         <translation>暂存器</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.cpp" line="381"/>
+        <location filename="../debuggerwindow.cpp" line="379"/>
         <source>Pattern not found.</source>
         <translation>没有找到模式。</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="445"/>
+        <location filename="../debuggerwindow.ui" line="437"/>
         <source>Go To Address</source>
         <translation>转到地址</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="420"/>
+        <location filename="../debuggerwindow.ui" line="412"/>
         <source>Ctrl+F9</source>
         <translation>Ctrl+F9</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.cpp" line="403"/>
+        <location filename="../debuggerwindow.cpp" line="401"/>
         <source>Pattern found at 0x%1.</source>
         <translation>在0x%1找到了模式。</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="375"/>
+        <location filename="../debuggerwindow.ui" line="367"/>
         <source>Step Out</source>
         <translation>跨出</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="92"/>
+        <location filename="../debuggerwindow.ui" line="84"/>
         <source>Disassembly</source>
         <translation>反汇编</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="62"/>
+        <location filename="../debuggerwindow.ui" line="58"/>
         <source>toolBar</source>
         <translation>工具栏</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="392"/>
+        <location filename="../debuggerwindow.ui" line="384"/>
         <source>Ctrl+F10</source>
         <translation>Ctrl+F10</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="378"/>
+        <location filename="../debuggerwindow.ui" line="370"/>
         <source>Ctrl+F11</source>
         <translation>Ctrl+F11</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="406"/>
+        <location filename="../debuggerwindow.ui" line="398"/>
         <source>Ctrl+Del</source>
         <translation>Ctrl+Del</translation>
     </message>
@@ -3080,22 +3026,22 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
         <translation>调试器</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="328"/>
+        <location filename="../debuggerwindow.ui" line="320"/>
         <source>Step Into</source>
         <translation>跨进</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="342"/>
+        <location filename="../debuggerwindow.ui" line="334"/>
         <source>Step Over</source>
         <translation>跨越</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="372"/>
+        <location filename="../debuggerwindow.ui" line="364"/>
         <source>Step O&amp;ut</source>
         <translation>跨出(&amp;U)</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="325"/>
+        <location filename="../debuggerwindow.ui" line="317"/>
         <source>&amp;Step Into</source>
         <translation>跨进(&amp;S)</translation>
     </message>
@@ -3115,58 +3061,58 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
         <translation>删除(&amp;R)</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.cpp" line="287"/>
+        <location filename="../debuggerwindow.cpp" line="285"/>
         <source>View in &amp;Dump</source>
         <translation>在转储中查看(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.cpp" line="290"/>
+        <location filename="../debuggerwindow.cpp" line="288"/>
         <source>&amp;Follow Load/Store</source>
         <translation>跟随加载/存储(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.cpp" line="661"/>
+        <location filename="../debuggerwindow.cpp" line="659"/>
         <source>Failed to add breakpoint. A breakpoint may already exist at this address.</source>
         <translation>无法添加断点。在该地址可能已经存在一个断点。</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.cpp" line="680"/>
+        <location filename="../debuggerwindow.cpp" line="678"/>
         <source>Failed to remove breakpoint. This breakpoint may not exist.</source>
         <translation>无法删除断点。此断点可能不存在。</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="456"/>
+        <location filename="../debuggerwindow.ui" line="448"/>
         <source>&amp;Dump Address</source>
         <translation>转储地址(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="386"/>
-        <location filename="../debuggerwindow.cpp" line="278"/>
+        <location filename="../debuggerwindow.ui" line="378"/>
+        <location filename="../debuggerwindow.cpp" line="277"/>
         <source>&amp;Run To Cursor</source>
         <translation>运行到光标(&amp;R)</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="389"/>
+        <location filename="../debuggerwindow.ui" line="381"/>
         <source>Run To Cursor</source>
         <translation>运行到光标</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="114"/>
+        <location filename="../debuggerwindow.ui" line="106"/>
         <source>Registers</source>
         <translation>寄存器</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="417"/>
+        <location filename="../debuggerwindow.ui" line="409"/>
         <source>Add Breakpoint</source>
         <translation>添加断点</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="314"/>
+        <location filename="../debuggerwindow.ui" line="306"/>
         <source>Pause/Continue</source>
         <translation>暂停/继续</translation>
     </message>
     <message>
-        <location filename="../debuggerwindow.ui" line="311"/>
+        <location filename="../debuggerwindow.ui" line="303"/>
         <source>&amp;Pause/Continue</source>
         <translation>暂停/继续(&amp;P)</translation>
     </message>
@@ -3207,42 +3153,42 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
 <context>
     <name>EmuThread</name>
     <message>
-        <location filename="../qthost.cpp" line="1849"/>
+        <location filename="../qthost.cpp" line="1879"/>
         <source>%1x%2</source>
         <translation>%1x%2</translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="756"/>
-        <location filename="../qthost.cpp" line="770"/>
-        <location filename="../qthost.cpp" line="797"/>
-        <location filename="../qthost.cpp" line="1199"/>
-        <location filename="../qthost.cpp" line="1331"/>
-        <location filename="../qthost.cpp" line="1350"/>
+        <location filename="../qthost.cpp" line="786"/>
+        <location filename="../qthost.cpp" line="800"/>
+        <location filename="../qthost.cpp" line="827"/>
+        <location filename="../qthost.cpp" line="1229"/>
+        <location filename="../qthost.cpp" line="1361"/>
+        <location filename="../qthost.cpp" line="1380"/>
         <source>Error</source>
         <translation>错误</translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="757"/>
+        <location filename="../qthost.cpp" line="787"/>
         <source>Failed to boot system: %1</source>
         <translation>无法启动系统: %1</translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="771"/>
+        <location filename="../qthost.cpp" line="801"/>
         <source>Failed to load state: %1</source>
         <translation>无法读档: %1</translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="797"/>
+        <location filename="../qthost.cpp" line="827"/>
         <source>No resume save state found.</source>
         <translation>没有找到可继续存档。</translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="1087"/>
+        <location filename="../qthost.cpp" line="1117"/>
         <source>Memory Card Busy</source>
         <translation>记忆卡无空闲</translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="1088"/>
+        <location filename="../qthost.cpp" line="1118"/>
         <source>WARNING: Your game is still saving to the memory card. Continuing to %1 may IRREVERSIBLY DESTROY YOUR MEMORY CARD. We recommend resuming your game and waiting 5 seconds for it to finish saving.
 
 Do you want to %1 anyway?</source>
@@ -3251,38 +3197,38 @@ Do you want to %1 anyway?</source>
 您到底想不想%1？</translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="1112"/>
+        <location filename="../qthost.cpp" line="1142"/>
         <source>shut down</source>
         <translation>关闭</translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="1134"/>
+        <location filename="../qthost.cpp" line="1164"/>
         <source>reset</source>
         <translation>重置</translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="1168"/>
+        <location filename="../qthost.cpp" line="1198"/>
         <source>change disc</source>
         <translation>更换光盘</translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="1199"/>
+        <location filename="../qthost.cpp" line="1229"/>
         <source>Failed to switch to subimage %1</source>
         <translation>无法切换为子镜像%1</translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="1331"/>
-        <location filename="../qthost.cpp" line="1350"/>
+        <location filename="../qthost.cpp" line="1361"/>
+        <location filename="../qthost.cpp" line="1380"/>
         <source>Failed to save state: %1</source>
         <translation>无法存档: %1</translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="1858"/>
+        <location filename="../qthost.cpp" line="1888"/>
         <source>Game: %1 FPS</source>
         <translation>游戏: %1帧/秒</translation>
     </message>
     <message>
-        <location filename="../qthost.cpp" line="1868"/>
+        <location filename="../qthost.cpp" line="1898"/>
         <source>Video: %1 FPS (%2%)</source>
         <translation>视频: %1帧/秒 (%2%)</translation>
     </message>
@@ -3599,14 +3545,13 @@ Do you want to %1 anyway?</source>
     <message>
         <location filename="../foldersettingswidget.ui" line="52"/>
         <location filename="../foldersettingswidget.ui" line="92"/>
-        <location filename="../foldersettingswidget.ui" line="132"/>
+        <location filename="../foldersettingswidget.ui" line="139"/>
         <location filename="../foldersettingswidget.ui" line="179"/>
-        <location filename="../foldersettingswidget.ui" line="219"/>
         <source>Reset</source>
         <translation>重置</translation>
     </message>
     <message>
-        <location filename="../foldersettingswidget.ui" line="139"/>
+        <location filename="../foldersettingswidget.ui" line="99"/>
         <source>Used for storing save states.</source>
         <translation>用于存放存档。</translation>
     </message>
@@ -3621,80 +3566,63 @@ Do you want to %1 anyway?</source>
         <translation>用于存放着色器和游戏列表数据。</translation>
     </message>
     <message>
-        <location filename="../foldersettingswidget.ui" line="69"/>
-        <source>Covers Directory</source>
-        <translation>封面目录</translation>
-    </message>
-    <message>
-        <location filename="../foldersettingswidget.ui" line="189"/>
+        <location filename="../foldersettingswidget.ui" line="149"/>
         <source>Videos Directory</source>
         <translation>视频目录</translation>
     </message>
     <message>
-        <location filename="../foldersettingswidget.ui" line="202"/>
+        <location filename="../foldersettingswidget.ui" line="162"/>
         <source>Used for media capture, regardless of whether audio and/or video is enabled.</source>
         <translation>用于媒体捕捉，无论是否启用音频和/或视频。</translation>
     </message>
     <message>
         <location filename="../foldersettingswidget.ui" line="45"/>
         <location filename="../foldersettingswidget.ui" line="85"/>
-        <location filename="../foldersettingswidget.ui" line="125"/>
+        <location filename="../foldersettingswidget.ui" line="115"/>
         <location filename="../foldersettingswidget.ui" line="155"/>
-        <location filename="../foldersettingswidget.ui" line="195"/>
         <source>Open...</source>
         <translation>打开…</translation>
     </message>
     <message>
-        <location filename="../foldersettingswidget.ui" line="149"/>
+        <location filename="../foldersettingswidget.ui" line="109"/>
         <source>Screenshots Directory</source>
         <translation>屏幕截图目录</translation>
     </message>
     <message>
         <location filename="../foldersettingswidget.ui" line="38"/>
         <location filename="../foldersettingswidget.ui" line="78"/>
-        <location filename="../foldersettingswidget.ui" line="118"/>
+        <location filename="../foldersettingswidget.ui" line="129"/>
         <location filename="../foldersettingswidget.ui" line="169"/>
-        <location filename="../foldersettingswidget.ui" line="209"/>
         <source>Browse...</source>
         <translation>浏览…</translation>
     </message>
     <message>
-        <location filename="../foldersettingswidget.ui" line="99"/>
-        <source>Used for storing covers in the game grid/Big Picture UIs.</source>
-        <translation>用于存放游戏方格/大视画UI的封面。</translation>
-    </message>
-    <message>
-        <location filename="../foldersettingswidget.ui" line="162"/>
+        <location filename="../foldersettingswidget.ui" line="122"/>
         <source>Used for screenshots.</source>
         <translation>用于存放屏幕截图。</translation>
     </message>
     <message>
-        <location filename="../foldersettingswidget.ui" line="109"/>
+        <location filename="../foldersettingswidget.ui" line="69"/>
         <source>Save States Directory</source>
         <translation>存档目录</translation>
     </message>
     <message>
-        <location filename="../foldersettingswidget.cpp" line="17"/>
+        <location filename="../foldersettingswidget.cpp" line="19"/>
         <source>Select Cache Directory</source>
         <translation>选择缓存目录</translation>
     </message>
     <message>
-        <location filename="../foldersettingswidget.cpp" line="20"/>
-        <source>Select Covers Directory</source>
-        <translation>选择封面目录</translation>
-    </message>
-    <message>
-        <location filename="../foldersettingswidget.cpp" line="24"/>
+        <location filename="../foldersettingswidget.cpp" line="22"/>
         <source>Select Save States Directory</source>
         <translation>选择存档目录</translation>
     </message>
     <message>
-        <location filename="../foldersettingswidget.cpp" line="27"/>
+        <location filename="../foldersettingswidget.cpp" line="25"/>
         <source>Select Screenshots Directory</source>
         <translation>选择屏幕截图目录</translation>
     </message>
     <message>
-        <location filename="../foldersettingswidget.cpp" line="29"/>
+        <location filename="../foldersettingswidget.cpp" line="27"/>
         <source>Select Videos Directory</source>
         <translation>选择视频目录</translation>
     </message>
@@ -3702,82 +3630,67 @@ Do you want to %1 anyway?</source>
 <context>
     <name>GameListModel</name>
     <message>
-        <location filename="../gamelistmodel.cpp" line="790"/>
+        <location filename="../gamelistmodel.cpp" line="514"/>
         <source>Size</source>
         <translation>大小</translation>
     </message>
     <message>
-        <location filename="../gamelistmodel.cpp" line="786"/>
+        <location filename="../gamelistmodel.cpp" line="512"/>
         <source>Year</source>
         <translation>年份</translation>
     </message>
     <message>
-        <location filename="../gamelistmodel.cpp" line="785"/>
+        <location filename="../gamelistmodel.cpp" line="511"/>
         <source>Genre</source>
         <translation>游戏类型</translation>
     </message>
     <message>
-        <location filename="../gamelistmodel.cpp" line="429"/>
+        <location filename="../gamelistmodel.cpp" line="235"/>
         <source>Unknown</source>
         <translation>未知</translation>
     </message>
     <message>
-        <location filename="../gamelistmodel.cpp" line="779"/>
+        <location filename="../gamelistmodel.cpp" line="505"/>
         <source>Icon</source>
         <translation>图标</translation>
     </message>
     <message>
-        <location filename="../gamelistmodel.cpp" line="781"/>
+        <location filename="../gamelistmodel.cpp" line="507"/>
         <source>Title</source>
         <translation>标题</translation>
     </message>
     <message>
-        <location filename="../gamelistmodel.cpp" line="789"/>
-        <source>Last Played</source>
-        <translation>最近游玩</translation>
-    </message>
-    <message>
-        <location filename="../gamelistmodel.cpp" line="788"/>
-        <source>Time Played</source>
-        <translation>游玩时长</translation>
-    </message>
-    <message>
-        <location filename="../gamelistmodel.cpp" line="791"/>
+        <location filename="../gamelistmodel.cpp" line="515"/>
         <source>Raw Size</source>
         <translation>原生大小</translation>
     </message>
     <message>
-        <location filename="../gamelistmodel.cpp" line="792"/>
+        <location filename="../gamelistmodel.cpp" line="516"/>
         <source>Region</source>
         <translation>区域</translation>
     </message>
     <message>
-        <location filename="../gamelistmodel.cpp" line="780"/>
+        <location filename="../gamelistmodel.cpp" line="506"/>
         <source>Serial</source>
         <translation>序号</translation>
     </message>
     <message>
-        <location filename="../gamelistmodel.cpp" line="793"/>
-        <source>Compatibility</source>
-        <translation>兼容性</translation>
-    </message>
-    <message>
-        <location filename="../gamelistmodel.cpp" line="787"/>
+        <location filename="../gamelistmodel.cpp" line="513"/>
         <source>Players</source>
         <translation>玩家</translation>
     </message>
     <message>
-        <location filename="../gamelistmodel.cpp" line="782"/>
+        <location filename="../gamelistmodel.cpp" line="508"/>
         <source>File Title</source>
         <translation>文件标题</translation>
     </message>
     <message>
-        <location filename="../gamelistmodel.cpp" line="784"/>
+        <location filename="../gamelistmodel.cpp" line="510"/>
         <source>Publisher</source>
         <translation>出版商</translation>
     </message>
     <message>
-        <location filename="../gamelistmodel.cpp" line="783"/>
+        <location filename="../gamelistmodel.cpp" line="509"/>
         <source>Developer</source>
         <translation>开发商</translation>
     </message>
@@ -3821,7 +3734,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <location filename="../gamelistsettingswidget.ui" line="76"/>
         <location filename="../gamelistsettingswidget.ui" line="171"/>
-        <location filename="../gamelistsettingswidget.cpp" line="184"/>
+        <location filename="../gamelistsettingswidget.cpp" line="185"/>
         <source>Remove</source>
         <translation>删除</translation>
     </message>
@@ -3872,44 +3785,6 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
 </context>
 <context>
-    <name>GameListWidget</name>
-    <message>
-        <location filename="../gamelistwidget.ui" line="80"/>
-        <source>Game Grid</source>
-        <translation>游戏方格</translation>
-    </message>
-    <message>
-        <location filename="../gamelistwidget.ui" line="57"/>
-        <source>Game List</source>
-        <translation>游戏列表</translation>
-    </message>
-    <message>
-        <location filename="../gamelistwidget.ui" line="103"/>
-        <source>Merge Multi-Disc Games</source>
-        <translation>合并多光盘游戏</translation>
-    </message>
-    <message>
-        <location filename="../gamelistwidget.ui" line="126"/>
-        <source>Show Titles</source>
-        <translation>显示标题</translation>
-    </message>
-    <message>
-        <location filename="../gamelistwidget.ui" line="220"/>
-        <source>Search...</source>
-        <translation>搜索…</translation>
-    </message>
-    <message>
-        <location filename="../gamelistwidget.ui" line="202"/>
-        <source>All Regions</source>
-        <translation>全部区域</translation>
-    </message>
-    <message>
-        <location filename="../gamelistwidget.ui" line="189"/>
-        <source>All Types</source>
-        <translation>全部格式</translation>
-    </message>
-</context>
-<context>
     <name>GameSummaryWidget</name>
     <message>
         <location filename="../gamesummarywidget.ui" line="119"/>
@@ -3917,7 +3792,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>#</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="408"/>
+        <location filename="../gamesummarywidget.cpp" line="376"/>
         <source>N/A</source>
         <translation>N/A</translation>
     </message>
@@ -3932,7 +3807,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>模式</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="309"/>
+        <location filename="../gamesummarywidget.cpp" line="277"/>
         <source>Error</source>
         <translation>错误</translation>
     </message>
@@ -3963,12 +3838,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>格式:</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.ui" line="306"/>
-        <source>Comments</source>
-        <translation>注释</translation>
-    </message>
-    <message>
-        <location filename="../gamesummarywidget.cpp" line="261"/>
+        <location filename="../gamesummarywidget.cpp" line="249"/>
         <source>&lt;not computed&gt;</source>
         <translation>&lt;未计算&gt;</translation>
     </message>
@@ -3983,7 +3853,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>Dialog</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="88"/>
+        <location filename="../gamesummarywidget.cpp" line="80"/>
         <source>%1 (Published by %2)</source>
         <translation>%1 (%2出版)</translation>
     </message>
@@ -3998,7 +3868,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>长度</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="162"/>
+        <location filename="../gamesummarywidget.cpp" line="150"/>
         <source>Use Global Settings</source>
         <translation>使用全局设置</translation>
     </message>
@@ -4013,7 +3883,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>标题:</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="453"/>
+        <location filename="../gamesummarywidget.cpp" line="421"/>
         <source>Search on Redump.org</source>
         <translation>在Redump.org上搜索</translation>
     </message>
@@ -4023,32 +3893,27 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>镜像路径:</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="109"/>
+        <location filename="../gamesummarywidget.cpp" line="101"/>
         <source>%1 players</source>
         <translation>%1玩家</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="116"/>
+        <location filename="../gamesummarywidget.cpp" line="108"/>
         <source>%1-%2 memory card blocks</source>
         <translation>%1-%2记忆卡格</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="199"/>
+        <location filename="../gamesummarywidget.cpp" line="187"/>
         <source>%1 [%2]</source>
         <translation>%1 [%2]</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="253"/>
+        <location filename="../gamesummarywidget.cpp" line="241"/>
         <source>Track %1</source>
         <translation>轨道%1</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="274"/>
-        <source>Compatibility Report</source>
-        <translation>兼容性报告</translation>
-    </message>
-    <message>
-        <location filename="../gamesummarywidget.cpp" line="413"/>
+        <location filename="../gamesummarywidget.cpp" line="381"/>
         <source>Serial Mismatch: %1 vs %2</source>
         <translation>序号匹配错误: %1 vs %2</translation>
     </message>
@@ -4058,7 +3923,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>区域:</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="101"/>
+        <location filename="../gamesummarywidget.cpp" line="93"/>
         <source>Released %1</source>
         <translation>%1发行</translation>
     </message>
@@ -4068,7 +3933,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>序号:</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="118"/>
+        <location filename="../gamesummarywidget.cpp" line="110"/>
         <source>%1 memory card blocks</source>
         <translation>%1记忆卡格</translation>
     </message>
@@ -4078,7 +3943,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>轨道:</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="408"/>
+        <location filename="../gamesummarywidget.cpp" line="376"/>
         <source>Revision: %1</source>
         <translation>修订: %1</translation>
     </message>
@@ -4088,20 +3953,20 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>开发商:</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="86"/>
-        <location filename="../gamesummarywidget.cpp" line="96"/>
-        <location filename="../gamesummarywidget.cpp" line="123"/>
+        <location filename="../gamesummarywidget.cpp" line="78"/>
+        <location filename="../gamesummarywidget.cpp" line="88"/>
+        <location filename="../gamesummarywidget.cpp" line="115"/>
+        <location filename="../gamesummarywidget.cpp" line="131"/>
+        <location filename="../gamesummarywidget.cpp" line="136"/>
+        <location filename="../gamesummarywidget.cpp" line="137"/>
+        <location filename="../gamesummarywidget.cpp" line="138"/>
         <location filename="../gamesummarywidget.cpp" line="139"/>
-        <location filename="../gamesummarywidget.cpp" line="146"/>
-        <location filename="../gamesummarywidget.cpp" line="147"/>
-        <location filename="../gamesummarywidget.cpp" line="148"/>
-        <location filename="../gamesummarywidget.cpp" line="149"/>
-        <location filename="../gamesummarywidget.cpp" line="150"/>
+        <location filename="../gamesummarywidget.cpp" line="140"/>
         <source>Unknown</source>
         <translation>未知</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="309"/>
+        <location filename="../gamesummarywidget.cpp" line="277"/>
         <source>Failed to open CD image for hashing.</source>
         <translation>无法打开光盘镜像用于哈希值校验。</translation>
     </message>
@@ -4111,17 +3976,12 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>输入控制档:</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.ui" line="290"/>
-        <source>Compatibility:</source>
-        <translation>兼容性:</translation>
-    </message>
-    <message>
-        <location filename="../gamesummarywidget.cpp" line="107"/>
+        <location filename="../gamesummarywidget.cpp" line="99"/>
         <source>%1-%2 players</source>
         <translation>%1-%2玩家</translation>
     </message>
     <message>
-        <location filename="../gamesummarywidget.cpp" line="94"/>
+        <location filename="../gamesummarywidget.cpp" line="86"/>
         <source>Published by %1</source>
         <translation>%1出版</translation>
     </message>
@@ -5799,12 +5659,12 @@ Scanning recursively takes more time, but will identify files in subdirectories.
 <context>
     <name>LogWindow</name>
     <message>
-        <location filename="../logwindow.cpp" line="262"/>
+        <location filename="../logwindow.cpp" line="256"/>
         <source>Error</source>
         <translation>错误</translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="150"/>
+        <location filename="../logwindow.cpp" line="146"/>
         <source>Attach To &amp;Main Window</source>
         <translation>附加到主窗口(&amp;M)</translation>
     </message>
@@ -5814,17 +5674,17 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>清除(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="144"/>
+        <location filename="../logwindow.cpp" line="142"/>
         <source>Log To &amp;File</source>
         <translation>记录到文件(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="131"/>
+        <location filename="../logwindow.cpp" line="129"/>
         <source>Cl&amp;ose</source>
         <translation>关闭(&amp;O)</translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="154"/>
+        <location filename="../logwindow.cpp" line="150"/>
         <source>Show &amp;Timestamps</source>
         <translation>显示时间戳(&amp;T)</translation>
     </message>
@@ -5834,17 +5694,17 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>日志窗口</translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="255"/>
+        <location filename="../logwindow.cpp" line="249"/>
         <source>Log Files (*.txt)</source>
         <translation>日志文件 (*.txt)</translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="255"/>
+        <location filename="../logwindow.cpp" line="249"/>
         <source>Select Log File</source>
         <translation>选择日志文件</translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="269"/>
+        <location filename="../logwindow.cpp" line="263"/>
         <source>Log was written to %1.
 </source>
         <translation>日志被写入到%1。
@@ -5856,7 +5716,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>日志窗口 - %1 [%2]</translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="160"/>
+        <location filename="../logwindow.cpp" line="154"/>
         <source>&amp;Log Level</source>
         <translation>日志级别(&amp;L)</translation>
     </message>
@@ -5866,27 +5726,27 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>保存(&amp;S)…</translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="140"/>
+        <location filename="../logwindow.cpp" line="138"/>
         <source>Log To &amp;Debug Console</source>
         <translation>记录到调试游戏机(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="134"/>
+        <location filename="../logwindow.cpp" line="132"/>
         <source>&amp;Settings</source>
         <translation>设置(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="169"/>
+        <location filename="../logwindow.cpp" line="163"/>
         <source>&amp;Filters</source>
         <translation>筛选器(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="136"/>
+        <location filename="../logwindow.cpp" line="134"/>
         <source>Log To &amp;System Console</source>
         <translation>记录到系统游戏机(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../logwindow.cpp" line="262"/>
+        <location filename="../logwindow.cpp" line="256"/>
         <source>Failed to open file for writing.</source>
         <translation>无法打开写入文件。</translation>
     </message>
@@ -5932,121 +5792,75 @@ Scanning recursively takes more time, but will identify files in subdirectories.
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../mainwindow.ui" line="125"/>
+        <location filename="../mainwindow.ui" line="96"/>
         <source>&amp;Help</source>
         <translation>帮助(&amp;H)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="175"/>
+        <location filename="../mainwindow.ui" line="142"/>
         <source>&amp;View</source>
         <translation>视图(&amp;V)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1373"/>
+        <location filename="../mainwindow.cpp" line="1344"/>
         <source>Boot and Debug</source>
         <translation>启动和调试</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1346"/>
-        <location filename="../mainwindow.cpp" line="1412"/>
-        <source>Set Cover Image...</source>
-        <translation>设置封面图片…</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="779"/>
-        <source>Zoom &amp;In (Grid View)</source>
-        <translation>放大(&amp;I) (方格视图)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="352"/>
-        <source>B&amp;IOS</source>
-        <translation>BIOS(&amp;I)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="344"/>
-        <source>E&amp;xit</source>
-        <translation>退出(&amp;X)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="468"/>
-        <source>Audio</source>
-        <translation>声音</translation>
-    </message>
-    <message>
         <location filename="../mainwindow.cpp" line="217"/>
-        <location filename="../mainwindow.cpp" line="934"/>
-        <location filename="../mainwindow.cpp" line="1065"/>
-        <location filename="../mainwindow.cpp" line="1299"/>
+        <location filename="../mainwindow.cpp" line="930"/>
+        <location filename="../mainwindow.cpp" line="1060"/>
+        <location filename="../mainwindow.cpp" line="1276"/>
         <source>Error</source>
         <translation>错误</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1126"/>
+        <location filename="../mainwindow.cpp" line="1121"/>
         <source>Reset</source>
         <translation>重置</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="666"/>
-        <source>&amp;Memory Cards</source>
-        <translation>记忆卡(&amp;M)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="834"/>
+        <location filename="../mainwindow.cpp" line="831"/>
         <source>Save To File...</source>
         <translation>存档到文件…</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1299"/>
+        <location filename="../mainwindow.cpp" line="1276"/>
         <source>You must select a disc to change discs.</source>
         <translation>您必须选择一张光盘用以更换光盘。</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="634"/>
+        <location filename="../mainwindow.ui" line="436"/>
         <source>Show Timers State</source>
         <translation>显示计时器状态</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="142"/>
+        <location filename="../mainwindow.ui" line="113"/>
         <source>Switch CPU Emulation Mode</source>
         <translation>切换CPU模拟模式</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="959"/>
+        <location filename="../mainwindow.cpp" line="954"/>
         <source>&amp;Enabled Cheats</source>
         <translation>启用金手指(&amp;E)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="571"/>
+        <location filename="../mainwindow.ui" line="373"/>
         <source>Dump CPU to VRAM Copies</source>
         <translation>转储CPU到显存拷贝</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="602"/>
+        <location filename="../mainwindow.ui" line="404"/>
         <source>Dump SPU RAM...</source>
         <translation>转储SPU内存…</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1450"/>
-        <source>You must select a different file to the current cover image.</source>
-        <translation>您必须选择与当前封面图像不同的文件。</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="1396"/>
-        <source>Reset Play Time</source>
-        <translation>重置游戏时长</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="269"/>
+        <location filename="../mainwindow.ui" line="215"/>
         <source>Start &amp;Disc...</source>
         <translation>启动光盘(&amp;D)…</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1454"/>
-        <source>Cover Already Exists</source>
-        <translation>封面已经存在</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="1041"/>
+        <location filename="../mainwindow.cpp" line="1036"/>
         <source>A resume save state was found for this game, saved at:
 
 %1.
@@ -6059,184 +5873,129 @@ Do you want to load this state, or start from a fresh boot?</source>
 您想要读取该档，还是从头全新开始？</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="715"/>
-        <source>System &amp;Display</source>
-        <translation>系统显示(&amp;D)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="285"/>
-        <source>&amp;Scan For New Games</source>
-        <translation>扫描新游戏(&amp;S)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="1122"/>
+        <location filename="../mainwindow.cpp" line="1117"/>
         <source>Confirm Disc Change</source>
         <translation>确认更换光盘</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2446"/>
-        <location filename="../mainwindow.cpp" line="2455"/>
+        <location filename="../mainwindow.cpp" line="2307"/>
+        <location filename="../mainwindow.cpp" line="2316"/>
         <source>Memory card &apos;%1&apos; could not be found. Try starting the game and saving to create it.</source>
         <translation>找不到记忆卡&apos;%1&apos;。尝试开始游戏并保存创建它。</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="743"/>
+        <location filename="../mainwindow.cpp" line="741"/>
         <source>Edit Memory Cards...</source>
         <translation>编辑记忆卡…</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="726"/>
+        <location filename="../mainwindow.ui" line="504"/>
         <source>Game &amp;Properties</source>
         <translation>游戏属性(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1436"/>
-        <source>All Cover Image Types (*.jpg *.jpeg *.png *.webp)</source>
-        <translation>全部封面图片格式 (*.jpg *.jpeg *.png *.webp)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="800"/>
+        <location filename="../mainwindow.ui" line="538"/>
         <source>Open Memory Card Directory...</source>
         <translation>打开记忆卡目录…</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1039"/>
+        <location filename="../mainwindow.cpp" line="1034"/>
         <source>Load Resume State</source>
         <translation>读取继续档</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="755"/>
+        <location filename="../mainwindow.cpp" line="753"/>
         <source>Delete Save States...</source>
         <translation>删除存档…</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="133"/>
+        <location filename="../mainwindow.ui" line="104"/>
         <source>&amp;Debug</source>
         <translation>调试(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="320"/>
+        <location filename="../mainwindow.ui" line="250"/>
         <source>&amp;Pause</source>
         <translation>暂停(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="309"/>
+        <location filename="../mainwindow.ui" line="239"/>
         <source>&amp;Reset</source>
         <translation>重启(&amp;R)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="201"/>
+        <location filename="../mainwindow.ui" line="161"/>
         <source>&amp;Tools</source>
         <translation>工具(&amp;T)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2348"/>
+        <location filename="../mainwindow.cpp" line="2209"/>
         <source>Confirm Shutdown</source>
         <translation>确认关机</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="555"/>
+        <location filename="../mainwindow.ui" line="357"/>
         <source>Resume State</source>
         <translation>继续档</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1365"/>
+        <location filename="../mainwindow.cpp" line="1336"/>
         <source>Full Boot</source>
         <translation>完全启动</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="727"/>
+        <location filename="../mainwindow.cpp" line="725"/>
         <source>Resume (%1)</source>
         <translation>继续 (%1)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="484"/>
-        <source>Game List</source>
-        <translation>游戏列表</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="2352"/>
+        <location filename="../mainwindow.cpp" line="2213"/>
         <source>Save State For Resume</source>
         <translation>存档以便下次继续</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="408"/>
+        <location filename="../mainwindow.ui" line="282"/>
         <source>Fullscreen</source>
         <translation>全屏</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="400"/>
-        <source>&amp;Post-Processing</source>
-        <translation>后处理(&amp;P)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="736"/>
+        <location filename="../mainwindow.ui" line="514"/>
         <source>CPU D&amp;ebugger</source>
         <translation>CPU调试器(&amp;E)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1484"/>
-        <source>Are you sure you want to reset the play time for &apos;%1&apos;?
-
-This action cannot be undone.</source>
-        <translation>您确定想要重置&apos;%1&apos;的游戏时长吗？
-
-此操作不可撤消。</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="642"/>
+        <location filename="../mainwindow.ui" line="444"/>
         <source>Show MDEC State</source>
         <translation>显示MDEC状态</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="179"/>
+        <location filename="../mainwindow.ui" line="146"/>
         <source>&amp;Window Size</source>
         <translation>窗口尺寸(&amp;W)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="795"/>
-        <source>Refresh &amp;Covers (Grid View)</source>
-        <translation>刷新封面(&amp;C) (方格视图)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="2420"/>
+        <location filename="../mainwindow.cpp" line="2281"/>
         <source>Memory card &apos;%1&apos; does not exist. Do you want to create an empty memory card?</source>
         <translation>记忆卡&apos;%1&apos;不存在。您想要创建一个空的记忆卡吗？</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="579"/>
+        <location filename="../mainwindow.ui" line="381"/>
         <source>Dump VRAM to CPU Copies</source>
         <translation>转储显存到CPU拷贝</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="917"/>
-        <location filename="../mainwindow.cpp" line="1127"/>
+        <location filename="../mainwindow.cpp" line="913"/>
+        <location filename="../mainwindow.cpp" line="1122"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="56"/>
-        <location filename="../mainwindow.ui" line="460"/>
+        <location filename="../mainwindow.ui" line="55"/>
         <source>Cheats</source>
         <translation>金手指</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="418"/>
-        <source>View Third-Party Notices...</source>
-        <translation>查看第三方通知…</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="782"/>
-        <source>Ctrl++</source>
-        <translation>Ctrl++</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="790"/>
-        <source>Ctrl+-</source>
-        <translation>Ctrl+-</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="908"/>
+        <location filename="../mainwindow.cpp" line="904"/>
         <source>Using cheats can have unpredictable effects on games, causing crashes, graphical glitches, and corrupted saves. By using the cheat manager, you agree that it is an unsupported configuration, and we will not provide you with any assistance when games break.
 
 Cheats persist through save states even after being disabled, please remember to reset/reboot the game after turning off any codes.
@@ -6249,101 +6008,96 @@ Are you sure you want to continue?</source>
 您确定想要继续吗？</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="592"/>
+        <location filename="../mainwindow.ui" line="394"/>
         <source>Dump RAM...</source>
         <translation>转储内存…</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1483"/>
-        <source>Confirm Reset</source>
-        <translation>确认重置</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="606"/>
+        <location filename="../mainwindow.cpp" line="604"/>
         <source>Select disc drive:</source>
         <translation>选择光盘驱动:</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="465"/>
+        <location filename="../mainwindow.cpp" line="463"/>
         <source>Paused</source>
         <translation>暂停</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="774"/>
-        <source>Show Titles (Grid View)</source>
-        <translation>显示标题 (方格视图)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="787"/>
-        <source>Zoom &amp;Out (Grid View)</source>
-        <translation>缩小(&amp;O) (方格视图)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="674"/>
-        <location filename="../mainwindow.cpp" line="705"/>
+        <location filename="../mainwindow.ui" line="468"/>
+        <location filename="../mainwindow.cpp" line="703"/>
         <source>Resume</source>
         <translation>继续</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="444"/>
-        <source>Change Disc...</source>
-        <translation>更换光盘…</translation>
+        <location filename="../mainwindow.ui" line="329"/>
+        <source>&amp;AudeStation Settings</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="540"/>
+        <location filename="../mainwindow.ui" line="258"/>
+        <source>Quick &amp;load</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.ui" line="266"/>
+        <source>Quick &amp;save</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.ui" line="295"/>
+        <source>View Third-Party notices...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.ui" line="342"/>
         <source>From Device...</source>
         <translation>从设备…</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="731"/>
+        <location filename="../mainwindow.ui" line="509"/>
         <source>Memory &amp;Card Editor</source>
         <translation>记忆卡编辑器(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1957"/>
-        <location filename="../mainwindow.cpp" line="1973"/>
+        <location filename="../mainwindow.cpp" line="1815"/>
+        <location filename="../mainwindow.cpp" line="1831"/>
         <source>Binary Files (*.bin)</source>
         <translation>二进制文件 (*.bin)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="588"/>
+        <location filename="../mainwindow.cpp" line="586"/>
         <source>Could not find any CD-ROM devices. Please ensure you have a CD-ROM drive connected and sufficient permissions to access it.</source>
         <translation>找不到任何CD-ROM设备。请确保您已连接CD-ROM驱动器，并有足够的权限访问它。</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="64"/>
-        <location filename="../mainwindow.cpp" line="708"/>
-        <location filename="../mainwindow.cpp" line="1045"/>
+        <location filename="../mainwindow.ui" line="63"/>
+        <location filename="../mainwindow.cpp" line="706"/>
+        <location filename="../mainwindow.cpp" line="1040"/>
         <source>Load State</source>
         <translation>读档</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="413"/>
+        <location filename="../mainwindow.ui" line="287"/>
         <source>Resolution Scale</source>
         <translation>分辨率比率</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="137"/>
+        <location filename="../mainwindow.ui" line="108"/>
         <source>Switch GPU Renderer</source>
         <translation>切换GPU渲染器</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="277"/>
+        <location filename="../mainwindow.ui" line="223"/>
         <source>Start &amp;BIOS</source>
         <translation>启动BIOS(&amp;B)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="328"/>
-        <source>&amp;Load State</source>
-        <translation>读档(&amp;L)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="261"/>
+        <location filename="../mainwindow.ui" line="207"/>
         <source>Start &amp;File...</source>
         <translation>启动文件(&amp;F)…</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="563"/>
+        <location filename="../mainwindow.ui" line="365"/>
         <source>Show VRAM</source>
         <translation>显示显存</translation>
     </message>
@@ -6353,224 +6107,164 @@ Are you sure you want to continue?</source>
         <translation>全部文件格式 (*.bin *.img *.iso *.cue *.chd *.ecm *.mds *.pbp *.exe *.psexe *.ps-exe *.psf *.minipsf *.m3u);;单轨原生镜像 (*.bin *.img *.iso);;Cue表单 (*.cue);;MAME CHD镜像 (*.chd);;错误码建模镜像 (*.ecm);;媒体描述符边车镜像 (*.mds);;PlayStation EBOOT文件 (*.pbp *.PBP);;PlayStation可执行文件 (*.exe *.psexe *.ps-exe);;便携式声音格式文件 (*.psf *.minipsf);;播放列表 (*.m3u)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1047"/>
+        <location filename="../mainwindow.cpp" line="1042"/>
         <source>Delete And Boot</source>
         <translation>删除并启动</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="427"/>
+        <location filename="../mainwindow.ui" line="304"/>
         <source>About &amp;Qt...</source>
         <translation>关于Qt(&amp;Q)…</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="293"/>
-        <source>&amp;Rescan All Games</source>
-        <translation>重新扫描全部游戏(&amp;R)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="1965"/>
+        <location filename="../mainwindow.cpp" line="1823"/>
         <source>Binary Files (*.bin);;PNG Images (*.png)</source>
         <translation>二进制文件 (*.bin);;PNG图片 (*.png)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="752"/>
-        <source>Game &amp;Grid</source>
-        <translation>游戏方格(&amp;G)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="707"/>
-        <source>Game &amp;List</source>
-        <translation>游戏列表(&amp;L)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="72"/>
+        <location filename="../mainwindow.ui" line="71"/>
         <source>Save State</source>
         <translation>存档</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="336"/>
-        <source>&amp;Save State</source>
-        <translation>存档(&amp;S)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="392"/>
-        <source>&amp;Graphics</source>
-        <translation>图像(&amp;G)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="492"/>
-        <source>&amp;Interface</source>
-        <translation>界面(&amp;I)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="545"/>
+        <location filename="../mainwindow.ui" line="347"/>
         <source>From Game List...</source>
         <translation>从游戏列表…</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="763"/>
+        <location filename="../mainwindow.ui" line="533"/>
         <source>Merge Multi-Disc Games</source>
         <translation>合并多光盘游戏</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="813"/>
-        <source>Power Off &amp;Without Saving</source>
-        <translation>关机不保存(&amp;W)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="823"/>
+        <location filename="../mainwindow.ui" line="548"/>
         <source>Memory &amp;Scanner</source>
         <translation>内存扫描器(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="834"/>
+        <location filename="../mainwindow.ui" line="559"/>
         <source>Show Game Icons (List View)</source>
         <translation>显示游戏图标 (列表视图)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="842"/>
+        <location filename="../mainwindow.ui" line="567"/>
         <source>Media Ca&amp;pture</source>
         <translation>媒体捕捉(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1436"/>
-        <source>Select Cover Image</source>
-        <translation>选择封面图片</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="744"/>
+        <location filename="../mainwindow.ui" line="522"/>
         <source>Enable GDB Server</source>
         <translation>启用GDB服务器</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1356"/>
+        <location filename="../mainwindow.cpp" line="1327"/>
         <source>Default Boot</source>
         <translation>默认启动</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1427"/>
+        <location filename="../mainwindow.cpp" line="1384"/>
         <source>Add Search Directory...</source>
         <translation>添加搜索目录…</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1125"/>
+        <location filename="../mainwindow.cpp" line="1120"/>
         <source>Swap Disc</source>
         <translation>交换光盘</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2427"/>
+        <location filename="../mainwindow.cpp" line="2288"/>
         <source>Failed to create memory card &apos;%1&apos;: %2</source>
         <translation>无法创建记忆卡&apos;%1&apos;: %2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2491"/>
+        <location filename="../mainwindow.cpp" line="2343"/>
         <source>%1 Files (*.%2)</source>
         <translation>%1文件 (*.%2)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="602"/>
+        <location filename="../mainwindow.cpp" line="600"/>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="610"/>
+        <location filename="../mainwindow.ui" line="412"/>
         <source>Show GPU State</source>
         <translation>显示GPU状态</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="626"/>
+        <location filename="../mainwindow.ui" line="428"/>
         <source>Show SPU State</source>
         <translation>显示SPU状态</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="535"/>
+        <location filename="../mainwindow.ui" line="337"/>
         <source>From File...</source>
         <translation>从文件…</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1455"/>
-        <source>A cover image for this game already exists, do you wish to replace it?</source>
-        <translation>此游戏的封面图片已经存在，您想要替换它吗？</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="1123"/>
+        <location filename="../mainwindow.cpp" line="1118"/>
         <source>Do you want to swap discs or boot the new image (via system reset)?</source>
         <translation>您想要交换光盘还是启动新镜像 (通过系统重启)？</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="800"/>
+        <location filename="../mainwindow.cpp" line="798"/>
         <source>Load From File...</source>
         <translation>从文件读档…</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="816"/>
-        <location filename="../mainwindow.cpp" line="850"/>
+        <location filename="../mainwindow.cpp" line="813"/>
+        <location filename="../mainwindow.cpp" line="846"/>
         <source>Game Save %1 (Empty)</source>
         <translation>游戏档%1 (空)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1144"/>
+        <location filename="../mainwindow.cpp" line="1139"/>
         <source>Start Disc</source>
         <translation>启动光盘</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="818"/>
-        <source>Cover Downloader</source>
-        <translation>封面下载器</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="508"/>
-        <source>Add Game Directory...</source>
-        <translation>添加游戏目录…</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="1046"/>
+        <location filename="../mainwindow.cpp" line="1041"/>
         <source>Fresh Boot</source>
         <translation>全新启动</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="802"/>
-        <location filename="../mainwindow.cpp" line="839"/>
+        <location filename="../mainwindow.cpp" line="800"/>
+        <location filename="../mainwindow.cpp" line="836"/>
         <source>Save States (*.sav)</source>
         <translation>存档 (*.sav)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="436"/>
+        <location filename="../mainwindow.ui" line="313"/>
         <source>&amp;About AudeStation...</source>
         <translation>关于AudeStation(&amp;A)…</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1341"/>
+        <location filename="../mainwindow.cpp" line="1318"/>
         <source>Open Containing Directory...</source>
         <translation>打开包含目录…</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1604"/>
+        <location filename="../mainwindow.cpp" line="1498"/>
         <source>%1x Scale</source>
         <translation>%1x 缩放</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1359"/>
+        <location filename="../mainwindow.cpp" line="1330"/>
         <source>Fast Boot</source>
         <translation>快速启动</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2419"/>
-        <location filename="../mainwindow.cpp" line="2426"/>
-        <location filename="../mainwindow.cpp" line="2445"/>
-        <location filename="../mainwindow.cpp" line="2454"/>
+        <location filename="../mainwindow.cpp" line="2280"/>
+        <location filename="../mainwindow.cpp" line="2287"/>
+        <location filename="../mainwindow.cpp" line="2306"/>
+        <location filename="../mainwindow.cpp" line="2315"/>
         <source>Memory Card Not Found</source>
         <translation>没有找到记忆卡</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="950"/>
+        <location filename="../mainwindow.cpp" line="946"/>
         <source>Cheat Manager</source>
         <translation>金手指管理器</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="1469"/>
-        <source>Failed to copy &apos;%1&apos; to &apos;%2&apos;</source>
-        <translation>无法复制&apos;%1&apos;到&apos;%2&apos;</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="17"/>
@@ -6578,45 +6272,37 @@ Are you sure you want to continue?</source>
         <translation>AudeStation</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="587"/>
+        <location filename="../mainwindow.ui" line="389"/>
         <source>Disable All Enhancements</source>
         <translation>禁用全部增强</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1450"/>
-        <location filename="../mainwindow.cpp" line="1464"/>
-        <location filename="../mainwindow.cpp" line="1469"/>
-        <location filename="../mainwindow.cpp" line="1474"/>
-        <source>Copy Error</source>
-        <translation>复制错误</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="677"/>
+        <location filename="../mainwindow.ui" line="471"/>
         <source>Resumes the last save state created.</source>
         <translation>继续末次创建的存档。</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="221"/>
+        <location filename="../mainwindow.ui" line="177"/>
         <source>toolBar</source>
         <translation>工具栏</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="688"/>
+        <location filename="../mainwindow.ui" line="482"/>
         <source>&amp;Toolbar</source>
         <translation>工具栏(&amp;T)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="618"/>
+        <location filename="../mainwindow.ui" line="420"/>
         <source>Show CD-ROM State</source>
         <translation>显示CD-ROM状态</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="452"/>
+        <location filename="../mainwindow.ui" line="321"/>
         <source>Cheats...</source>
         <translation>金手指…</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="658"/>
+        <location filename="../mainwindow.ui" line="460"/>
         <source>&amp;Screenshot</source>
         <translation>屏幕截图(&amp;S)</translation>
     </message>
@@ -6626,87 +6312,56 @@ Are you sure you want to continue?</source>
         <translation>系统(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="500"/>
-        <source>Advanced</source>
-        <translation>高级</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="699"/>
+        <location filename="../mainwindow.ui" line="493"/>
         <source>&amp;Status Bar</source>
         <translation>状态栏(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="376"/>
+        <location filename="../mainwindow.ui" line="274"/>
         <source>&amp;Controllers</source>
         <translation>控制器(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="550"/>
+        <location filename="../mainwindow.ui" line="352"/>
         <source>Remove Disc</source>
         <translation>删除光盘</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="368"/>
-        <source>E&amp;mulation</source>
-        <translation>模拟(&amp;M)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="650"/>
+        <location filename="../mainwindow.ui" line="452"/>
         <source>Show DMA State</source>
         <translation>显示DMA状态</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="301"/>
+        <location filename="../mainwindow.ui" line="231"/>
         <source>Power &amp;Off</source>
         <translation>关机(&amp;O)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2350"/>
+        <location filename="../mainwindow.cpp" line="2211"/>
         <source>Are you sure you want to shut down the virtual machine?</source>
         <translation>您确定想要关闭虚拟机吗？</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="100"/>
+        <location filename="../mainwindow.ui" line="88"/>
         <source>S&amp;ettings</source>
         <translation>设置(&amp;E)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="516"/>
-        <location filename="../mainwindow.ui" line="527"/>
-        <source>&amp;Settings</source>
-        <translation>设置(&amp;S)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="147"/>
+        <location filename="../mainwindow.ui" line="118"/>
         <source>Switch Crop Mode</source>
         <translation>切换裁剪模式</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1474"/>
-        <source>Failed to remove &apos;%1&apos;</source>
-        <translation>无法删除&apos;%1&apos;</translation>
-    </message>
-    <message>
         <location filename="../mainwindow.ui" line="42"/>
-        <location filename="../mainwindow.cpp" line="1174"/>
-        <location filename="../mainwindow.cpp" line="1384"/>
+        <location filename="../mainwindow.cpp" line="1169"/>
+        <location filename="../mainwindow.cpp" line="1355"/>
         <source>Change Disc</source>
         <translation>更换光盘</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="808"/>
+        <location filename="../mainwindow.cpp" line="806"/>
         <source>Undo Load State</source>
         <translation>撤消读档</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="476"/>
-        <source>Folders</source>
-        <translation>文件夹</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="360"/>
-        <source>C&amp;onsole</source>
-        <translation>游戏机(&amp;O)</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="217"/>
@@ -6714,76 +6369,71 @@ Are you sure you want to continue?</source>
         <translation>无法从小部件获取窗口信息</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1337"/>
-        <location filename="../mainwindow.cpp" line="1401"/>
+        <location filename="../mainwindow.cpp" line="1314"/>
+        <location filename="../mainwindow.cpp" line="1367"/>
         <source>Properties...</source>
         <translation>属性…</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="802"/>
-        <location filename="../mainwindow.cpp" line="839"/>
+        <location filename="../mainwindow.cpp" line="800"/>
+        <location filename="../mainwindow.cpp" line="836"/>
         <source>Select Save State File</source>
         <translation>选择存档文件</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="734"/>
-        <location filename="../mainwindow.cpp" line="816"/>
-        <location filename="../mainwindow.cpp" line="850"/>
+        <location filename="../mainwindow.cpp" line="732"/>
+        <location filename="../mainwindow.cpp" line="813"/>
+        <location filename="../mainwindow.cpp" line="846"/>
         <source>Game Save %1 (%2)</source>
         <translation>游戏档%1 (%2)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="761"/>
+        <location filename="../mainwindow.cpp" line="759"/>
         <source>Confirm Save State Deletion</source>
         <translation>确认存档删除</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="906"/>
+        <location filename="../mainwindow.cpp" line="902"/>
         <source>Enable Cheats</source>
         <translation>启用金手指</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="914"/>
+        <location filename="../mainwindow.cpp" line="910"/>
         <source>Enable For All Games</source>
         <translation>为全部游戏启用</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="915"/>
+        <location filename="../mainwindow.cpp" line="911"/>
         <source>Enable For This Game</source>
         <translation>为此游戏启用</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="934"/>
+        <location filename="../mainwindow.cpp" line="930"/>
         <source>Failed to enable cheats for %1.</source>
         <translation>无法启用%1的金手指。</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="961"/>
+        <location filename="../mainwindow.cpp" line="956"/>
         <source>&amp;Apply Cheats</source>
         <translation>应用金手指(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1393"/>
+        <location filename="../mainwindow.cpp" line="1362"/>
         <source>Exclude From List</source>
         <translation>从列表中排除</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1421"/>
+        <location filename="../mainwindow.cpp" line="1380"/>
         <source>Select Disc</source>
         <translation>选择光盘</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1464"/>
-        <source>Failed to remove existing cover &apos;%1&apos;</source>
-        <translation>无法删除现有封面&apos;%1&apos;</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="2495"/>
+        <location filename="../mainwindow.cpp" line="2347"/>
         <source>Media Capture</source>
         <translation type="unfinished">媒体捕捉</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="762"/>
+        <location filename="../mainwindow.cpp" line="760"/>
         <source>Are you sure you want to delete all save states for %1?
 
 The saves will not be recoverable.</source>
@@ -6792,35 +6442,30 @@ The saves will not be recoverable.</source>
 保存将是不可恢复的。</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1066"/>
+        <location filename="../mainwindow.cpp" line="1061"/>
         <source>Failed to delete save state file &apos;%1&apos;.</source>
         <translation>无法删除存档文件&apos;%1&apos;。</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1957"/>
-        <location filename="../mainwindow.cpp" line="1965"/>
-        <location filename="../mainwindow.cpp" line="1973"/>
+        <location filename="../mainwindow.cpp" line="1815"/>
+        <location filename="../mainwindow.cpp" line="1823"/>
+        <location filename="../mainwindow.cpp" line="1831"/>
         <source>Destination File</source>
         <translation>目标文件</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="384"/>
-        <source>&amp;Hotkeys</source>
-        <translation>热键(&amp;H)</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="573"/>
-        <location filename="../mainwindow.cpp" line="1159"/>
+        <location filename="../mainwindow.cpp" line="571"/>
+        <location filename="../mainwindow.cpp" line="1154"/>
         <source>Select Disc Image</source>
         <translation>选择光盘镜像</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="805"/>
+        <location filename="../mainwindow.ui" line="543"/>
         <source>Open Data Directory...</source>
         <translation>打开数据目录…</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="597"/>
+        <location filename="../mainwindow.ui" line="399"/>
         <source>Dump VRAM...</source>
         <translation>转储显存…</translation>
     </message>
@@ -7678,7 +7323,7 @@ URL: %1</translation>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../selectdiscdialog.cpp" line="88"/>
+        <location filename="../selectdiscdialog.cpp" line="83"/>
         <source>Select Disc for %1</source>
         <translation>选择%1的光盘</translation>
     </message>

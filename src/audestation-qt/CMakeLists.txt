@@ -53,9 +53,6 @@ set(SRCS
   controllersettingswindow.h
   controllersettingswindow.ui
   controllersettingwidgetbinder.h
-  coverdownloaddialog.cpp
-  coverdownloaddialog.h
-  coverdownloaddialog.ui
   debuggeraddbreakpointdialog.ui
   debuggermodels.cpp
   debuggermodels.h

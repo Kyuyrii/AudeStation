@@ -1,5 +1,6 @@
-// SPDX-FileCopyrightText: 2019-2022 Connor McLaughlin <stenzek@gmail.com>
-// SPDX-License-Identifier: (GPL-3.0 OR CC-BY-NC-ND-4.0)
+// SPDX-FileCopyrightText: 2019-2024 Connor McLaughlin <stenzek@gmail.com>.
+// SPDX-FileCopyrightText: 2026 Kyuyrii Byakko
+// SPDX-License-Identifier: GPL-3.0-only
 
 #pragma once
 #include "common/types.h"
@@ -25,7 +26,6 @@ public:
   ~GameSummaryWidget();
 
 private Q_SLOTS:
-  void onCompatibilityCommentsClicked();
   void onInputProfileChanged(int index);
   void onComputeHashClicked();
 
@@ -44,5 +44,4 @@ private:
 
   std::string m_path;
   std::string m_redump_search_keyword;
-  QString m_compatibility_comments;
 };

@@ -1,5 +1,6 @@
-// SPDX-FileCopyrightText: 2019-2024 Connor McLaughlin <stenzek@gmail.com>
-// SPDX-License-Identifier: (GPL-3.0 OR CC-BY-NC-ND-4.0)
+// SPDX-FileCopyrightText: 2019-2024 Connor McLaughlin <stenzek@gmail.com>.
+// SPDX-FileCopyrightText: 2026 Kyuyrii Byakko
+// SPDX-License-Identifier: GPL-3.0-only
 
 #include "gamesummarywidget.h"
 #include "mainwindow.h"
@@ -43,16 +44,8 @@ GameSummaryWidget::GameSummaryWidget(const std::string& path, const std::string&
                          QString::fromUtf8(Settings::GetDiscRegionDisplayName(static_cast<DiscRegion>(i))));
   }
 
-  for (u32 i = 0; i < static_cast<u32>(GameDatabase::CompatibilityRating::Count); i++)
-  {
-    m_ui.compatibility->addItem(QtUtils::GetIconForCompatibility(static_cast<GameDatabase::CompatibilityRating>(i)),
-                                QString::fromUtf8(GameDatabase::GetCompatibilityRatingDisplayName(
-                                  static_cast<GameDatabase::CompatibilityRating>(i))));
-  }
-
   populateUi(path, serial, region, entry);
 
-  connect(m_ui.compatibilityComments, &QToolButton::clicked, this, &GameSummaryWidget::onCompatibilityCommentsClicked);
   connect(m_ui.inputProfile, &QComboBox::currentIndexChanged, this, &GameSummaryWidget::onInputProfileChanged);
   connect(m_ui.computeHashes, &QAbstractButton::clicked, this, &GameSummaryWidget::onComputeHashClicked);
 
@@ -82,7 +75,6 @@ void GameSummaryWidget::populateUi(const std::string& path, const std::string& s
   if (entry)
   {
     m_ui.title->setText(QString::fromStdString(entry->title));
-    m_ui.compatibility->setCurrentIndex(static_cast<int>(entry->compatibility));
     m_ui.genre->setText(entry->genre.empty() ? tr("Unknown") : QString::fromStdString(entry->genre));
     if (!entry->developer.empty() && !entry->publisher.empty() && entry->developer != entry->publisher)
       m_ui.developer->setText(tr("%1 (Published by %2)")
@@ -138,8 +130,6 @@ void GameSummaryWidget::populateUi(const std::string& path, const std::string& s
     if (controllers.isEmpty())
       controllers = tr("Unknown");
     m_ui.controllers->setText(controllers);
-
-    m_compatibility_comments = QString::fromStdString(entry->GenerateCompatibilityReport());
   }
   else
   {
@@ -156,8 +146,6 @@ void GameSummaryWidget::populateUi(const std::string& path, const std::string& s
     if (gentry)
       m_ui.entryType->setCurrentIndex(static_cast<int>(gentry->type));
   }
-
-  m_ui.compatibilityComments->setVisible(!m_compatibility_comments.isEmpty());
 
   m_ui.inputProfile->addItem(QIcon::fromTheme(QStringLiteral("controller-digital-line")), tr("Use Global Settings"));
   for (const std::string& name : InputManager::GetInputProfileNames())
@@ -264,26 +252,6 @@ void GameSummaryWidget::populateTracksInfo()
     status->setTextAlignment(Qt::AlignCenter);
     m_ui.tracks->setItem(row, 5, status);
   }
-}
-
-void GameSummaryWidget::onCompatibilityCommentsClicked()
-{
-  QDialog dlg(QtUtils::GetRootWidget(this));
-  dlg.resize(QSize(700, 400));
-  dlg.setWindowModality(Qt::WindowModal);
-  dlg.setWindowTitle(tr("Compatibility Report"));
-
-  QVBoxLayout* layout = new QVBoxLayout(&dlg);
-
-  QTextBrowser* tb = new QTextBrowser(&dlg);
-  tb->setMarkdown(m_compatibility_comments);
-  layout->addWidget(tb, 1);
-
-  QDialogButtonBox* bb = new QDialogButtonBox(QDialogButtonBox::Close, &dlg);
-  connect(bb->button(QDialogButtonBox::Close), &QPushButton::clicked, &dlg, &QDialog::accept);
-  layout->addWidget(bb);
-
-  dlg.exec();
 }
 
 void GameSummaryWidget::onInputProfileChanged(int index)

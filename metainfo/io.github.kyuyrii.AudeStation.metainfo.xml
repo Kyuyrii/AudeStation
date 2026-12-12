@@ -30,6 +30,20 @@
     </p>
   </description>
   <releases>
+    <release version="1.0" date="2026-12-12">
+      <description>
+        <ul>
+          <li>The toolbar options have been reduced, and it now only displays icons.</li>
+          <li>The menu bar options have been simplified.</li>
+          <li>An icon has been added to the Window Size and View Third-Party Notices options.</li>
+          <li>Cover Downloader has been removed.</li>
+          <li>Grid mode has been removed.</li>
+          <li>Game time, last played time, and compatibility stars have been removed.</li>
+          <li>The cache folder path is now in $XDG_CACHE_HOME.</li>
+          <li>Status bar information when running a game now starts on the left, and the text is no longer cut off.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.4" date="2026-12-11">
       <description>
         <ul>
@@ -70,7 +84,7 @@
   </branding>
   <screenshots>
     <screenshot type="default">
-      <image width="1568" height="900">https://raw.githubusercontent.com/Kyuyrii/AudeStation/2e3a1f04c99d2a43282a50c8d6f21c3ba9df0908/metainfo/audestation_lubuntu.png</image>
+      <image width="1568" height="900">https://raw.githubusercontent.com/Kyuyrii/AudeStation/00fd0fca18477b1cf913a82e78a29b8bb07867fa/metainfo/audestation_lubuntu.png</image>
       <caption>AudeStation on Lubuntu</caption>
     </screenshot>
   </screenshots>

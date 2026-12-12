@@ -290,11 +290,6 @@ QIcon GetIconForEntryType(GameList::EntryType type)
   }
 }
 
-QIcon GetIconForCompatibility(GameDatabase::CompatibilityRating rating)
-{
-  return QIcon(QStringLiteral(":/icons/star-%1.png").arg(static_cast<u32>(rating)));
-}
-
 qreal GetDevicePixelRatioForWidget(const QWidget* widget)
 {
   const QScreen* screen_for_ratio = widget->screen();

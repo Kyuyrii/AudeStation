@@ -1,5 +1,6 @@
-// SPDX-FileCopyrightText: 2019-2024 Connor McLaughlin <stenzek@gmail.com>
-// SPDX-License-Identifier: (GPL-3.0 OR CC-BY-NC-ND-4.0)
+// SPDX-FileCopyrightText: 2019-2024 Connor McLaughlin <stenzek@gmail.com>.
+// SPDX-FileCopyrightText: 2026 Kyuyrii Byakko
+// SPDX-License-Identifier: GPL-3.0-only
 
 #include "gamelistwidget.h"
 #include "gamelistmodel.h"
@@ -18,14 +19,10 @@
 #include <QtGui/QGuiApplication>
 #include <QtGui/QPainter>
 #include <QtGui/QPixmap>
-#include <QtGui/QWheelEvent>
 #include <QtWidgets/QHeaderView>
 #include <QtWidgets/QMenu>
 #include <QtWidgets/QScrollBar>
 #include <QtWidgets/QStyledItemDelegate>
-
-static constexpr float MIN_SCALE = 0.1f;
-static constexpr float MAX_SCALE = 2.0f;
 
 static const char* SUPPORTED_FORMATS_STRING =
   QT_TRANSLATE_NOOP(GameListWidget, ".cue (Cue Sheets)\n"
@@ -143,44 +140,15 @@ GameListWidget::~GameListWidget() = default;
 
 void GameListWidget::initialize()
 {
-  const float cover_scale = Host::GetBaseFloatSettingValue("UI", "GameListCoverArtScale", 0.45f);
-  const bool show_cover_titles = Host::GetBaseBoolSettingValue("UI", "GameListShowCoverTitles", true);
   const bool merge_disc_sets = Host::GetBaseBoolSettingValue("UI", "GameListMergeDiscSets", true);
   const bool show_game_icons = Host::GetBaseBoolSettingValue("UI", "GameListShowGameIcons", true);
-  m_model = new GameListModel(cover_scale, show_cover_titles, show_game_icons, this);
-  m_model->updateCacheSize(width(), height());
+  m_model = new GameListModel(show_game_icons, this);
 
   m_sort_model = new GameListSortModel(m_model);
   m_sort_model->setSourceModel(m_model);
   m_sort_model->setMergeDiscSets(merge_disc_sets);
 
   m_ui.setupUi(this);
-  for (u32 type = 0; type < static_cast<u32>(GameList::EntryType::Count); type++)
-  {
-    m_ui.filterType->addItem(
-      QtUtils::GetIconForEntryType(static_cast<GameList::EntryType>(type)),
-      qApp->translate("GameList", GameList::GetEntryTypeDisplayName(static_cast<GameList::EntryType>(type))));
-  }
-  for (u32 region = 0; region < static_cast<u32>(DiscRegion::Count); region++)
-  {
-    m_ui.filterRegion->addItem(QtUtils::GetIconForRegion(static_cast<DiscRegion>(region)),
-                               QString::fromUtf8(Settings::GetDiscRegionName(static_cast<DiscRegion>(region))));
-  }
-
-  connect(m_ui.viewGameList, &QPushButton::clicked, this, &GameListWidget::showGameList);
-  connect(m_ui.viewGameGrid, &QPushButton::clicked, this, &GameListWidget::showGameGrid);
-  connect(m_ui.gridScale, &QSlider::valueChanged, this, &GameListWidget::gridIntScale);
-  connect(m_ui.viewGridTitles, &QPushButton::toggled, this, &GameListWidget::setShowCoverTitles);
-  connect(m_ui.viewMergeDiscSets, &QPushButton::toggled, this, &GameListWidget::setMergeDiscSets);
-  connect(m_ui.filterType, &QComboBox::currentIndexChanged, this, [this](int index) {
-    m_sort_model->setFilterType((index == 0) ? GameList::EntryType::Count :
-                                               static_cast<GameList::EntryType>(index - 1));
-  });
-  connect(m_ui.filterRegion, &QComboBox::currentIndexChanged, this, [this](int index) {
-    m_sort_model->setFilterRegion((index == 0) ? DiscRegion::Count : static_cast<DiscRegion>(index - 1));
-  });
-  connect(m_ui.searchText, &QLineEdit::textChanged, this,
-          [this](const QString& text) { m_sort_model->setFilterName(text); });
 
   m_table_view = new QTableView(m_ui.stack);
   m_table_view->setModel(m_sort_model);
@@ -213,61 +181,22 @@ void GameListWidget::initialize()
 
   m_ui.stack->insertWidget(0, m_table_view);
 
-  m_list_view = new GameListGridListView(m_ui.stack);
-  m_list_view->setModel(m_sort_model);
-  m_list_view->setModelColumn(GameListModel::Column_Cover);
-  m_list_view->setSelectionMode(QAbstractItemView::SingleSelection);
-  m_list_view->setViewMode(QListView::IconMode);
-  m_list_view->setResizeMode(QListView::Adjust);
-  m_list_view->setUniformItemSizes(true);
-  m_list_view->setItemAlignment(Qt::AlignHCenter);
-  m_list_view->setContextMenuPolicy(Qt::CustomContextMenu);
-  m_list_view->setFrameStyle(QFrame::NoFrame);
-  m_list_view->setVerticalScrollMode(QAbstractItemView::ScrollMode::ScrollPerPixel);
-  m_list_view->verticalScrollBar()->setSingleStep(15);
-  onCoverScaleChanged();
-
-  connect(m_list_view->selectionModel(), &QItemSelectionModel::currentChanged, this,
-          &GameListWidget::onSelectionModelCurrentChanged);
-  connect(m_list_view, &GameListGridListView::zoomIn, this, &GameListWidget::gridZoomIn);
-  connect(m_list_view, &GameListGridListView::zoomOut, this, &GameListWidget::gridZoomOut);
-  connect(m_list_view, &QListView::activated, this, &GameListWidget::onListViewItemActivated);
-  connect(m_list_view, &QListView::customContextMenuRequested, this, &GameListWidget::onListViewContextMenuRequested);
-  connect(m_model, &GameListModel::coverScaleChanged, this, &GameListWidget::onCoverScaleChanged);
-
-  m_ui.stack->insertWidget(1, m_list_view);
-
   m_empty_widget = new QWidget(m_ui.stack);
   m_empty_ui.setupUi(m_empty_widget);
   m_empty_ui.supportedFormats->setText(qApp->translate("GameListWidget", SUPPORTED_FORMATS_STRING));
   connect(m_empty_ui.addGameDirectory, &QPushButton::clicked, this, [this]() { emit addGameDirectoryRequested(); });
   connect(m_empty_ui.scanForNewGames, &QPushButton::clicked, this, [this]() { refresh(false); });
-  m_ui.stack->insertWidget(2, m_empty_widget);
+  m_ui.stack->insertWidget(1, m_empty_widget);
 
-  const bool grid_view = Host::GetBaseBoolSettingValue("UI", "GameListGridView", false);
-  if (grid_view)
-    m_ui.stack->setCurrentIndex(1);
-  else
-    m_ui.stack->setCurrentIndex(0);
-  setFocusProxy(grid_view ? static_cast<QWidget*>(m_list_view) : static_cast<QWidget*>(m_table_view));
+  m_ui.stack->setCurrentIndex(0);
+  setFocusProxy(m_table_view);
 
-  updateToolbar();
   resizeTableViewColumnsToFit();
 }
 
 bool GameListWidget::isShowingGameList() const
 {
   return m_ui.stack->currentIndex() == 0;
-}
-
-bool GameListWidget::isShowingGameGrid() const
-{
-  return m_ui.stack->currentIndex() == 1;
-}
-
-bool GameListWidget::isShowingGridCoverTitles() const
-{
-  return m_model->getShowCoverTitles();
 }
 
 bool GameListWidget::isMergingDiscSets() const
@@ -324,11 +253,10 @@ void GameListWidget::onRefreshProgress(const QString& status, int current, int t
     m_model->refresh();
 
   // switch away from the placeholder while we scan, in case we find anything
-  if (m_ui.stack->currentIndex() == 2)
+  if (m_ui.stack->currentIndex() == 1)
   {
-    const bool grid_view = Host::GetBaseBoolSettingValue("UI", "GameListGridView", false);
-    m_ui.stack->setCurrentIndex(grid_view ? 1 : 0);
-    setFocusProxy(grid_view ? static_cast<QWidget*>(m_list_view) : static_cast<QWidget*>(m_table_view));
+    m_ui.stack->setCurrentIndex(0);
+    setFocusProxy(m_table_view);
   }
 
   if (!m_model->hasTakenGameList() || time >= SHORT_REFRESH_TIME)
@@ -348,8 +276,12 @@ void GameListWidget::onRefreshComplete()
   // if we still had no games, switch to the helper widget
   if (m_model->rowCount() == 0)
   {
-    m_ui.stack->setCurrentIndex(2);
+    m_ui.stack->setCurrentIndex(1);
     setFocusProxy(nullptr);
+  }
+  else
+  {
+    resizeTableViewColumnsToFit();
   }
 }
 
@@ -376,29 +308,12 @@ void GameListWidget::onTableViewContextMenuRequested(const QPoint& point)
   emit entryContextMenuRequested(m_table_view->mapToGlobal(point));
 }
 
-void GameListWidget::onListViewItemActivated(const QModelIndex& index)
-{
-  const QModelIndex source_index = m_sort_model->mapToSource(index);
-  if (!source_index.isValid() || source_index.row() >= static_cast<int>(GameList::GetEntryCount()))
-    return;
-
-  emit entryActivated();
-}
-
-void GameListWidget::onListViewContextMenuRequested(const QPoint& point)
-{
-  emit entryContextMenuRequested(m_list_view->mapToGlobal(point));
-}
-
 void GameListWidget::onTableViewHeaderContextMenuRequested(const QPoint& point)
 {
   QMenu menu;
 
   for (int column = 0; column < GameListModel::Column_Count; column++)
   {
-    if (column == GameListModel::Column_Cover)
-      continue;
-
     QAction* action = menu.addAction(m_model->getColumnDisplayName(column));
     action->setCheckable(true);
     action->setChecked(!m_table_view->isColumnHidden(column));
@@ -417,117 +332,14 @@ void GameListWidget::onTableViewHeaderSortIndicatorChanged(int, Qt::SortOrder)
   saveTableViewColumnSortSettings();
 }
 
-void GameListWidget::onCoverScaleChanged()
-{
-  m_model->updateCacheSize(width(), height());
-
-  m_list_view->setSpacing(m_model->getCoverArtSpacing());
-
-  QFont font;
-  font.setPointSizeF(20.0f * m_model->getCoverScale());
-  m_list_view->setFont(font);
-}
-
-void GameListWidget::listZoom(float delta)
-{
-  const float new_scale = std::clamp(m_model->getCoverScale() + delta, MIN_SCALE, MAX_SCALE);
-  Host::SetBaseFloatSettingValue("UI", "GameListCoverArtScale", new_scale);
-  Host::CommitBaseSettingChanges();
-  m_model->setCoverScale(new_scale);
-  updateToolbar();
-
-  m_model->refresh();
-}
-
-void GameListWidget::gridZoomIn()
-{
-  listZoom(0.05f);
-}
-
-void GameListWidget::gridZoomOut()
-{
-  listZoom(-0.05f);
-}
-
-void GameListWidget::gridIntScale(int int_scale)
-{
-  const float new_scale = std::clamp(static_cast<float>(int_scale) / 100.0f, MIN_SCALE, MAX_SCALE);
-
-  Host::SetBaseFloatSettingValue("UI", "GameListCoverArtScale", new_scale);
-  Host::CommitBaseSettingChanges();
-  m_model->setCoverScale(new_scale);
-  updateToolbar();
-
-  m_model->refresh();
-}
-
-void GameListWidget::refreshGridCovers()
-{
-  m_model->refreshCovers();
-}
-
-void GameListWidget::showGameList()
-{
-  if (m_ui.stack->currentIndex() == 0 || m_model->rowCount() == 0)
-  {
-    updateToolbar();
-    return;
-  }
-
-  Host::SetBaseBoolSettingValue("UI", "GameListGridView", false);
-  Host::CommitBaseSettingChanges();
-  m_ui.stack->setCurrentIndex(0);
-  setFocusProxy(m_table_view);
-  resizeTableViewColumnsToFit();
-  updateToolbar();
-  emit layoutChange();
-}
-
-void GameListWidget::showGameGrid()
-{
-  if (m_ui.stack->currentIndex() == 1 || m_model->rowCount() == 0)
-  {
-    updateToolbar();
-    return;
-  }
-
-  Host::SetBaseBoolSettingValue("UI", "GameListGridView", true);
-  Host::CommitBaseSettingChanges();
-  m_ui.stack->setCurrentIndex(1);
-  setFocusProxy(m_list_view);
-  updateToolbar();
-  emit layoutChange();
-}
-
-void GameListWidget::setShowCoverTitles(bool enabled)
-{
-  if (m_model->getShowCoverTitles() == enabled)
-  {
-    updateToolbar();
-    return;
-  }
-
-  Host::SetBaseBoolSettingValue("UI", "GameListShowCoverTitles", enabled);
-  Host::CommitBaseSettingChanges();
-  m_model->setShowCoverTitles(enabled);
-  if (isShowingGameGrid())
-    m_model->refresh();
-  updateToolbar();
-  emit layoutChange();
-}
-
 void GameListWidget::setMergeDiscSets(bool enabled)
 {
   if (m_sort_model->isMergingDiscSets() == enabled)
-  {
-    updateToolbar();
     return;
-  }
 
   Host::SetBaseBoolSettingValue("UI", "GameListMergeDiscSets", enabled);
   Host::CommitBaseSettingChanges();
   m_sort_model->setMergeDiscSets(enabled);
-  updateToolbar();
   emit layoutChange();
 }
 
@@ -541,34 +353,6 @@ void GameListWidget::setShowGameIcons(bool enabled)
   m_model->setShowGameIcons(enabled);
 }
 
-void GameListWidget::updateToolbar()
-{
-  const bool grid_view = isShowingGameGrid();
-  {
-    QSignalBlocker sb(m_ui.viewGameGrid);
-    m_ui.viewGameGrid->setChecked(grid_view);
-  }
-  {
-    QSignalBlocker sb(m_ui.viewGameList);
-    m_ui.viewGameList->setChecked(!grid_view);
-  }
-  {
-    QSignalBlocker sb(m_ui.viewGridTitles);
-    m_ui.viewGridTitles->setChecked(m_model->getShowCoverTitles());
-  }
-  {
-    QSignalBlocker sb(m_ui.viewMergeDiscSets);
-    m_ui.viewMergeDiscSets->setChecked(m_sort_model->isMergingDiscSets());
-  }
-  {
-    QSignalBlocker sb(m_ui.gridScale);
-    m_ui.gridScale->setValue(static_cast<int>(m_model->getCoverScale() * 100.0f));
-  }
-
-  m_ui.viewGridTitles->setEnabled(grid_view);
-  m_ui.gridScale->setEnabled(grid_view);
-}
-
 void GameListWidget::resizeEvent(QResizeEvent* event)
 {
   QWidget::resizeEvent(event);
@@ -577,23 +361,36 @@ void GameListWidget::resizeEvent(QResizeEvent* event)
 
 void GameListWidget::resizeTableViewColumnsToFit()
 {
-  QtUtils::ResizeColumnsForTableView(m_table_view, {
-                                                     45,  // type
-                                                     80,  // code
-                                                     -1,  // title
-                                                     -1,  // file title
-                                                     200, // developer
-                                                     200, // publisher
-                                                     200, // genre
-                                                     50,  // year
-                                                     100, // players
-                                                     80,  // time played
-                                                     80,  // last played
-                                                     80,  // file size
-                                                     80,  // size
-                                                     50,  // region
-                                                     100  // compatibility
-                                                   });
+  QHeaderView* header = m_table_view->horizontalHeader();
+  header->setStretchLastSection(false);
+  m_table_view->resizeColumnsToContents();
+
+  int stretch_col = -1;
+  int used_width = 0;
+
+  for (int col = 0; col < GameListModel::Column_Count; col++)
+  {
+    if (m_table_view->isColumnHidden(col))
+      continue;
+
+    if (col == GameListModel::Column_Title ||
+        (col == GameListModel::Column_FileTitle && m_table_view->isColumnHidden(GameListModel::Column_Title)))
+    {
+      stretch_col = col;
+      continue;
+    }
+
+    const int col_width = std::max(m_table_view->columnWidth(col), header->sectionSizeHint(col)) + 12;
+    m_table_view->setColumnWidth(col, col_width);
+    used_width += col_width;
+  }
+
+  if (stretch_col >= 0)
+  {
+    const int available = m_table_view->viewport()->width() - used_width;
+    const int min_title_width = std::max(m_table_view->columnWidth(stretch_col), header->sectionSizeHint(stretch_col));
+    m_table_view->setColumnWidth(stretch_col, std::max(available, min_title_width));
+  }
 }
 
 static TinyString getColumnVisibilitySettingsKeyName(int column)
@@ -613,12 +410,9 @@ void GameListWidget::loadTableViewColumnVisibilitySettings()
     false, // genre
     false, // year
     false, // players
-    true,  // time played
-    true,  // last played
     true,  // file size
     false, // size
-    true,  // region
-    true   // compatibility
+    true   // region
   }};
 
   for (int column = 0; column < GameListModel::Column_Count; column++)
@@ -679,55 +473,20 @@ void GameListWidget::saveTableViewColumnSortSettings()
 
 const GameList::Entry* GameListWidget::getSelectedEntry() const
 {
-  if (m_ui.stack->currentIndex() == 0)
-  {
-    const QItemSelectionModel* selection_model = m_table_view->selectionModel();
-    if (!selection_model->hasSelection())
-      return nullptr;
+  if (m_ui.stack->currentIndex() != 0)
+    return nullptr;
 
-    const QModelIndexList selected_rows = selection_model->selectedRows();
-    if (selected_rows.empty())
-      return nullptr;
+  const QItemSelectionModel* selection_model = m_table_view->selectionModel();
+  if (!selection_model->hasSelection())
+    return nullptr;
 
-    const QModelIndex source_index = m_sort_model->mapToSource(selected_rows[0]);
-    if (!source_index.isValid())
-      return nullptr;
+  const QModelIndexList selected_rows = selection_model->selectedRows();
+  if (selected_rows.empty())
+    return nullptr;
 
-    return GameList::GetEntryByIndex(source_index.row());
-  }
-  else
-  {
-    const QItemSelectionModel* selection_model = m_list_view->selectionModel();
-    if (!selection_model->hasSelection())
-      return nullptr;
+  const QModelIndex source_index = m_sort_model->mapToSource(selected_rows[0]);
+  if (!source_index.isValid())
+    return nullptr;
 
-    const QModelIndex source_index = m_sort_model->mapToSource(selection_model->currentIndex());
-    if (!source_index.isValid())
-      return nullptr;
-
-    return GameList::GetEntryByIndex(source_index.row());
-  }
-}
-
-GameListGridListView::GameListGridListView(QWidget* parent /*= nullptr*/) : QListView(parent)
-{
-}
-
-void GameListGridListView::wheelEvent(QWheelEvent* e)
-{
-  if (e->modifiers() & Qt::ControlModifier)
-  {
-    int dy = e->angleDelta().y();
-    if (dy != 0)
-    {
-      if (dy < 0)
-        zoomOut();
-      else
-        zoomIn();
-
-      return;
-    }
-  }
-
-  QListView::wheelEvent(e);
+  return GameList::GetEntryByIndex(source_index.row());
 }

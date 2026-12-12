@@ -1685,10 +1685,10 @@ const char* Settings::GetSaveStateCompressionModeDisplayName(SaveStateCompressio
 
 std::string EmuFolders::AppRoot;
 std::string EmuFolders::DataRoot;
+std::string EmuFolders::DefaultCache;
 std::string EmuFolders::Bios;
 std::string EmuFolders::Cache;
 std::string EmuFolders::Cheats;
-std::string EmuFolders::Covers;
 std::string EmuFolders::Dumps;
 std::string EmuFolders::GameIcons;
 std::string EmuFolders::GameSettings;
@@ -1705,9 +1705,8 @@ std::string EmuFolders::Videos;
 void EmuFolders::SetDefaults()
 {
   Bios = Path::Combine(DataRoot, "bios");
-  Cache = Path::Combine(DataRoot, "cache");
+  Cache = DefaultCache.empty() ? Path::Combine(DataRoot, "cache") : DefaultCache;
   Cheats = Path::Combine(DataRoot, "cheats");
-  Covers = Path::Combine(DataRoot, "covers");
   Dumps = Path::Combine(DataRoot, "dump");
   GameIcons = Path::Combine(DataRoot, "gameicons");
   GameSettings = Path::Combine(DataRoot, "gamesettings");
@@ -1736,9 +1735,9 @@ static std::string LoadPathFromSettings(SettingsInterface& si, const std::string
 void EmuFolders::LoadConfig(SettingsInterface& si)
 {
   Bios = LoadPathFromSettings(si, DataRoot, "BIOS", "SearchDirectory", "bios");
-  Cache = LoadPathFromSettings(si, DataRoot, "Folders", "Cache", "cache");
+  Cache = DefaultCache.empty() ? LoadPathFromSettings(si, DataRoot, "Folders", "Cache", "cache") :
+                                 LoadPathFromSettings(si, DataRoot, "Folders", "Cache", DefaultCache.c_str());
   Cheats = LoadPathFromSettings(si, DataRoot, "Folders", "Cheats", "cheats");
-  Covers = LoadPathFromSettings(si, DataRoot, "Folders", "Covers", "covers");
   Dumps = LoadPathFromSettings(si, DataRoot, "Folders", "Dumps", "dump");
   GameIcons = LoadPathFromSettings(si, DataRoot, "Folders", "GameIcons", "gameicons");
   GameSettings = LoadPathFromSettings(si, DataRoot, "Folders", "GameSettings", "gamesettings");
@@ -1754,7 +1753,6 @@ void EmuFolders::LoadConfig(SettingsInterface& si)
   DEV_LOG("BIOS Directory: {}", Bios);
   DEV_LOG("Cache Directory: {}", Cache);
   DEV_LOG("Cheats Directory: {}", Cheats);
-  DEV_LOG("Covers Directory: {}", Covers);
   DEV_LOG("Dumps Directory: {}", Dumps);
   DEV_LOG("Game Icons Directory: {}", GameIcons);
   DEV_LOG("Game Settings Directory: {}", GameSettings);
@@ -1775,7 +1773,6 @@ void EmuFolders::Save(SettingsInterface& si)
   si.SetStringValue("BIOS", "SearchDirectory", Path::MakeRelative(Bios, DataRoot).c_str());
   si.SetStringValue("Folders", "Cache", Path::MakeRelative(Cache, DataRoot).c_str());
   si.SetStringValue("Folders", "Cheats", Path::MakeRelative(Cheats, DataRoot).c_str());
-  si.SetStringValue("Folders", "Covers", Path::MakeRelative(Covers, DataRoot).c_str());
   si.SetStringValue("Folders", "Dumps", Path::MakeRelative(Dumps, DataRoot).c_str());
   si.SetStringValue("Folders", "GameIcons", Path::MakeRelative(GameIcons, DataRoot).c_str());
   si.SetStringValue("Folders", "GameSettings", Path::MakeRelative(GameSettings, DataRoot).c_str());
@@ -1814,7 +1811,6 @@ bool EmuFolders::EnsureFoldersExist()
   bool result = FileSystem::EnsureDirectoryExists(Bios.c_str(), false);
   result = FileSystem::EnsureDirectoryExists(Cache.c_str(), false) && result;
   result = FileSystem::EnsureDirectoryExists(Cheats.c_str(), false) && result;
-  result = FileSystem::EnsureDirectoryExists(Covers.c_str(), false) && result;
   result = FileSystem::EnsureDirectoryExists(Dumps.c_str(), false) && result;
   result = FileSystem::EnsureDirectoryExists(Path::Combine(Dumps, "audio").c_str(), false) && result;
   result = FileSystem::EnsureDirectoryExists(Path::Combine(Dumps, "textures").c_str(), false) && result;
